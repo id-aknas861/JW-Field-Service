@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Activity Logger</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 1rem; background: #f4f6f8; }
+    .card { background: #fff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    h2, h3 { margin-top: 0; }
+    label { display: block; margin-top: 0.5rem; font-weight: bold; }
+    input, textarea, select, button { width: 100%; padding: 0.5rem; margin-top: 0.25rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    button { background: #0066cc; color: #fff; border: none; font-weight: bold; margin-top: 1rem; cursor: pointer; }
+    .contact-item { border-bottom: 1px solid #eee; padding-bottom: 0.5rem; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <h1>Service Tracker</h1>
+
+  <!-- DAILY ACTIVITY REPORT -->
+  <div class="card">
+    <h2>Record Activity</h2>
+    <form id="activityForm">
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+
+      <label for="hours">Hours</label>
+      <input type="number" id="hours" min="0" value="0">
+
+      <label for="minutes">Minutes</label>
+      <input type="number" id="minutes" min="0" max="59" value="0">
+
+      <label for="notes">Daily Notes</label>
+      <textarea id="notes" rows="3" placeholder="Notes for today..."></textarea>
+
+      <button type="submit">Save Activity</button>
+    </form>
+  </div>
+
+  <!-- SERVICE YEAR SUMMARY -->
+  <div class="card">
+    <h2>Service Year Totals</h2>
+    <p><strong>Current Service Year:</strong> <span id="syLabel"></span></p>
+    <p><strong>Total Time:</strong> <span id="syTime">0 hrs 0 mins</span></p>
+  </div>
+
+  <!-- INTERESTED PEOPLE / BIBLE STUDIES -->
+  <div class="card">
+    <h2>Contacts & Studies</h2>
+    <form id="contactForm">
+      <label for="cName">Name</label>
+      <input type="text" id="cName" required>
+
+      <label for="cType">Type</label>
+      <select id="cType">
+        <option value="Return Visit">Return Visit</option>
+        <option value="Bible Study">Bible Study</option>
+      </select>
+
+      <label for="cNotes">Notes</label>
+      <textarea id="cNotes" rows="2" placeholder="Topics discussed, questions..."></textarea>
+
+      <button type="submit">Add Contact</button>
+    </form>
+
+    <h3>Saved Contacts</h3>
+    <div id="contactList"></div>
+  </div>
+
+  <script>
+    // Set default date to today
+    document.getElementById('date').valueAsDate = new Date();
+
+    // Helper: Determine Service Year (Sep 1 - Aug 31)
+    function getServiceYear(dateObj) {
+      const year = dateObj.getFullYear();
+      const month = dateObj.getMonth(); // 0-indexed (0=Jan, 8=Sep)
+      return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
+    }
+
+    // Load Local Data
+    let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
+    let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
+
+    // Form Submissions
+    document.getElementById('activityForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entry = {
+        date: document.getElementById('date').value,
+        hours: parseInt(document.getElementById('hours').value) || 0,
+        minutes: parseInt(document.getElementById('minutes').value) || 0,
+        notes: document.getElementById('notes').value
+      };
+      activities.push(entry);
+      localStorage.setItem('jw_activities', JSON.stringify(activities));
+      e.target.reset();
+      document.getElementById('date').valueAsDate = new Date();
+      updateTotals();
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contact = {
+        id: Date.now(),
+        name: document.getElementById('cName').value,
+        type: document.getElementById('cType').value,
+        notes: document.getElementById('cNotes').value
+      };
+      contacts.push(contact);
+      localStorage.setItem('jw_contacts', JSON.stringify(contacts));
+      e.target.reset();
+      renderContacts();
+    });
+
+    // Calendar Link Helper
+    function getGoogleCalendarUrl(title, details) {
+      const baseUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE';
+      return `${baseUrl}&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}`;
+    }
+
+    // Render Contacts
+    function renderContacts() {
+      const list = document.getElementById('contactList');
+      list.innerHTML = '';
+      contacts.forEach(c => {
+        const calUrl = getGoogleCalendarUrl(`Return Visit: ${c.name}`, c.notes);
+        list.innerHTML += `
+          <div class="contact-item">
+            <strong>${c.name}</strong> (${c.type})
+            <p>${c.notes}</p>
+            <a href="${calUrl}" target="_blank" style="font-size:0.85rem; color:#0066cc;">+ Add Next Visit to Google Calendar</a>
+          </div>
+        `;
+      });
+    }
+
+    // Update Service Year Totals
+    function updateTotals() {
+      const currentSY = getServiceYear(new Date());
+      document.getElementById('syLabel').innerText = currentSY;
+
+      let totalMins = 0;
+      activities.forEach(a => {
+        if (getServiceYear(new Date(a.date)) === currentSY) {
+          totalMins += (a.hours * 60) + a.minutes;
+        }
+      });
+
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      document.getElementById('syTime').innerText = `${h} hrs ${m} mins`;
+    }
+
+    // Initial Load
+    updateTotals();
+    renderContacts();
+  </script>
+</body>
+</html>
