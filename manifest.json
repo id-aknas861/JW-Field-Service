@@ -1,0 +1,20 @@
+{
+  "short_name": "ServiceTracker",
+  "name": "Field Service Tracker",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192.png?text=App",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://via.placeholder.com/512.png?text=App",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#ffffff",
+  "theme_color": "#0066cc",
+  "display": "standalone"
+}
