@@ -7,103 +7,451 @@
 
   <!-- PWA Manifest & Theme Color -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#0066cc" id="metaThemeColor">
   <link rel="apple-touch-icon" href="https://via.placeholder.com/192.png?text=App">
 
   <!-- Google Identity Services (OAuth 2.0) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 1rem; background: #f4f6f8; color: #222; }
-    .card { background: #fff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-    h1 { margin-top: 0; }
+    :root {
+      --bg: #f4f6f8;
+      --card-bg: #ffffff;
+      --text: #1f2933;
+      --muted: #5f6c7b;
+      --border: #d9e2ec;
+      --input-bg: #ffffff;
+      --primary: #0066cc;
+      --primary-hover: #0052a3;
+      --secondary: #4b5563;
+      --danger: #c53030;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      --overlay: rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="dark"] {
+      --bg: #111827;
+      --card-bg: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #374151;
+      --input-bg: #111827;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --secondary: #4b5563;
+      --danger: #ef4444;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --overlay: rgba(0, 0, 0, 0.65);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 1rem;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .icon-btn {
+      width: auto;
+      margin: 0;
+      padding: 0.5rem 0.85rem;
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
     h2, h3 { margin-top: 0; }
-    label { display: block; margin-top: 0.5rem; font-weight: bold; }
-    input, textarea, select, button { width: 100%; padding: 0.5rem; margin-top: 0.25rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 1rem; }
-    button { background: #0066cc; color: #fff; border: none; font-weight: bold; margin-top: 0.75rem; cursor: pointer; }
-    button.secondary { background: #555; }
-    button:disabled { background: #aaa; cursor: not-allowed; }
-    .contact-item { border-bottom: 1px solid #eee; padding-bottom: 0.5rem; margin-bottom: 0.5rem; }
-    .status { font-size: 0.9rem; color: #555; margin: 0.5rem 0 0; }
+    label { display: block; margin-top: 0.65rem; font-weight: 600; font-size: 0.95rem; }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.25rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      margin-top: 0.85rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary { background: var(--secondary); }
+    button.danger { background: var(--danger); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .contact-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+    .contact-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .contact-item a { color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+
+    .status { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; }
     .row { display: flex; gap: 0.5rem; }
     .row button { margin-top: 0.5rem; }
+
+    /* Settings Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      display: none;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem 1rem;
+      z-index: 1000;
+      box-sizing: border-box;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card-bg);
+      color: var(--text);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.25rem; }
+    .close-btn {
+      width: auto;
+      margin: 0;
+      padding: 0.35rem 0.65rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-meta { min-width: 0; }
+    .profile-name { font-weight: 700; font-size: 0.95rem; }
+    .profile-email {
+      font-size: 0.85rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .setting-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1rem 0;
+    }
+
+    .theme-toggle {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+    .theme-btn {
+      margin-top: 0;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .theme-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
   </style>
 </head>
 <body>
 
-  <h1>Service Tracker</h1>
-
-  <!-- GOOGLE DRIVE SYNC -->
-  <div class="card">
-    <h2>Cloud Sync (Google Drive)</h2>
-    <div class="row">
-      <button id="signInBtn" type="button">Sign in with Google</button>
-      <button id="syncNowBtn" type="button" class="secondary" style="display:none;">Sync Now</button>
-    </div>
-    <p id="syncStatus" class="status">Not signed in. Data is saved locally on this device.</p>
-  </div>
+  <header class="app-header">
+    <h1 id="appTitle">Service Tracker</h1>
+    <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Account Settings">
+      <span id="settingsBtnIcon">⚙️</span>
+      <span id="settingsBtnLabel">Settings</span>
+    </button>
+  </header>
 
   <!-- DAILY ACTIVITY REPORT -->
   <div class="card">
-    <h2>Record Activity</h2>
+    <h2 data-i18n="recordTitle">Record Activity</h2>
     <form id="activityForm">
-      <label for="date">Date</label>
+      <label for="date" data-i18n="dateLabel">Date</label>
       <input type="date" id="date" required>
 
-      <label for="hours">Hours</label>
+      <label for="hours" data-i18n="hoursLabel">Hours</label>
       <input type="number" id="hours" min="0" value="0">
 
-      <label for="minutes">Minutes</label>
+      <label for="minutes" data-i18n="minutesLabel">Minutes</label>
       <input type="number" id="minutes" min="0" max="59" value="0">
 
-      <label for="notes">Daily Notes</label>
-      <textarea id="notes" rows="3" placeholder="Notes for today..."></textarea>
+      <label for="notes" data-i18n="notesLabel">Daily Notes</label>
+      <textarea id="notes" rows="3" data-i18n-placeholder="notesPlaceholder" placeholder="Notes for today..."></textarea>
 
-      <button type="submit">Save Activity</button>
+      <button type="submit" data-i18n="saveActivityBtn">Save Activity</button>
     </form>
   </div>
 
   <!-- SERVICE YEAR SUMMARY -->
   <div class="card">
-    <h2>Service Year Totals</h2>
-    <p><strong>Current Service Year:</strong> <span id="syLabel"></span></p>
-    <p><strong>Total Time:</strong> <span id="syTime">0 hrs 0 mins</span></p>
+    <h2 data-i18n="summaryTitle">Service Year Totals</h2>
+    <p><strong data-i18n="currentSYLabel">Current Service Year:</strong> <span id="syLabel"></span></p>
+    <p><strong data-i18n="totalTimeLabel">Total Time:</strong> <span id="syTime">0 hrs 0 mins</span></p>
   </div>
 
   <!-- INTERESTED PEOPLE / BIBLE STUDIES -->
   <div class="card">
-    <h2>Contacts & Studies</h2>
+    <h2 data-i18n="contactsTitle">Contacts & Studies</h2>
     <form id="contactForm">
-      <label for="cName">Name</label>
+      <label for="cName" data-i18n="nameLabel">Name</label>
       <input type="text" id="cName" required>
 
-      <label for="cType">Type</label>
+      <label for="cType" data-i18n="typeLabel">Type</label>
       <select id="cType">
-        <option value="Return Visit">Return Visit</option>
-        <option value="Bible Study">Bible Study</option>
+        <option value="Return Visit" data-i18n="rvOption">Return Visit</option>
+        <option value="Bible Study" data-i18n="bsOption">Bible Study</option>
       </select>
 
-      <label for="cNotes">Notes</label>
-      <textarea id="cNotes" rows="2" placeholder="Topics discussed, questions..."></textarea>
+      <label for="cNotes" data-i18n="contactNotesLabel">Notes</label>
+      <textarea id="cNotes" rows="2" data-i18n-placeholder="contactNotesPlaceholder" placeholder="Topics discussed, questions..."></textarea>
 
-      <button type="submit">Add Contact</button>
+      <button type="submit" data-i18n="addContactBtn">Add Contact</button>
     </form>
 
-    <h3>Saved Contacts</h3>
+    <h3 data-i18n="savedContactsTitle" style="margin-top: 1.25rem;">Saved Contacts</h3>
     <div id="contactList"></div>
+  </div>
+
+  <!-- ACCOUNT & SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settingsHeading" data-i18n="settingsTitle">Account & Settings</h2>
+        <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Account Info -->
+      <div class="profile-box">
+        <div class="avatar" id="profileAvatar">?</div>
+        <div class="profile-meta">
+          <div class="profile-name" id="profileName">Guest (Local Only)</div>
+          <div class="profile-email" id="profileEmail">Not signed in</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="signInBtn" type="button" data-i18n="signInBtn">Sign in with Google</button>
+        <button id="syncNowBtn" type="button" class="secondary" style="display:none;" data-i18n="syncNowBtn">Sync Now</button>
+      </div>
+      <button id="signOutBtn" type="button" class="danger" style="display:none;" data-i18n="signOutBtn">Sign Out</button>
+      <p id="syncStatus" class="status"></p>
+
+      <hr class="setting-divider">
+
+      <!-- Language Selector -->
+      <label for="langSelect" data-i18n="languageLabel">Language</label>
+      <select id="langSelect">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+
+      <!-- Theme Selector -->
+      <label data-i18n="themeLabel" style="margin-top: 1rem;">Theme</label>
+      <div class="theme-toggle">
+        <button type="button" class="theme-btn" id="themeLightBtn" data-i18n="lightTheme">☀️ Light</button>
+        <button type="button" class="theme-btn" id="themeDarkBtn" data-i18n="darkTheme">🌙 Dark</button>
+      </div>
+    </div>
   </div>
 
   <script>
     // --- CONFIG ---
     const CLIENT_ID = '617567965267-cn7if1e93pa15bsjl0e6r8fhde1qjo86.apps.googleusercontent.com';
-    const SCOPES = 'https://www.googleapis.com/auth/drive.appdata';
+    const SCOPES = 'https://www.googleapis.com/auth/drive.appdata openid email profile';
     const DATA_FILENAME = 'jw_service_data.json';
+
+    const TRANSLATIONS = {
+      en: {
+        appTitle: 'Service Tracker',
+        settingsBtn: 'Settings',
+        settingsTitle: 'Account & Settings',
+        recordTitle: 'Record Activity',
+        dateLabel: 'Date',
+        hoursLabel: 'Hours',
+        minutesLabel: 'Minutes',
+        notesLabel: 'Daily Notes',
+        notesPlaceholder: 'Notes for today...',
+        saveActivityBtn: 'Save Activity',
+        summaryTitle: 'Service Year Totals',
+        currentSYLabel: 'Current Service Year:',
+        totalTimeLabel: 'Total Time:',
+        contactsTitle: 'Contacts & Studies',
+        nameLabel: 'Name',
+        typeLabel: 'Type',
+        rvOption: 'Return Visit',
+        bsOption: 'Bible Study',
+        contactNotesLabel: 'Notes',
+        contactNotesPlaceholder: 'Topics discussed, questions...',
+        addContactBtn: 'Add Contact',
+        savedContactsTitle: 'Saved Contacts',
+        addCalLink: '+ Add Next Visit to Google Calendar',
+        guestName: 'Guest (Local Only)',
+        notSignedInEmail: 'Not signed in',
+        signInBtn: 'Sign in with Google',
+        reconnectBtn: 'Reconnect Google',
+        syncNowBtn: 'Sync Now',
+        signOutBtn: 'Sign Out',
+        languageLabel: 'Language',
+        themeLabel: 'Theme',
+        lightTheme: '☀️ Light',
+        darkTheme: '🌙 Dark',
+        statusLocal: 'Not signed in. Data is saved locally on this device.',
+        statusOfflineAuth: 'Google Sign-In unavailable (offline). Data is saved locally.',
+        statusSyncing: 'Signed in. Syncing with Google Drive...',
+        statusSaving: 'Saving to Google Drive...',
+        statusSynced: 'Synced with Google Drive',
+        statusBackedUp: 'Backed up to Google Drive',
+        statusSignedOut: 'Signed out. Local data stays on this device.',
+        noContacts: 'No contacts saved yet.',
+        hrsLabel: 'hrs',
+        minsLabel: 'mins'
+      },
+      es: {
+        appTitle: 'Registro de Servicio',
+        settingsBtn: 'Ajustes',
+        settingsTitle: 'Cuenta y Ajustes',
+        recordTitle: 'Registrar Actividad',
+        dateLabel: 'Fecha',
+        hoursLabel: 'Horas',
+        minutesLabel: 'Minutos',
+        notesLabel: 'Notas del Día',
+        notesPlaceholder: 'Notas de hoy...',
+        saveActivityBtn: 'Guardar Actividad',
+        summaryTitle: 'Totales del Año de Servicio',
+        currentSYLabel: 'Año de Servicio Actual:',
+        totalTimeLabel: 'Tiempo Total:',
+        contactsTitle: 'Contactos y Cursos',
+        nameLabel: 'Nombre',
+        typeLabel: 'Tipo',
+        rvOption: 'Revisita',
+        bsOption: 'Curso Bíblico',
+        contactNotesLabel: 'Notas',
+        contactNotesPlaceholder: 'Temas conversados, preguntas...',
+        addContactBtn: 'Agregar Contacto',
+        savedContactsTitle: 'Contactos Guardados',
+        addCalLink: '+ Agregar próxima visita a Google Calendar',
+        guestName: 'Invitado (Solo Local)',
+        notSignedInEmail: 'Sesión no iniciada',
+        signInBtn: 'Iniciar sesión con Google',
+        reconnectBtn: 'Reconectar Google',
+        syncNowBtn: 'Sincronizar',
+        signOutBtn: 'Cerrar sesión',
+        languageLabel: 'Idioma',
+        themeLabel: 'Tema',
+        lightTheme: '☀️ Claro',
+        darkTheme: '🌙 Oscuro',
+        statusLocal: 'Sesión no iniciada. Los datos se guardan en este dispositivo.',
+        statusOfflineAuth: 'Inicio de sesión no disponible (sin conexión). Guardado local.',
+        statusSyncing: 'Sesión iniciada. Sincronizando con Google Drive...',
+        statusSaving: 'Guardando en Google Drive...',
+        statusSynced: 'Sincronizado con Google Drive',
+        statusBackedUp: 'Respaldado en Google Drive',
+        statusSignedOut: 'Sesión cerrada. Los datos locales siguen en este dispositivo.',
+        noContacts: 'Aún no hay contactos guardados.',
+        hrsLabel: 'h',
+        minsLabel: 'min'
+      }
+    };
 
     let tokenClient = null;
     let accessToken = null;
     let driveFileId = null;
 
-    // 1. Register Service Worker for Offline Capabilities
+    // Preferences & Profile from localStorage
+    let currentLang = localStorage.getItem('jw_lang') || 'en';
+    let currentTheme = localStorage.getItem('jw_theme') || 'light';
+    let userProfile = JSON.parse(localStorage.getItem('jw_user_profile') || 'null');
+    let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
+    let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
+
+    function t(key) {
+      return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+    }
+
+    // 1. Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
@@ -112,19 +460,79 @@
       });
     }
 
-    // 2. Default Date
-    document.getElementById('date').valueAsDate = new Date();
-
-    // Helper: Service Year (Sep 1 - Aug 31)
-    function getServiceYear(dateObj) {
-      const year = dateObj.getFullYear();
-      const month = dateObj.getMonth();
-      return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
+    // 2. Theme Handling
+    function applyTheme(theme) {
+      currentTheme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      localStorage.setItem('jw_theme', currentTheme);
+      document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#111827' : '#0066cc');
+      document.getElementById('themeLightBtn').classList.toggle('active', currentTheme === 'light');
+      document.getElementById('themeDarkBtn').classList.toggle('active', currentTheme === 'dark');
     }
 
-    // Load Local Data
-    let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
-    let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
+    document.getElementById('themeLightBtn').addEventListener('click', () => applyTheme('light'));
+    document.getElementById('themeDarkBtn').addEventListener('click', () => applyTheme('dark'));
+
+    // 3. Language Handling
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'en';
+      localStorage.setItem('jw_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.getElementById('langSelect').value = currentLang;
+      document.getElementById('appTitle').innerText = t('appTitle');
+      document.getElementById('settingsBtnLabel').innerText = t('settingsBtn');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.innerText = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+      });
+
+      renderProfile();
+      updateTotals();
+      renderContacts();
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => applyLanguage(e.target.value));
+
+    // 4. Settings Modal Controls
+    const settingsModal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+
+    // 5. Profile UI
+    function renderProfile() {
+      const avatar = document.getElementById('profileAvatar');
+      const nameEl = document.getElementById('profileName');
+      const emailEl = document.getElementById('profileEmail');
+      const signInBtn = document.getElementById('signInBtn');
+      const syncNowBtn = document.getElementById('syncNowBtn');
+      const signOutBtn = document.getElementById('signOutBtn');
+
+      if (userProfile && userProfile.email) {
+        nameEl.innerText = userProfile.name || userProfile.email;
+        emailEl.innerText = userProfile.email;
+        if (userProfile.picture) {
+          avatar.innerHTML = `<img src="${userProfile.picture}" alt="">`;
+        } else {
+          avatar.innerText = (userProfile.name || userProfile.email).charAt(0).toUpperCase();
+        }
+        signInBtn.innerText = accessToken ? t('reconnectBtn') : t('signInBtn');
+        syncNowBtn.style.display = accessToken ? 'block' : 'none';
+        signOutBtn.style.display = 'block';
+      } else {
+        nameEl.innerText = t('guestName');
+        emailEl.innerText = t('notSignedInEmail');
+        avatar.innerText = '?';
+        signInBtn.innerText = t('signInBtn');
+        syncNowBtn.style.display = 'none';
+        signOutBtn.style.display = 'none';
+      }
+    }
 
     function setStatus(msg) {
       document.getElementById('syncStatus').innerText = msg;
@@ -135,10 +543,19 @@
       localStorage.setItem('jw_contacts', JSON.stringify(contacts));
     }
 
-    // --- GOOGLE DRIVE APP DATA SYNC ---
+    // 6. Default Date & Service Year Helper
+    document.getElementById('date').valueAsDate = new Date();
+
+    function getServiceYear(dateObj) {
+      const year = dateObj.getFullYear();
+      const month = dateObj.getMonth();
+      return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
+    }
+
+    // 7. Google Identity & Drive Sync
     function initGoogleAuth() {
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
-        setStatus('Google Sign-In unavailable (offline). Data is saved locally.');
+        setStatus(t('statusOfflineAuth'));
         return;
       }
       tokenClient = google.accounts.oauth2.initTokenClient({
@@ -150,12 +567,30 @@
             return;
           }
           accessToken = resp.access_token;
-          document.getElementById('signInBtn').innerText = 'Reconnect Google';
-          document.getElementById('syncNowBtn').style.display = 'block';
-          setStatus('Signed in. Syncing with Google Drive...');
+          setStatus(t('statusSyncing'));
+          await fetchUserProfile();
+          renderProfile();
           await loadFromDrive();
         }
       });
+    }
+
+    async function fetchUserProfile() {
+      try {
+        const res = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        if (!res.ok) return;
+        const info = await res.json();
+        userProfile = {
+          name: info.name || '',
+          email: info.email || '',
+          picture: info.picture || ''
+        };
+        localStorage.setItem('jw_user_profile', JSON.stringify(userProfile));
+      } catch (err) {
+        console.log('Could not load user profile:', err);
+      }
     }
 
     document.getElementById('signInBtn').addEventListener('click', () => {
@@ -165,6 +600,18 @@
 
     document.getElementById('syncNowBtn').addEventListener('click', async () => {
       await saveToDrive();
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      if (accessToken && window.google && google.accounts && google.accounts.oauth2) {
+        google.accounts.oauth2.revoke(accessToken, () => {});
+      }
+      accessToken = null;
+      driveFileId = null;
+      userProfile = null;
+      localStorage.removeItem('jw_user_profile');
+      renderProfile();
+      setStatus(t('statusSignedOut'));
     });
 
     async function findDriveFile() {
@@ -182,7 +629,6 @@
       try {
         driveFileId = await findDriveFile();
         if (!driveFileId) {
-          // No backup yet — upload current local data
           await saveToDrive();
           return;
         }
@@ -192,7 +638,6 @@
         if (!res.ok) throw new Error('Could not download backup.');
         const remote = await res.json();
         if (Array.isArray(remote.activities) && Array.isArray(remote.contacts)) {
-          // Merge cleanly: if local has data and remote is empty, keep local
           if (remote.activities.length === 0 && remote.contacts.length === 0 && (activities.length > 0 || contacts.length > 0)) {
             await saveToDrive();
           } else {
@@ -201,18 +646,18 @@
             saveLocal();
             updateTotals();
             renderContacts();
-            setStatus('Synced with Google Drive (' + new Date().toLocaleTimeString() + ').');
+            setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
           }
         }
       } catch (err) {
-        setStatus('Sync error: ' + err.message + ' (local data is safe).');
+        setStatus('Sync error: ' + err.message);
       }
     }
 
     async function saveToDrive() {
       if (!accessToken) return;
       try {
-        setStatus('Saving to Google Drive...');
+        setStatus(t('statusSaving'));
         if (!driveFileId) driveFileId = await findDriveFile();
 
         const payload = JSON.stringify({ activities, contacts, updatedAt: new Date().toISOString() });
@@ -245,13 +690,13 @@
         if (!res.ok) throw new Error('Upload failed.');
         const saved = await res.json();
         driveFileId = saved.id;
-        setStatus('Backed up to Google Drive (' + new Date().toLocaleTimeString() + ').');
+        setStatus(`${t('statusBackedUp')} (${new Date().toLocaleTimeString()}).`);
       } catch (err) {
-        setStatus('Backup error: ' + err.message + ' (saved locally).');
+        setStatus('Backup error: ' + err.message);
       }
     }
 
-    // --- FORM SUBMISSIONS ---
+    // 8. Form Submissions
     document.getElementById('activityForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const entry = {
@@ -289,23 +734,26 @@
       return `${baseUrl}&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}`;
     }
 
-    // Render Contacts
     function renderContacts() {
       const list = document.getElementById('contactList');
       list.innerHTML = '';
+      if (contacts.length === 0) {
+        list.innerHTML = `<p class="status">${t('noContacts')}</p>`;
+        return;
+      }
       contacts.forEach(c => {
-        const calUrl = getGoogleCalendarUrl(`Return Visit: ${c.name}`, c.notes);
+        const typeLabel = c.type === 'Bible Study' ? t('bsOption') : t('rvOption');
+        const calUrl = getGoogleCalendarUrl(`${typeLabel}: ${c.name}`, c.notes);
         list.innerHTML += `
           <div class="contact-item">
-            <strong>${c.name}</strong> (${c.type})
-            <p>${c.notes}</p>
-            <a href="${calUrl}" target="_blank" style="font-size:0.85rem; color:#0066cc;">+ Add Next Visit to Google Calendar</a>
+            <strong>${c.name}</strong> (${typeLabel})
+            <p style="margin: 0.25rem 0;">${c.notes}</p>
+            <a href="${calUrl}" target="_blank">${t('addCalLink')}</a>
           </div>
         `;
       });
     }
 
-    // Update Service Year Totals
     function updateTotals() {
       const currentSY = getServiceYear(new Date());
       document.getElementById('syLabel').innerText = currentSY;
@@ -319,13 +767,14 @@
 
       const h = Math.floor(totalMins / 60);
       const m = totalMins % 60;
-      document.getElementById('syTime').innerText = `${h} hrs ${m} mins`;
+      document.getElementById('syTime').innerText = `${h} ${t('hrsLabel')} ${m} ${t('minsLabel')}`;
     }
 
     // Initial Load
     window.addEventListener('load', () => {
-      updateTotals();
-      renderContacts();
+      applyTheme(currentTheme);
+      applyLanguage(currentLang);
+      setStatus(userProfile ? '' : t('statusLocal'));
       initGoogleAuth();
     });
   </script>
