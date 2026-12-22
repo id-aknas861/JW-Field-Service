@@ -1,20 +1,16 @@
 {
-  "short_name": "ServiceTracker",
-  "name": "Field Service Tracker",
+  "name": "JW Field Assistant",
+  "short_name": "JW Assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
   "icons": [
     {
-      "src": "https://via.placeholder.com/192.png?text=App",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "https://via.placeholder.com/512.png?text=App",
-      "type": "image/png",
-      "sizes": "512x512"
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
-  ],
-  "start_url": "./index.html",
-  "background_color": "#ffffff",
-  "theme_color": "#0066cc",
-  "display": "standalone"
+  ]
 }
