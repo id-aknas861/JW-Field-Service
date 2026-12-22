@@ -173,6 +173,12 @@
     }
     button:hover { background: var(--primary-hover); }
     button.secondary { background: var(--secondary); }
+    button.outline-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.outline-btn:hover { background: var(--border); }
     button.danger { background: var(--danger); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
@@ -347,7 +353,20 @@
     .row { display: flex; gap: 0.5rem; }
     .row button { margin-top: 0.5rem; }
 
-    /* Settings Modal */
+    /* Month Log Summary Banner inside Modal */
+    .month-summary-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -366,7 +385,7 @@
       background: var(--card-bg);
       color: var(--text);
       width: 100%;
-      max-width: 420px;
+      max-width: 480px;
       border-radius: 12px;
       padding: 1.25rem;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
@@ -537,9 +556,7 @@
         </div>
       </form>
 
-      <hr class="setting-divider">
-      <h3 data-i18n="activityLogTitle">📅 Saved Activity</h3>
-      <div id="activityList"></div>
+      <button type="button" id="openActivityLogBtn" class="outline-btn" data-i18n="viewByMonthBtn">📅 View Logged Activity by Month</button>
     </section>
 
     <!-- 3. CONTACTS & STUDIES -->
@@ -571,6 +588,26 @@
       <div id="contactList"></div>
     </section>
 
+  </div>
+
+  <!-- MONTHLY ACTIVITY LOG MODAL -->
+  <div class="modal-backdrop" id="activityLogModal" role="dialog" aria-modal="true" aria-labelledby="activityLogHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="activityLogHeading" data-i18n="activityLogTitle">📅 Activity by Month</h2>
+        <button type="button" class="close-btn" id="closeActivityLogBtn" aria-label="Close">✕</button>
+      </div>
+
+      <label for="activityMonthSelect" data-i18n="selectMonthLabel" style="margin-top:0;">Select Month</label>
+      <select id="activityMonthSelect"></select>
+
+      <div class="month-summary-banner">
+        <span data-i18n="monthTotalLabel">Month Total</span>
+        <strong id="selectedMonthTotal">0 hrs 0 mins</strong>
+      </div>
+
+      <div id="activityList"></div>
+    </div>
   </div>
 
   <!-- ACCOUNT & SETTINGS MODAL -->
@@ -682,8 +719,11 @@
         notesPlaceholder: 'Notes for today...',
         saveActivityBtn: 'Save Activity',
         updateActivityBtn: 'Update Activity',
-        activityLogTitle: '📅 Saved Activity',
-        noActivities: 'No activity recorded yet.',
+        viewByMonthBtn: '📅 View Logged Activity by Month',
+        activityLogTitle: '📅 Activity by Month',
+        selectMonthLabel: 'Select Month',
+        monthTotalLabel: 'Month Total',
+        noActivitiesMonth: 'No activity recorded for this month.',
         contactsTitle: '👥 Contacts & Studies',
         editContactTitle: '✏️ Edit Contact',
         nameLabel: 'Name',
@@ -705,11 +745,11 @@
         openGoogleMaps: '📍 Google Maps',
         openAppleMaps: '🗺️ Apple Maps',
         addGoogleCal: '📅 Google Calendar',
-        addAppleCal: '🍎 Apple Calendar (.ics)',
+        addAppleCal: '🍎 Apple Calendar',
         mapPrefLabel: 'Preferred Map App',
         calPrefLabel: 'Preferred Calendar App',
         prefBoth: 'Show Both',
-        appleCalOption: 'Apple Calendar (.ics)',
+        appleCalOption: 'Apple Calendar',
         guestName: 'Guest (Local Only)',
         notSignedInEmail: 'Not signed in',
         signInBtn: 'Sign in with Google',
@@ -761,8 +801,11 @@
         notesPlaceholder: 'Notas de hoy...',
         saveActivityBtn: 'Guardar Actividad',
         updateActivityBtn: 'Actualizar Actividad',
-        activityLogTitle: '📅 Actividad Guardada',
-        noActivities: 'Aún no hay actividad registrada.',
+        viewByMonthBtn: '📅 Ver Actividad por Mes',
+        activityLogTitle: '📅 Actividad por Mes',
+        selectMonthLabel: 'Seleccionar Mes',
+        monthTotalLabel: 'Total del Mes',
+        noActivitiesMonth: 'No hay actividad registrada en este mes.',
         contactsTitle: '👥 Contactos y Cursos',
         editContactTitle: '✏️ Editar Contacto',
         nameLabel: 'Nombre',
@@ -816,9 +859,10 @@
     let accessToken = null;
     let driveFileId = null;
 
-    // Edit state trackers
+    // Edit & UI state trackers
     let editingActivityId = null;
     let editingContactId = null;
+    let selectedActivityMonth = null;
 
     // Preferences & Profile from localStorage
     let currentLang = localStorage.getItem('jw_lang') || 'en';
@@ -866,6 +910,18 @@
       const h = Math.floor(abs / 60);
       const m = abs % 60;
       return `${h} ${t('hrsLabel')} ${m} ${t('minsLabel')}`;
+    }
+
+    function getCurrentMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatMonthKeyLabel(monthKey) {
+      const [y, m] = monthKey.split('-');
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      const label = d.toLocaleString(currentLang === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
     }
 
     // 1. Service Worker
@@ -921,6 +977,7 @@
       syncFormLabels();
       renderProfile();
       updateTotals();
+      renderActivityMonthOptions();
       renderActivities();
       renderContacts();
     }
@@ -956,12 +1013,28 @@
       renderContacts();
     });
 
-    // 6. Settings Modal Controls
+    // 6. Modals Controls
     const settingsModal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
     document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
     settingsModal.addEventListener('click', (e) => {
       if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+
+    const activityLogModal = document.getElementById('activityLogModal');
+    document.getElementById('openActivityLogBtn').addEventListener('click', () => {
+      renderActivityMonthOptions();
+      renderActivities();
+      activityLogModal.classList.add('open');
+    });
+    document.getElementById('closeActivityLogBtn').addEventListener('click', () => activityLogModal.classList.remove('open'));
+    activityLogModal.addEventListener('click', (e) => {
+      if (e.target === activityLogModal) activityLogModal.classList.remove('open');
+    });
+
+    document.getElementById('activityMonthSelect').addEventListener('change', (e) => {
+      selectedActivityMonth = e.target.value;
+      renderActivities();
     });
 
     // 7. Profile UI
@@ -1014,7 +1087,6 @@
 
     function getServiceYearMonthsElapsed(dateObj) {
       const month = dateObj.getMonth();
-      // September (8) = month 1 ... August (7) = month 12
       return month >= 8 ? (month - 8 + 1) : (month + 5);
     }
 
@@ -1121,6 +1193,7 @@
             ensureIds();
             saveLocal();
             updateTotals();
+            renderActivityMonthOptions();
             renderActivities();
             renderContacts();
             setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
@@ -1287,6 +1360,7 @@
       saveLocal();
       resetActivityForm();
       updateTotals();
+      renderActivityMonthOptions();
       renderActivities();
       if (accessToken && navigator.onLine) await saveToDrive();
     });
@@ -1303,6 +1377,7 @@
         document.getElementById('minutes').value = entry.minutes || 0;
         document.getElementById('notes').value = entry.notes || '';
         syncFormLabels();
+        activityLogModal.classList.remove('open');
         document.getElementById('activityCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
@@ -1315,6 +1390,7 @@
         if (String(editingActivityId) === String(id)) resetActivityForm();
         saveLocal();
         updateTotals();
+        renderActivityMonthOptions();
         renderActivities();
         if (accessToken && navigator.onLine) await saveToDrive();
       }
@@ -1387,17 +1463,48 @@
       }
     });
 
-    // 13. Renderers & Quota Calculations
+    // 13. Monthly Activity Selector & Renderers
+    function renderActivityMonthOptions() {
+      const select = document.getElementById('activityMonthSelect');
+      const monthSet = new Set([getCurrentMonthKey()]);
+      activities.forEach(a => {
+        if (a.date && a.date.length >= 7) {
+          monthSet.add(a.date.slice(0, 7));
+        }
+      });
+
+      const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+      if (!selectedActivityMonth || !months.includes(selectedActivityMonth)) {
+        selectedActivityMonth = getCurrentMonthKey();
+      }
+
+      select.innerHTML = months.map(key => {
+        const selected = key === selectedActivityMonth ? 'selected' : '';
+        return `<option value="${key}" ${selected}>${escapeHtml(formatMonthKeyLabel(key))}</option>`;
+      }).join('');
+    }
+
     function renderActivities() {
       const list = document.getElementById('activityList');
       list.innerHTML = '';
-      if (activities.length === 0) {
-        list.innerHTML = `<p class="status">${t('noActivities')}</p>`;
+
+      const monthKey = selectedActivityMonth || getCurrentMonthKey();
+      const filtered = activities
+        .filter(a => String(a.date || '').slice(0, 7) === monthKey)
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+      let totalMins = 0;
+      filtered.forEach(a => {
+        totalMins += ((parseInt(a.hours, 10) || 0) * 60) + (parseInt(a.minutes, 10) || 0);
+      });
+      document.getElementById('selectedMonthTotal').innerText = formatMinutes(totalMins);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="status">${t('noActivitiesMonth')}</p>`;
         return;
       }
 
-      const sorted = [...activities].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-      sorted.forEach(a => {
+      filtered.forEach(a => {
         const hrs = parseInt(a.hours, 10) || 0;
         const mins = parseInt(a.minutes, 10) || 0;
         list.innerHTML += `
