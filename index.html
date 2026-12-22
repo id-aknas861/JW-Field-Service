@@ -856,8 +856,27 @@
     };
 
     let tokenClient = null;
-    let accessToken = null;
+    let accessToken = localStorage.getItem('jw_access_token') || null;
+    let tokenExpiresAt = parseInt(localStorage.getItem('jw_token_expires_at') || '0', 10);
     let driveFileId = null;
+
+function isTokenValid() {
+  return Boolean(accessToken && Date.now() < tokenExpiresAt);
+}
+
+function saveToken(token, expiresInSeconds) {
+  accessToken = token;
+  tokenExpiresAt = Date.now() + ((parseInt(expiresInSeconds, 10) || 3600) - 60) * 1000;
+  localStorage.setItem('jw_access_token', accessToken);
+  localStorage.setItem('jw_token_expires_at', String(tokenExpiresAt));
+}
+
+function clearToken() {
+  accessToken = null;
+  tokenExpiresAt = 0;
+  localStorage.removeItem('jw_access_token');
+  localStorage.removeItem('jw_token_expires_at');
+}
 
     // Edit & UI state trackers
     let editingActivityId = null;
