@@ -10,19 +10,38 @@
   <meta name="theme-color" content="#0066cc">
   <link rel="apple-touch-icon" href="https://via.placeholder.com/192.png?text=App">
 
+  <!-- Google Identity Services (OAuth 2.0) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 1rem; background: #f4f6f8; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 1rem; background: #f4f6f8; color: #222; }
     .card { background: #fff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    h1 { margin-top: 0; }
     h2, h3 { margin-top: 0; }
     label { display: block; margin-top: 0.5rem; font-weight: bold; }
-    input, textarea, select, button { width: 100%; padding: 0.5rem; margin-top: 0.25rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-    button { background: #0066cc; color: #fff; border: none; font-weight: bold; margin-top: 1rem; cursor: pointer; }
+    input, textarea, select, button { width: 100%; padding: 0.5rem; margin-top: 0.25rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 1rem; }
+    button { background: #0066cc; color: #fff; border: none; font-weight: bold; margin-top: 0.75rem; cursor: pointer; }
+    button.secondary { background: #555; }
+    button:disabled { background: #aaa; cursor: not-allowed; }
     .contact-item { border-bottom: 1px solid #eee; padding-bottom: 0.5rem; margin-bottom: 0.5rem; }
+    .status { font-size: 0.9rem; color: #555; margin: 0.5rem 0 0; }
+    .row { display: flex; gap: 0.5rem; }
+    .row button { margin-top: 0.5rem; }
   </style>
 </head>
 <body>
 
   <h1>Service Tracker</h1>
+
+  <!-- GOOGLE DRIVE SYNC -->
+  <div class="card">
+    <h2>Cloud Sync (Google Drive)</h2>
+    <div class="row">
+      <button id="signInBtn" type="button">Sign in with Google</button>
+      <button id="syncNowBtn" type="button" class="secondary" style="display:none;">Sync Now</button>
+    </div>
+    <p id="syncStatus" class="status">Not signed in. Data is saved locally on this device.</p>
+  </div>
 
   <!-- DAILY ACTIVITY REPORT -->
   <div class="card">
@@ -75,19 +94,28 @@
   </div>
 
   <script>
+    // --- CONFIG ---
+    const CLIENT_ID = '617567965267-cn7if1e93pa15bsjl0e6r8fhde1qjo86.apps.googleusercontent.com';
+    const SCOPES = 'https://www.googleapis.com/auth/drive.appdata';
+    const DATA_FILENAME = 'jw_service_data.json';
+
+    let tokenClient = null;
+    let accessToken = null;
+    let driveFileId = null;
+
     // 1. Register Service Worker for Offline Capabilities
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
-          .then(reg => console.log('Service Worker Registered'))
+          .then(() => console.log('Service Worker Registered'))
           .catch(err => console.log('SW registration failed:', err));
       });
     }
 
-    // 2. Set default date to today
+    // 2. Default Date
     document.getElementById('date').valueAsDate = new Date();
 
-    // Helper: Determine Service Year (Sep 1 - Aug 31)
+    // Helper: Service Year (Sep 1 - Aug 31)
     function getServiceYear(dateObj) {
       const year = dateObj.getFullYear();
       const month = dateObj.getMonth();
@@ -98,8 +126,133 @@
     let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
     let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
 
-    // Form Submissions
-    document.getElementById('activityForm').addEventListener('submit', (e) => {
+    function setStatus(msg) {
+      document.getElementById('syncStatus').innerText = msg;
+    }
+
+    function saveLocal() {
+      localStorage.setItem('jw_activities', JSON.stringify(activities));
+      localStorage.setItem('jw_contacts', JSON.stringify(contacts));
+    }
+
+    // --- GOOGLE DRIVE APP DATA SYNC ---
+    function initGoogleAuth() {
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        setStatus('Google Sign-In unavailable (offline). Data is saved locally.');
+        return;
+      }
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: SCOPES,
+        callback: async (resp) => {
+          if (resp.error) {
+            setStatus('Sign-in failed: ' + resp.error);
+            return;
+          }
+          accessToken = resp.access_token;
+          document.getElementById('signInBtn').innerText = 'Reconnect Google';
+          document.getElementById('syncNowBtn').style.display = 'block';
+          setStatus('Signed in. Syncing with Google Drive...');
+          await loadFromDrive();
+        }
+      });
+    }
+
+    document.getElementById('signInBtn').addEventListener('click', () => {
+      if (!tokenClient) initGoogleAuth();
+      if (tokenClient) tokenClient.requestAccessToken({ prompt: '' });
+    });
+
+    document.getElementById('syncNowBtn').addEventListener('click', async () => {
+      await saveToDrive();
+    });
+
+    async function findDriveFile() {
+      const url = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent(`name='${DATA_FILENAME}'`)}&fields=files(id,name)`;
+      const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      if (!res.ok) throw new Error('Could not search Drive.');
+      const data = await res.json();
+      return data.files && data.files.length > 0 ? data.files[0].id : null;
+    }
+
+    async function loadFromDrive() {
+      if (!accessToken) return;
+      try {
+        driveFileId = await findDriveFile();
+        if (!driveFileId) {
+          // No backup yet — upload current local data
+          await saveToDrive();
+          return;
+        }
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`, {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        if (!res.ok) throw new Error('Could not download backup.');
+        const remote = await res.json();
+        if (Array.isArray(remote.activities) && Array.isArray(remote.contacts)) {
+          // Merge cleanly: if local has data and remote is empty, keep local
+          if (remote.activities.length === 0 && remote.contacts.length === 0 && (activities.length > 0 || contacts.length > 0)) {
+            await saveToDrive();
+          } else {
+            activities = remote.activities;
+            contacts = remote.contacts;
+            saveLocal();
+            updateTotals();
+            renderContacts();
+            setStatus('Synced with Google Drive (' + new Date().toLocaleTimeString() + ').');
+          }
+        }
+      } catch (err) {
+        setStatus('Sync error: ' + err.message + ' (local data is safe).');
+      }
+    }
+
+    async function saveToDrive() {
+      if (!accessToken) return;
+      try {
+        setStatus('Saving to Google Drive...');
+        if (!driveFileId) driveFileId = await findDriveFile();
+
+        const payload = JSON.stringify({ activities, contacts, updatedAt: new Date().toISOString() });
+        const metadata = driveFileId
+          ? { name: DATA_FILENAME }
+          : { name: DATA_FILENAME, parents: ['appDataFolder'] };
+
+        const boundary = '-------jwfsrBoundary';
+        const body =
+          `--${boundary}\r\n` +
+          `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+          `${JSON.stringify(metadata)}\r\n` +
+          `--${boundary}\r\n` +
+          `Content-Type: application/json\r\n\r\n` +
+          `${payload}\r\n` +
+          `--${boundary}--`;
+
+        const url = driveFileId
+          ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart`
+          : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+
+        const res = await fetch(url, {
+          method: driveFileId ? 'PATCH' : 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': `multipart/related; boundary=${boundary}`
+          },
+          body
+        });
+        if (!res.ok) throw new Error('Upload failed.');
+        const saved = await res.json();
+        driveFileId = saved.id;
+        setStatus('Backed up to Google Drive (' + new Date().toLocaleTimeString() + ').');
+      } catch (err) {
+        setStatus('Backup error: ' + err.message + ' (saved locally).');
+      }
+    }
+
+    // --- FORM SUBMISSIONS ---
+    document.getElementById('activityForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const entry = {
         date: document.getElementById('date').value,
@@ -108,13 +261,14 @@
         notes: document.getElementById('notes').value
       };
       activities.push(entry);
-      localStorage.setItem('jw_activities', JSON.stringify(activities));
+      saveLocal();
       e.target.reset();
       document.getElementById('date').valueAsDate = new Date();
       updateTotals();
+      if (accessToken && navigator.onLine) await saveToDrive();
     });
 
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const contact = {
         id: Date.now(),
@@ -123,9 +277,10 @@
         notes: document.getElementById('cNotes').value
       };
       contacts.push(contact);
-      localStorage.setItem('jw_contacts', JSON.stringify(contacts));
+      saveLocal();
       e.target.reset();
       renderContacts();
+      if (accessToken && navigator.onLine) await saveToDrive();
     });
 
     // Calendar Link Helper
@@ -168,8 +323,11 @@
     }
 
     // Initial Load
-    updateTotals();
-    renderContacts();
+    window.addEventListener('load', () => {
+      updateTotals();
+      renderContacts();
+      initGoogleAuth();
+    });
   </script>
 </body>
 </html>
