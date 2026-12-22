@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Service Tracker</title>
+  <title>JW Field Assistant</title>
 
-  <!-- PWA Manifest & Theme Color -->
+  <!-- PWA Manifest, Theme Color & App Icons -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0066cc" id="metaThemeColor">
-  <link rel="apple-touch-icon" href="https://via.placeholder.com/192.png?text=App">
+  <meta name="theme-color" content="#1e3a8a" id="metaThemeColor">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <meta name="apple-mobile-web-app-title" content="JW Assistant">
+  <meta name="apple-mobile-web-app-capable" content="yes">
 
   <!-- Google Identity Services (OAuth 2.0) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -17,29 +20,43 @@
     :root {
       --bg: #f4f6f8;
       --card-bg: #ffffff;
+      --surface: #f8fafc;
       --text: #1f2933;
       --muted: #5f6c7b;
       --border: #d9e2ec;
       --input-bg: #ffffff;
-      --primary: #0066cc;
-      --primary-hover: #0052a3;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
       --secondary: #4b5563;
       --danger: #c53030;
+      --status-green: #15803d;
+      --status-green-bg: #dcfce7;
+      --status-red: #b91c1c;
+      --status-red-bg: #fee2e2;
+      --status-purple: #6b21a8;
+      --status-purple-bg: #f3e8ff;
       --shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
       --overlay: rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="dark"] {
-      --bg: #111827;
-      --card-bg: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #374151;
-      --input-bg: #111827;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --surface: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --input-bg: #0f172a;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
-      --secondary: #4b5563;
+      --secondary: #475569;
       --danger: #ef4444;
+      --status-green: #4ade80;
+      --status-green-bg: rgba(34, 197, 94, 0.16);
+      --status-red: #f87171;
+      --status-red-bg: rgba(239, 68, 68, 0.16);
+      --status-purple: #c084fc;
+      --status-purple-bg: rgba(168, 85, 247, 0.2);
       --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       --overlay: rgba(0, 0, 0, 0.65);
     }
@@ -53,6 +70,11 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
+    .app-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
     .app-header {
       display: flex;
       justify-content: space-between;
@@ -61,9 +83,28 @@
       gap: 0.75rem;
     }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+
     .app-header h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .icon-btn {
@@ -74,33 +115,48 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       box-shadow: var(--shadow);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .card {
       background: var(--card-bg);
-      padding: 1rem;
-      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
       margin-bottom: 1rem;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
     }
 
-    h2, h3 { margin-top: 0; }
-    label { display: block; margin-top: 0.65rem; font-weight: 600; font-size: 0.95rem; }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    label { display: block; margin-top: 0.65rem; font-weight: 600; font-size: 0.92rem; }
 
     input, textarea, select, button {
       width: 100%;
       padding: 0.6rem;
       margin-top: 0.25rem;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       box-sizing: border-box;
       font-size: 1rem;
       background: var(--input-bg);
@@ -119,6 +175,95 @@
     button.secondary { background: var(--secondary); }
     button.danger { background: var(--danger); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Summary Grid & Status Badges */
+    .summary-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .summary-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .summary-meta strong { color: var(--text); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0.15rem 0;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .status-green {
+      color: var(--status-green);
+      background: var(--status-green-bg);
+    }
+    .status-red {
+      color: var(--status-red);
+      background: var(--status-red-bg);
+    }
+    .status-purple {
+      color: var(--status-purple);
+      background: var(--status-purple-bg);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.6rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .fill-green { background: var(--status-green); }
+    .fill-red { background: var(--status-red); }
+    .fill-purple { background: var(--status-purple); }
 
     .list-item {
       border-bottom: 1px solid var(--border);
@@ -160,9 +305,6 @@
       background: none;
       text-decoration: underline;
     }
-    .action-link.danger-link {
-      color: var(--danger);
-    }
 
     .small-btn-row {
       display: flex;
@@ -175,7 +317,7 @@
       padding: 0.32rem 0.7rem;
       font-size: 0.85rem;
       border-radius: 5px;
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
     }
@@ -237,7 +379,7 @@
       align-items: center;
       margin-bottom: 1rem;
     }
-    .modal-header h2 { margin: 0; font-size: 1.25rem; }
+    .modal-header h2 { margin: 0; font-size: 1.2rem; }
     .close-btn {
       width: auto;
       margin: 0;
@@ -254,7 +396,7 @@
       gap: 0.75rem;
       padding: 0.75rem;
       border-radius: 8px;
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       margin-bottom: 0.5rem;
     }
@@ -296,7 +438,7 @@
     }
     .theme-btn {
       margin-top: 0;
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       font-weight: 600;
@@ -309,83 +451,133 @@
   </style>
 </head>
 <body>
+  <div class="app-container">
 
-  <header class="app-header">
-    <h1 id="appTitle">Service Tracker</h1>
-    <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Account Settings">
-      <span id="settingsBtnIcon">⚙️</span>
-      <span id="settingsBtnLabel">Settings</span>
-    </button>
-  </header>
-
-  <!-- DAILY ACTIVITY REPORT -->
-  <div class="card" id="activityCard">
-    <h2 id="activityFormTitle" data-i18n="recordTitle">Record Activity</h2>
-    <form id="activityForm">
-      <label for="date" data-i18n="dateLabel">Date</label>
-      <input type="date" id="date" required>
-
-      <label for="hours" data-i18n="hoursLabel">Hours</label>
-      <input type="number" id="hours" min="0" value="0">
-
-      <label for="minutes" data-i18n="minutesLabel">Minutes</label>
-      <input type="number" id="minutes" min="0" max="59" value="0">
-
-      <label for="notes" data-i18n="notesLabel">Daily Notes</label>
-      <textarea id="notes" rows="3" data-i18n-placeholder="notesPlaceholder" placeholder="Notes for today..."></textarea>
-
-      <div class="row">
-        <button type="submit" id="saveActivityBtn">Save Activity</button>
-        <button type="button" id="cancelActivityEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+    <!-- APP HEADER -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="./icon.svg" alt="JW Field Assistant logo" class="brand-icon">
+        <h1 id="appTitle">JW Field Assistant</h1>
       </div>
-    </form>
-  </div>
+      <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Account Settings">
+        <span>⚙️</span>
+        <span id="settingsBtnLabel">Settings</span>
+      </button>
+    </header>
 
-  <!-- SERVICE YEAR SUMMARY & ACTIVITY LOG -->
-  <div class="card">
-    <h2 data-i18n="summaryTitle">Service Year Totals</h2>
-    <p><strong data-i18n="currentSYLabel">Current Service Year:</strong> <span id="syLabel"></span></p>
-    <p><strong data-i18n="totalTimeLabel">Total Time:</strong> <span id="syTime">0 hrs 0 mins</span></p>
+    <!-- 1. SERVICE SUMMARY (YTD + QUICK MONTHLY) -->
+    <section class="card" id="summaryCard">
+      <h2 data-i18n="summaryTitle">📊 Service Summary</h2>
 
-    <hr class="setting-divider">
-    <h3 data-i18n="activityLogTitle">Saved Activity</h3>
-    <div id="activityList"></div>
-  </div>
-
-  <!-- INTERESTED PEOPLE / BIBLE STUDIES -->
-  <div class="card" id="contactCard">
-    <h2 id="contactFormTitle" data-i18n="contactsTitle">Contacts & Studies</h2>
-    <form id="contactForm">
-      <label for="cName" data-i18n="nameLabel">Name</label>
-      <input type="text" id="cName" required>
-
-      <label for="cType" data-i18n="typeLabel">Type</label>
-      <select id="cType">
-        <option value="Return Visit" data-i18n="rvOption">Return Visit</option>
-        <option value="Bible Study" data-i18n="bsOption">Bible Study</option>
-      </select>
-
-      <label for="cAddress" data-i18n="addressLabel">Address</label>
-      <input type="text" id="cAddress" data-i18n-placeholder="addressPlaceholder" placeholder="123 Main St, City, State">
-
-      <label for="cNotes" data-i18n="contactNotesLabel">Notes</label>
-      <textarea id="cNotes" rows="2" data-i18n-placeholder="contactNotesPlaceholder" placeholder="Topics discussed, questions..."></textarea>
-
-      <div class="row">
-        <button type="submit" id="saveContactBtn">Add Contact</button>
-        <button type="button" id="cancelContactEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+      <div class="summary-top-row">
+        <div class="summary-meta">
+          <span data-i18n="currentSYLabel">Service Year:</span> <strong id="syLabel"></strong>
+          <span id="syMonthProgress"></span>
+        </div>
+        <div style="min-width: 190px;">
+          <select id="inlineRoleSelect" aria-label="Service Role">
+            <option value="regular" data-i18n="roleRegular">Regular Pioneer (600 hrs/yr)</option>
+            <option value="auxiliary" data-i18n="roleAuxiliary">Auxiliary Pioneer (360 hrs/yr)</option>
+            <option value="publisher" data-i18n="rolePublisher">Publisher (No Quota)</option>
+          </select>
+        </div>
       </div>
-    </form>
 
-    <h3 data-i18n="savedContactsTitle" style="margin-top: 1.25rem;">Saved Contacts</h3>
-    <div id="contactList"></div>
+      <div class="summary-grid">
+        <!-- YTD Progress Card -->
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="ytdBoxLabel">📈 Year-to-Date (YTD)</div>
+          <div class="stat-value" id="ytdActual">0 hrs 0 mins</div>
+          <p class="stat-sub" id="ytdTargetLine"></p>
+          <p class="stat-sub" id="annualQuotaLine"></p>
+          <div id="ytdVarianceBadge"></div>
+          <div class="progress-track" id="ytdProgressTrack">
+            <div class="progress-fill" id="ytdProgressFill"></div>
+          </div>
+        </div>
+
+        <!-- Quick Monthly Summary Card -->
+        <div class="stat-box">
+          <div class="stat-label" id="monthBoxLabel">🗓️ This Month</div>
+          <div class="stat-value" id="monthActual">0 hrs 0 mins</div>
+          <p class="stat-sub" id="monthTargetLine"></p>
+          <p class="stat-sub" id="monthEntriesLine"></p>
+          <div id="monthVarianceBadge"></div>
+          <div class="progress-track" id="monthProgressTrack">
+            <div class="progress-fill" id="monthProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RECORD ACTIVITY -->
+    <section class="card" id="activityCard">
+      <h2 id="activityFormTitle" data-i18n="recordTitle">⏱️ Record Activity</h2>
+      <form id="activityForm">
+        <label for="date" data-i18n="dateLabel">Date</label>
+        <input type="date" id="date" required>
+
+        <div class="row">
+          <div style="flex:1;">
+            <label for="hours" data-i18n="hoursLabel">Hours</label>
+            <input type="number" id="hours" min="0" value="0">
+          </div>
+          <div style="flex:1;">
+            <label for="minutes" data-i18n="minutesLabel">Minutes</label>
+            <input type="number" id="minutes" min="0" max="59" value="0">
+          </div>
+        </div>
+
+        <label for="notes" data-i18n="notesLabel">Daily Notes</label>
+        <textarea id="notes" rows="3" data-i18n-placeholder="notesPlaceholder" placeholder="Notes for today..."></textarea>
+
+        <div class="row">
+          <button type="submit" id="saveActivityBtn">Save Activity</button>
+          <button type="button" id="cancelActivityEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+
+      <hr class="setting-divider">
+      <h3 data-i18n="activityLogTitle">📅 Saved Activity</h3>
+      <div id="activityList"></div>
+    </section>
+
+    <!-- 3. CONTACTS & STUDIES -->
+    <section class="card" id="contactCard">
+      <h2 id="contactFormTitle" data-i18n="contactsTitle">👥 Contacts & Studies</h2>
+      <form id="contactForm">
+        <label for="cName" data-i18n="nameLabel">Name</label>
+        <input type="text" id="cName" required>
+
+        <label for="cType" data-i18n="typeLabel">Type</label>
+        <select id="cType">
+          <option value="Return Visit" data-i18n="rvOption">Return Visit</option>
+          <option value="Bible Study" data-i18n="bsOption">Bible Study</option>
+        </select>
+
+        <label for="cAddress" data-i18n="addressLabel">Address</label>
+        <input type="text" id="cAddress" data-i18n-placeholder="addressPlaceholder" placeholder="123 Main St, City, State">
+
+        <label for="cNotes" data-i18n="contactNotesLabel">Notes</label>
+        <textarea id="cNotes" rows="2" data-i18n-placeholder="contactNotesPlaceholder" placeholder="Topics discussed, questions..."></textarea>
+
+        <div class="row">
+          <button type="submit" id="saveContactBtn">Add Contact</button>
+          <button type="button" id="cancelContactEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+
+      <h3 data-i18n="savedContactsTitle" style="margin-top: 1.25rem;">📒 Saved Contacts</h3>
+      <div id="contactList"></div>
+    </section>
+
   </div>
 
   <!-- ACCOUNT & SETTINGS MODAL -->
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="settingsHeading" data-i18n="settingsTitle">Account & Settings</h2>
+        <h2 id="settingsHeading" data-i18n="settingsTitle">⚙️ Account & Settings</h2>
         <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
       </div>
 
@@ -406,6 +598,14 @@
       <p id="syncStatus" class="status"></p>
 
       <hr class="setting-divider">
+
+      <!-- Pioneer / Service Role -->
+      <label for="rolePrefSelect" data-i18n="rolePrefLabel">Service Role / Quota</label>
+      <select id="rolePrefSelect">
+        <option value="regular" data-i18n="roleRegular">Regular Pioneer (600 hrs/yr)</option>
+        <option value="auxiliary" data-i18n="roleAuxiliary">Auxiliary Pioneer (360 hrs/yr)</option>
+        <option value="publisher" data-i18n="rolePublisher">Publisher (No Quota)</option>
+      </select>
 
       <!-- Language Selector -->
       <label for="langSelect" data-i18n="languageLabel">Language</label>
@@ -445,13 +645,36 @@
     const SCOPES = 'https://www.googleapis.com/auth/drive.appdata openid email profile';
     const DATA_FILENAME = 'jw_service_data.json';
 
+    const ROLE_CONFIG = {
+      regular: { annualHours: 600, monthlyHours: 50 },
+      auxiliary: { annualHours: 360, monthlyHours: 30 },
+      publisher: { annualHours: 0, monthlyHours: 0 }
+    };
+
     const TRANSLATIONS = {
       en: {
-        appTitle: 'Service Tracker',
+        appTitle: 'JW Field Assistant',
         settingsBtn: 'Settings',
-        settingsTitle: 'Account & Settings',
-        recordTitle: 'Record Activity',
-        editActivityTitle: 'Edit Activity',
+        settingsTitle: '⚙️ Account & Settings',
+        summaryTitle: '📊 Service Summary',
+        currentSYLabel: 'Service Year:',
+        monthsInLabel: 'Month {n} of 12',
+        ytdBoxLabel: '📈 Year-to-Date (YTD)',
+        ytdTargetPrefix: 'Target to date:',
+        annualQuotaPrefix: 'Annual quota:',
+        monthlyTargetPrefix: 'Monthly goal:',
+        noQuotaNote: 'Tracking total hours (no quota set).',
+        onTargetLabel: 'On target',
+        aheadLabel: 'ahead of quota',
+        behindLabel: 'behind quota',
+        entriesLabel: 'entries logged this month',
+        entrySingleLabel: 'entry logged this month',
+        rolePrefLabel: 'Service Role / Quota',
+        roleRegular: 'Regular Pioneer (600 hrs/yr)',
+        roleAuxiliary: 'Auxiliary Pioneer (360 hrs/yr)',
+        rolePublisher: 'Publisher (No Quota)',
+        recordTitle: '⏱️ Record Activity',
+        editActivityTitle: '✏️ Edit Activity',
         dateLabel: 'Date',
         hoursLabel: 'Hours',
         minutesLabel: 'Minutes',
@@ -459,13 +682,10 @@
         notesPlaceholder: 'Notes for today...',
         saveActivityBtn: 'Save Activity',
         updateActivityBtn: 'Update Activity',
-        summaryTitle: 'Service Year Totals',
-        currentSYLabel: 'Current Service Year:',
-        totalTimeLabel: 'Total Time:',
-        activityLogTitle: 'Saved Activity',
+        activityLogTitle: '📅 Saved Activity',
         noActivities: 'No activity recorded yet.',
-        contactsTitle: 'Contacts & Studies',
-        editContactTitle: 'Edit Contact',
+        contactsTitle: '👥 Contacts & Studies',
+        editContactTitle: '✏️ Edit Contact',
         nameLabel: 'Name',
         typeLabel: 'Type',
         rvOption: 'Return Visit',
@@ -476,7 +696,7 @@
         contactNotesPlaceholder: 'Topics discussed, questions...',
         addContactBtn: 'Add Contact',
         updateContactBtn: 'Update Contact',
-        savedContactsTitle: 'Saved Contacts',
+        savedContactsTitle: '📒 Saved Contacts',
         editBtn: 'Edit',
         deleteBtn: 'Delete',
         cancelBtn: 'Cancel',
@@ -512,11 +732,28 @@
         minsLabel: 'mins'
       },
       es: {
-        appTitle: 'Registro de Servicio',
+        appTitle: 'JW Field Assistant',
         settingsBtn: 'Ajustes',
-        settingsTitle: 'Cuenta y Ajustes',
-        recordTitle: 'Registrar Actividad',
-        editActivityTitle: 'Editar Actividad',
+        settingsTitle: '⚙️ Cuenta y Ajustes',
+        summaryTitle: '📊 Resumen de Servicio',
+        currentSYLabel: 'Año de Servicio:',
+        monthsInLabel: 'Mes {n} de 12',
+        ytdBoxLabel: '📈 Acumulado del Año (YTD)',
+        ytdTargetPrefix: 'Meta hasta la fecha:',
+        annualQuotaPrefix: 'Meta anual:',
+        monthlyTargetPrefix: 'Meta mensual:',
+        noQuotaNote: 'Registrando horas totales (sin meta fija).',
+        onTargetLabel: 'En meta',
+        aheadLabel: 'sobre la meta',
+        behindLabel: 'debajo de la meta',
+        entriesLabel: 'registros este mes',
+        entrySingleLabel: 'registro este mes',
+        rolePrefLabel: 'Rol de Servicio / Meta',
+        roleRegular: 'Precursor Regular (600 h/año)',
+        roleAuxiliary: 'Precursor Auxiliar (360 h/año)',
+        rolePublisher: 'Publicador (Sin meta)',
+        recordTitle: '⏱️ Registrar Actividad',
+        editActivityTitle: '✏️ Editar Actividad',
         dateLabel: 'Fecha',
         hoursLabel: 'Horas',
         minutesLabel: 'Minutos',
@@ -524,13 +761,10 @@
         notesPlaceholder: 'Notas de hoy...',
         saveActivityBtn: 'Guardar Actividad',
         updateActivityBtn: 'Actualizar Actividad',
-        summaryTitle: 'Totales del Año de Servicio',
-        currentSYLabel: 'Año de Servicio Actual:',
-        totalTimeLabel: 'Tiempo Total:',
-        activityLogTitle: 'Actividad Guardada',
+        activityLogTitle: '📅 Actividad Guardada',
         noActivities: 'Aún no hay actividad registrada.',
-        contactsTitle: 'Contactos y Cursos',
-        editContactTitle: 'Editar Contacto',
+        contactsTitle: '👥 Contactos y Cursos',
+        editContactTitle: '✏️ Editar Contacto',
         nameLabel: 'Nombre',
         typeLabel: 'Tipo',
         rvOption: 'Revisita',
@@ -541,7 +775,7 @@
         contactNotesPlaceholder: 'Temas conversados, preguntas...',
         addContactBtn: 'Agregar Contacto',
         updateContactBtn: 'Actualizar Contacto',
-        savedContactsTitle: 'Contactos Guardados',
+        savedContactsTitle: '📒 Contactos Guardados',
         editBtn: 'Editar',
         deleteBtn: 'Eliminar',
         cancelBtn: 'Cancelar',
@@ -589,6 +823,7 @@
     // Preferences & Profile from localStorage
     let currentLang = localStorage.getItem('jw_lang') || 'en';
     let currentTheme = localStorage.getItem('jw_theme') || 'light';
+    let serviceRole = localStorage.getItem('jw_service_role') || 'regular';
     let mapPref = localStorage.getItem('jw_map_pref') || 'both';
     let calPref = localStorage.getItem('jw_cal_pref') || 'both';
     let userProfile = JSON.parse(localStorage.getItem('jw_user_profile') || 'null');
@@ -626,6 +861,13 @@
       }[ch]));
     }
 
+    function formatMinutes(totalMins) {
+      const abs = Math.abs(Math.round(totalMins));
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      return `${h} ${t('hrsLabel')} ${m} ${t('minsLabel')}`;
+    }
+
     // 1. Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -640,7 +882,7 @@
       currentTheme = theme === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', currentTheme);
       localStorage.setItem('jw_theme', currentTheme);
-      document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#111827' : '#0066cc');
+      document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#0f172a' : '#1e3a8a');
       document.getElementById('themeLightBtn').classList.toggle('active', currentTheme === 'light');
       document.getElementById('themeDarkBtn').classList.toggle('active', currentTheme === 'dark');
     }
@@ -648,7 +890,19 @@
     document.getElementById('themeLightBtn').addEventListener('click', () => applyTheme('light'));
     document.getElementById('themeDarkBtn').addEventListener('click', () => applyTheme('dark'));
 
-    // 3. Language Handling
+    // 3. Role / Quota Handling
+    function applyRole(role) {
+      serviceRole = ROLE_CONFIG[role] ? role : 'regular';
+      localStorage.setItem('jw_service_role', serviceRole);
+      document.getElementById('inlineRoleSelect').value = serviceRole;
+      document.getElementById('rolePrefSelect').value = serviceRole;
+      updateTotals();
+    }
+
+    document.getElementById('inlineRoleSelect').addEventListener('change', (e) => applyRole(e.target.value));
+    document.getElementById('rolePrefSelect').addEventListener('change', (e) => applyRole(e.target.value));
+
+    // 4. Language Handling
     function applyLanguage(lang) {
       currentLang = TRANSLATIONS[lang] ? lang : 'en';
       localStorage.setItem('jw_lang', currentLang);
@@ -683,7 +937,7 @@
 
     document.getElementById('langSelect').addEventListener('change', (e) => applyLanguage(e.target.value));
 
-    // 4. Map & Calendar Preference Handling
+    // 5. Map & Calendar Preference Handling
     const mapPrefSelect = document.getElementById('mapPrefSelect');
     const calPrefSelect = document.getElementById('calPrefSelect');
 
@@ -702,7 +956,7 @@
       renderContacts();
     });
 
-    // 5. Settings Modal Controls
+    // 6. Settings Modal Controls
     const settingsModal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
     document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
@@ -710,7 +964,7 @@
       if (e.target === settingsModal) settingsModal.classList.remove('open');
     });
 
-    // 6. Profile UI
+    // 7. Profile UI
     function renderProfile() {
       const avatar = document.getElementById('profileAvatar');
       const nameEl = document.getElementById('profileName');
@@ -749,7 +1003,7 @@
       localStorage.setItem('jw_contacts', JSON.stringify(contacts));
     }
 
-    // 7. Default Date & Service Year Helper
+    // 8. Default Date & Service Year Helpers (Sep 1 - Aug 31)
     document.getElementById('date').valueAsDate = new Date();
 
     function getServiceYear(dateObj) {
@@ -758,14 +1012,19 @@
       return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
     }
 
-    // Parse YYYY-MM-DD safely in local timezone
+    function getServiceYearMonthsElapsed(dateObj) {
+      const month = dateObj.getMonth();
+      // September (8) = month 1 ... August (7) = month 12
+      return month >= 8 ? (month - 8 + 1) : (month + 5);
+    }
+
     function parseLocalDate(dateStr) {
       const parts = String(dateStr || '').split('-');
       if (parts.length !== 3) return new Date(dateStr);
       return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     }
 
-    // 8. Google Identity & Drive Sync
+    // 9. Google Identity & Drive Sync
     function initGoogleAuth() {
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
         setStatus(t('statusOfflineAuth'));
@@ -914,7 +1173,7 @@
       }
     }
 
-    // 9. Map & Calendar Helpers
+    // 10. Map & Calendar Helpers
     function getGoogleCalendarUrl(title, details, location) {
       let url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details || '')}`;
       if (location) url += `&location=${encodeURIComponent(location)}`;
@@ -940,7 +1199,6 @@
       const typeLabel = c.type === 'Bible Study' ? t('bsOption') : t('rvOption');
       const title = `${typeLabel}: ${c.name}`;
 
-      // Default event to tomorrow at 10:00 AM local time (1 hour duration)
       const start = new Date();
       start.setDate(start.getDate() + 1);
       start.setHours(10, 0, 0, 0);
@@ -949,7 +1207,7 @@
       const icsLines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//JW Field Service Tracker//EN',
+        'PRODID:-//JW Field Assistant//EN',
         'BEGIN:VEVENT',
         `UID:${c.id}-${Date.now()}@jwfsr`,
         `DTSTAMP:${formatIcsDate(new Date())}`,
@@ -998,7 +1256,7 @@
       return links.join('');
     }
 
-    // 10. Activity Form: Create / Update / Cancel
+    // 11. Activity Form: Create / Update / Cancel
     function resetActivityForm() {
       editingActivityId = null;
       document.getElementById('activityForm').reset();
@@ -1033,7 +1291,6 @@
       if (accessToken && navigator.onLine) await saveToDrive();
     });
 
-    // Activity List: Edit / Delete
     document.getElementById('activityList').addEventListener('click', async (e) => {
       const editBtn = e.target.closest('[data-edit-activity]');
       if (editBtn) {
@@ -1063,7 +1320,7 @@
       }
     });
 
-    // 11. Contact Form: Create / Update / Cancel
+    // 12. Contact Form: Create / Update / Cancel
     function resetContactForm() {
       editingContactId = null;
       document.getElementById('contactForm').reset();
@@ -1096,7 +1353,6 @@
       if (accessToken && navigator.onLine) await saveToDrive();
     });
 
-    // Contact List: ICS / Edit / Delete
     document.getElementById('contactList').addEventListener('click', async (e) => {
       const icsBtn = e.target.closest('[data-ics-id]');
       if (icsBtn) {
@@ -1131,7 +1387,7 @@
       }
     });
 
-    // 12. Renderers
+    // 13. Renderers & Quota Calculations
     function renderActivities() {
       const list = document.getElementById('activityList');
       list.innerHTML = '';
@@ -1189,26 +1445,101 @@
       });
     }
 
-    function updateTotals() {
-      const currentSY = getServiceYear(new Date());
-      document.getElementById('syLabel').innerText = currentSY;
+    function renderVarianceBadge(el, fillEl, actualMins, targetMins) {
+      const diffMins = actualMins - targetMins;
+      const pct = targetMins > 0 ? Math.min(100, Math.round((actualMins / targetMins) * 100)) : 0;
+      fillEl.style.width = `${pct}%`;
 
-      let totalMins = 0;
+      if (diffMins > 0) {
+        el.innerHTML = `<span class="status-badge status-purple">+${formatMinutes(diffMins)} ${t('aheadLabel')}</span>`;
+        fillEl.className = 'progress-fill fill-purple';
+      } else if (diffMins === 0) {
+        el.innerHTML = `<span class="status-badge status-green">${t('onTargetLabel')} (0 ${t('hrsLabel')} 0 ${t('minsLabel')})</span>`;
+        fillEl.className = 'progress-fill fill-green';
+      } else {
+        el.innerHTML = `<span class="status-badge status-red">-${formatMinutes(diffMins)} ${t('behindLabel')}</span>`;
+        fillEl.className = 'progress-fill fill-red';
+      }
+    }
+
+    function updateTotals() {
+      const now = new Date();
+      const currentSY = getServiceYear(now);
+      const monthsIn = getServiceYearMonthsElapsed(now);
+      const currentMonth = now.getMonth();
+      const currentYear = now.getFullYear();
+
+      document.getElementById('syLabel').innerText = currentSY;
+      document.getElementById('syMonthProgress').innerText = ` · ${t('monthsInLabel').replace('{n}', monthsIn)}`;
+
+      const monthName = now.toLocaleString(currentLang === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' });
+      document.getElementById('monthBoxLabel').innerText = `🗓️ ${monthName}`;
+
+      let ytdMins = 0;
+      let monthMins = 0;
+      let monthEntries = 0;
+
       activities.forEach(a => {
-        if (getServiceYear(parseLocalDate(a.date)) === currentSY) {
-          totalMins += ((parseInt(a.hours, 10) || 0) * 60) + (parseInt(a.minutes, 10) || 0);
+        const d = parseLocalDate(a.date);
+        const mins = ((parseInt(a.hours, 10) || 0) * 60) + (parseInt(a.minutes, 10) || 0);
+        if (getServiceYear(d) === currentSY) {
+          ytdMins += mins;
+        }
+        if (d.getFullYear() === currentYear && d.getMonth() === currentMonth) {
+          monthMins += mins;
+          monthEntries++;
         }
       });
 
-      const h = Math.floor(totalMins / 60);
-      const m = totalMins % 60;
-      document.getElementById('syTime').innerText = `${h} ${t('hrsLabel')} ${m} ${t('minsLabel')}`;
+      document.getElementById('ytdActual').innerText = formatMinutes(ytdMins);
+      document.getElementById('monthActual').innerText = formatMinutes(monthMins);
+
+      const entryWord = monthEntries === 1 ? t('entrySingleLabel') : t('entriesLabel');
+      document.getElementById('monthEntriesLine').innerText = `${monthEntries} ${entryWord}`;
+
+      const cfg = ROLE_CONFIG[serviceRole] || ROLE_CONFIG.regular;
+      const ytdTrack = document.getElementById('ytdProgressTrack');
+      const monthTrack = document.getElementById('monthProgressTrack');
+
+      if (cfg.annualHours > 0) {
+        const expectedYtdMins = monthsIn * cfg.monthlyHours * 60;
+        const monthlyTargetMins = cfg.monthlyHours * 60;
+
+        document.getElementById('ytdTargetLine').innerText = `${t('ytdTargetPrefix')} ${monthsIn * cfg.monthlyHours} ${t('hrsLabel')}`;
+        document.getElementById('annualQuotaLine').innerText = `${t('annualQuotaPrefix')} ${cfg.annualHours} ${t('hrsLabel')}`;
+        document.getElementById('monthTargetLine').innerText = `${t('monthlyTargetPrefix')} ${cfg.monthlyHours} ${t('hrsLabel')}`;
+
+        ytdTrack.style.display = 'block';
+        monthTrack.style.display = 'block';
+
+        renderVarianceBadge(
+          document.getElementById('ytdVarianceBadge'),
+          document.getElementById('ytdProgressFill'),
+          ytdMins,
+          expectedYtdMins
+        );
+        renderVarianceBadge(
+          document.getElementById('monthVarianceBadge'),
+          document.getElementById('monthProgressFill'),
+          monthMins,
+          monthlyTargetMins
+        );
+      } else {
+        document.getElementById('ytdTargetLine').innerText = t('noQuotaNote');
+        document.getElementById('annualQuotaLine').innerText = '';
+        document.getElementById('monthTargetLine').innerText = t('noQuotaNote');
+        document.getElementById('ytdVarianceBadge').innerHTML = '';
+        document.getElementById('monthVarianceBadge').innerHTML = '';
+        ytdTrack.style.display = 'none';
+        monthTrack.style.display = 'none';
+      }
     }
 
     // Initial Load
     window.addEventListener('load', () => {
       ensureIds();
       applyTheme(currentTheme);
+      applyRole(serviceRole);
       applyLanguage(currentLang);
       setStatus(userProfile ? '' : t('statusLocal'));
       initGoogleAuth();
