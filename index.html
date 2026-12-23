@@ -220,6 +220,9 @@
       background: var(--input-bg);
       color: var(--text);
       font-family: inherit;
+      #date {
+        width: 100%;
+        max-width: 210px;
     }
 
     button {
@@ -797,6 +800,12 @@
           <label for="cName" data-i18n="nameLabel">Name</label>
           <input type="text" id="cName" required>
 
+          <label for="cPhone" data-i18n="phoneLabel">Phone Number</label>
+          <input type="tel" id="cPhone" data-i18n-placeholder="phonePlaceholder" placeholder="(555) 123-4567">
+
+          <label for="cAddress" data-i18n="addressLabel">Address</label>
+          <input type="text" id="cAddress" data-i18n-placeholder="addressPlaceholder" placeholder="123 Main St, City, State">
+
           <div class="row">
             <div style="flex:1;">
               <label for="cType" data-i18n="typeLabel">Type</label>
@@ -809,19 +818,16 @@
               <label for="cCity" data-i18n="cityLabel">City</label>
               <input type="text" id="cCity" data-i18n-placeholder="cityPlaceholder" placeholder="e.g. Lafayette">
             </div>
-          </div>
+            </div>
 
-          <label for="cAddress" data-i18n="addressLabel">Address</label>
-          <input type="text" id="cAddress" data-i18n-placeholder="addressPlaceholder" placeholder="123 Main St, City, State">
+            <label for="cNotes" data-i18n="contactNotesLabel">Notes</label>
+            <textarea id="cNotes" rows="2" data-i18n-placeholder="contactNotesPlaceholder" placeholder="Topics discussed, questions..."></textarea>
 
-          <label for="cNotes" data-i18n="contactNotesLabel">Notes</label>
-          <textarea id="cNotes" rows="2" data-i18n-placeholder="contactNotesPlaceholder" placeholder="Topics discussed, questions..."></textarea>
-
-          <div class="row">
-            <button type="submit" id="saveContactBtn">Add Contact</button>
-            <button type="button" id="cancelContactEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
-          </div>
-        </form>
+            <div class="row">
+              <button type="submit" id="saveContactBtn">Add Contact</button>
+              <button type="button" id="cancelContactEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+            </div>
+          </form>
 
         <button type="button" id="openContactsModalBtn" class="outline-btn" data-i18n="viewContactsBtn">📒 View Saved Contacts</button>
       </section>
@@ -999,6 +1005,14 @@
       publisher: { annualHours: 0, monthlyHours: 0 }
     };
 
+    let selectedCityFilter = 'all';
+    document.getElementById('cAddress').addEventListener('blur', (e) => {
+    const cityInput = document.getElementById('cCity');
+    if (!cityInput.value.trim()) {
+      const detected = extractCity({ address: e.target.value });
+      if (detected) cityInput.value = detected;
+    }
+  });
     const TRANSLATIONS = {
       en: {
         appTitle: 'JW Field Assistant',
@@ -1125,6 +1139,10 @@
         noContacts: 'No contacts saved yet.',
         hrsLabel: 'hrs',
         minsLabel: 'mins'
+        phoneLabel: 'Phone Number',
+        phonePlaceholder: '(555) 123-4567',
+        filterByCityLabel: 'Filter by City',
+        allCitiesOption: 'All Cities',
       },
       es: {
         appTitle: 'JW Field Assistant',
@@ -1251,6 +1269,10 @@
         noContacts: 'Aún no hay contactos guardados.',
         hrsLabel: 'h',
         minsLabel: 'min'
+        phoneLabel: 'Teléfono',
+        phonePlaceholder: '(555) 123-4567',
+        filterByCityLabel: 'Filtrar por ciudad',
+        allCitiesOption: 'Todas las ciudades',
       }
     };
 
@@ -1468,6 +1490,11 @@
       updateTotals();
       renderActivityMonthOptions();
       renderActivities();
+      renderActivityMonthOptions();
+      renderActivities();
+      renderCityFilterOptions();
+      renderContacts();
+      updateSyncPill();
       renderContacts();
       updateSyncPill();
     }
@@ -1524,9 +1551,16 @@
 
     const contactsModal = document.getElementById('contactsModal');
     document.getElementById('openContactsModalBtn').addEventListener('click', () => {
+      renderCityFilterOptions();
       renderContacts();
       contactsModal.classList.add('open');
     });
+
+    document.getElementById('cityFilterSelect').addEventListener('change', (e) => {
+      selectedCityFilter = e.target.value;
+      renderContacts();
+    });
+    
     document.getElementById('closeContactsModalBtn').addEventListener('click', () => contactsModal.classList.remove('open'));
     contactsModal.addEventListener('click', (e) => { if (e.target === contactsModal) contactsModal.classList.remove('open'); });
 
@@ -2172,6 +2206,7 @@
       e.preventDefault();
       const contactData = {
         name: document.getElementById('cName').value.trim(),
+        phone: document.getElementById('cPhone').value.trim(),
         type: document.getElementById('cType').value,
         city: document.getElementById('cCity').value.trim(),
         address: document.getElementById('cAddress').value.trim(),
@@ -2180,16 +2215,17 @@
 
       if (editingContactId !== null) {
         const idx = contacts.findIndex(c => String(c.id) === String(editingContactId));
-        if (idx !== -1) contacts[idx] = { ...contacts[idx], ...contactData };
-      } else {
-        contacts.push({ id: Date.now(), ...contactData });
-      }
+      if (idx !== -1) contacts[idx] = { ...contacts[idx], ...contactData };
+    } else {
+      contacts.push({ id: Date.now(), ...contactData });
+    }
 
-      saveLocal(true);
-      resetContactForm();
-      renderContacts();
-      if (isTokenValid() && navigator.onLine) await saveToDrive();
-    });
+    saveLocal(true);
+    resetContactForm();
+    renderCityFilterOptions();
+    renderContacts();
+    if (isTokenValid() && navigator.onLine) await saveToDrive();
+  });
 
     document.getElementById('contactList').addEventListener('click', async (e) => {
       const icsBtn = e.target.closest('[data-ics-id]');
@@ -2202,6 +2238,7 @@
         if (!c) return;
         editingContactId = c.id;
         document.getElementById('cName').value = c.name || '';
+        document.getElementById('cPhone').value = c.phone || '';
         document.getElementById('cType').value = c.type || 'Return Visit';
         document.getElementById('cCity').value = c.city || '';
         document.getElementById('cAddress').value = c.address || '';
@@ -2219,6 +2256,7 @@
         contacts = contacts.filter(item => String(item.id) !== String(id));
         if (String(editingContactId) === String(id)) resetContactForm();
         saveLocal(true);
+        renderCityFilterOptions();
         renderContacts();
         if (isTokenValid() && navigator.onLine) await saveToDrive();
       }
@@ -2279,6 +2317,33 @@
       });
     }
 
+    function renderCityFilterOptions() {
+  const select = document.getElementById('cityFilterSelect');
+  if (!select) return;
+
+  const citySet = new Set();
+  contacts.forEach(c => {
+    citySet.add(extractCity(c) || t('otherCityLabel'));
+  });
+
+  const sortedCities = Array.from(citySet).sort((a, b) => {
+    if (a === t('otherCityLabel')) return 1;
+    if (b === t('otherCityLabel')) return -1;
+    return a.localeCompare(b);
+  });
+
+  if (selectedCityFilter !== 'all' && !sortedCities.includes(selectedCityFilter)) {
+    selectedCityFilter = 'all';
+  }
+
+  select.innerHTML =
+    `<option value="all">${escapeHtml(t('allCitiesOption'))} (${contacts.length})</option>` +
+    sortedCities.map(city => {
+      const sel = city === selectedCityFilter ? 'selected' : '';
+      return `<option value="${escapeHtml(city)}" ${sel}>${escapeHtml(city)}</option>`;
+    }).join('');
+}
+
     function renderContacts() {
       const list = document.getElementById('contactList');
       list.innerHTML = '';
@@ -2287,9 +2352,12 @@
         return;
       }
 
-      // Group contacts by City
+      const visibleContacts = selectedCityFilter === 'all'
+        ? contacts
+        : contacts.filter(c => (extractCity(c) || t('otherCityLabel')) === selectedCityFilter);
+
       const groups = new Map();
-      contacts.forEach(c => {
+      visibleContacts.forEach(c => {
         const city = extractCity(c) || t('otherCityLabel');
         if (!groups.has(city)) groups.set(city, []);
         groups.get(city).push(c);
@@ -2317,6 +2385,7 @@
               ${c.address ? `<p class="address-text">${escapeHtml(c.address)}</p>` : ''}
               ${c.notes ? `<p class="note-text">${escapeHtml(c.notes)}</p>` : ''}
               <div class="item-actions">
+                ${c.phone ? `<a class="action-link" href="tel:${escapeHtml(c.phone)}">📞 ${escapeHtml(c.phone)}</a>` : ''}
                 ${buildMapLinksHtml(c.address)}
                 ${buildCalendarLinksHtml(c, typeLabel)}
               </div>
