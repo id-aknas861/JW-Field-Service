@@ -632,3 +632,1354 @@
         <label for="cType" data-i18n="typeLabel">Type</label>
         <select id="cType">
           <option value="Return Visit" data-i18n="rvOption">Return Visit</option>
+          <option value="Bible Study" data-i18n="bsOption">Bible Study</option>
+        </select>
+
+        <label for="cAddress" data-i18n="addressLabel">Address</label>
+        <input type="text" id="cAddress" data-i18n-placeholder="addressPlaceholder" placeholder="123 Main St, City, State">
+
+        <label for="cNotes" data-i18n="contactNotesLabel">Notes</label>
+        <textarea id="cNotes" rows="2" data-i18n-placeholder="contactNotesPlaceholder" placeholder="Topics discussed, questions..."></textarea>
+
+        <div class="row">
+          <button type="submit" id="saveContactBtn">Add Contact</button>
+          <button type="button" id="cancelContactEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+
+      <h3 data-i18n="savedContactsTitle" style="margin-top: 1.25rem;">📒 Saved Contacts</h3>
+      <div id="contactList"></div>
+    </section>
+
+  </div>
+
+  <!-- MONTHLY ACTIVITY LOG MODAL -->
+  <div class="modal-backdrop" id="activityLogModal" role="dialog" aria-modal="true" aria-labelledby="activityLogHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="activityLogHeading" data-i18n="activityLogTitle">📅 Activity by Month</h2>
+        <button type="button" class="close-btn" id="closeActivityLogBtn" aria-label="Close">✕</button>
+      </div>
+
+      <label for="activityMonthSelect" data-i18n="selectMonthLabel" style="margin-top:0;">Select Month</label>
+      <select id="activityMonthSelect"></select>
+
+      <div class="month-summary-banner">
+        <span data-i18n="monthTotalLabel">Month Total</span>
+        <strong id="selectedMonthTotal">0 hrs 0 mins</strong>
+      </div>
+
+      <div id="activityList"></div>
+    </div>
+  </div>
+
+  <!-- SYNC CONFLICT / CHOICE MODAL -->
+  <div class="modal-backdrop" id="syncChoiceModal" role="dialog" aria-modal="true" aria-labelledby="syncChoiceHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="syncChoiceHeading" data-i18n="syncChoiceTitle">🔄 Sync Options</h2>
+        <button type="button" class="close-btn" id="closeSyncChoiceBtn" aria-label="Close">✕</button>
+      </div>
+      <p class="status" style="margin-top:0;" data-i18n="syncChoiceDesc">
+        This device and your Google Drive backup have different data. Choose how you want to sync:
+      </p>
+
+      <div class="sync-compare-grid">
+        <div class="sync-box">
+          <strong data-i18n="thisDeviceLabel">📱 This Device</strong>
+          <div id="localCompareSummary"></div>
+        </div>
+        <div class="sync-box">
+          <strong data-i18n="googleDriveLabel">☁️ Google Drive</strong>
+          <div id="remoteCompareSummary"></div>
+        </div>
+      </div>
+
+      <button type="button" id="syncMergeBtn" data-i18n="syncMergeBtn">🔀 Merge Both (Recommended)</button>
+      <button type="button" id="syncUseRemoteBtn" class="secondary" data-i18n="syncUseRemoteBtn">☁️ Use Google Drive Backup</button>
+      <button type="button" id="syncUseLocalBtn" class="outline-btn" data-i18n="syncUseLocalBtn">📱 Keep This Device & Overwrite Drive</button>
+    </div>
+  </div>
+
+  <!-- ACCOUNT & SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settingsHeading" data-i18n="settingsTitle">⚙️ Account & Settings</h2>
+        <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Account Info -->
+      <div class="profile-box">
+        <div class="avatar" id="profileAvatar">?</div>
+        <div class="profile-meta">
+          <div class="profile-name" id="profileName">Guest (Local Only)</div>
+          <div class="profile-email" id="profileEmail">Not signed in</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="signInBtn" type="button" data-i18n="signInBtn">Sign in with Google</button>
+        <button id="syncNowBtn" type="button" class="secondary" style="display:none;" data-i18n="syncNowBtn">Sync Now</button>
+      </div>
+      <button id="signOutBtn" type="button" class="danger" style="display:none;" data-i18n="signOutBtn">Sign Out</button>
+      <p id="syncStatus" class="status"></p>
+
+      <hr class="setting-divider">
+
+      <!-- Pioneer / Service Role -->
+      <label for="rolePrefSelect" data-i18n="rolePrefLabel">Service Role / Quota</label>
+      <select id="rolePrefSelect">
+        <option value="regular" data-i18n="roleRegular">Regular Pioneer (600 hrs/yr)</option>
+        <option value="auxiliary" data-i18n="roleAuxiliary">Auxiliary Pioneer (360 hrs/yr)</option>
+        <option value="publisher" data-i18n="rolePublisher">Publisher (No Quota)</option>
+      </select>
+
+      <!-- Language Selector -->
+      <label for="langSelect" data-i18n="languageLabel">Language</label>
+      <select id="langSelect">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+
+      <!-- Default Map App Selector -->
+      <label for="mapPrefSelect" data-i18n="mapPrefLabel">Preferred Map App</label>
+      <select id="mapPrefSelect">
+        <option value="both" data-i18n="prefBoth">Show Both</option>
+        <option value="google">Google Maps</option>
+        <option value="apple">Apple Maps</option>
+      </select>
+
+      <!-- Default Calendar App Selector -->
+      <label for="calPrefSelect" data-i18n="calPrefLabel">Preferred Calendar App</label>
+      <select id="calPrefSelect">
+        <option value="both" data-i18n="prefBoth">Show Both</option>
+        <option value="google">Google Calendar</option>
+        <option value="apple" data-i18n="appleCalOption">Apple Calendar</option>
+      </select>
+
+      <!-- Theme Selector -->
+      <label data-i18n="themeLabel" style="margin-top: 1rem;">Theme</label>
+      <div class="theme-toggle">
+        <button type="button" class="theme-btn" id="themeLightBtn" data-i18n="lightTheme">☀️ Light</button>
+        <button type="button" class="theme-btn" id="themeDarkBtn" data-i18n="darkTheme">🌙 Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- CONFIG ---
+    const CLIENT_ID = '617567965267-cn7if1e93pa15bsjl0e6r8fhde1qjo86.apps.googleusercontent.com';
+    const SCOPES = 'https://www.googleapis.com/auth/drive.appdata openid email profile';
+    const DATA_FILENAME = 'jw_service_data.json';
+
+    const ROLE_CONFIG = {
+      regular: { annualHours: 600, monthlyHours: 50 },
+      auxiliary: { annualHours: 360, monthlyHours: 30 },
+      publisher: { annualHours: 0, monthlyHours: 0 }
+    };
+
+    const TRANSLATIONS = {
+      en: {
+        appTitle: 'JW Field Assistant',
+        settingsBtn: 'Settings',
+        settingsTitle: '⚙️ Account & Settings',
+        summaryTitle: '📊 Service Summary',
+        currentSYLabel: 'Service Year:',
+        monthsInLabel: 'Month {n} of 12',
+        ytdBoxLabel: '📈 Year-to-Date (YTD)',
+        ytdTargetPrefix: 'Target to date:',
+        annualQuotaPrefix: 'Annual quota:',
+        monthlyTargetPrefix: 'Monthly goal:',
+        noQuotaNote: 'Tracking total hours (no quota set).',
+        onTargetLabel: 'On target',
+        aheadLabel: 'ahead of quota',
+        behindLabel: 'behind quota',
+        entriesLabel: 'entries logged this month',
+        entrySingleLabel: 'entry logged this month',
+        rolePrefLabel: 'Service Role / Quota',
+        roleRegular: 'Regular Pioneer (600 hrs/yr)',
+        roleAuxiliary: 'Auxiliary Pioneer (360 hrs/yr)',
+        rolePublisher: 'Publisher (No Quota)',
+        recordTitle: '⏱️ Record Activity',
+        editActivityTitle: '✏️ Edit Activity',
+        dateLabel: 'Date',
+        hoursLabel: 'Hours',
+        minutesLabel: 'Minutes',
+        notesLabel: 'Daily Notes',
+        notesPlaceholder: 'Notes for today...',
+        saveActivityBtn: 'Save Activity',
+        updateActivityBtn: 'Update Activity',
+        viewByMonthBtn: '📅 View Logged Activity by Month',
+        activityLogTitle: '📅 Activity by Month',
+        selectMonthLabel: 'Select Month',
+        monthTotalLabel: 'Month Total',
+        noActivitiesMonth: 'No activity recorded for this month.',
+        contactsTitle: '👥 Contacts & Studies',
+        editContactTitle: '✏️ Edit Contact',
+        nameLabel: 'Name',
+        typeLabel: 'Type',
+        rvOption: 'Return Visit',
+        bsOption: 'Bible Study',
+        addressLabel: 'Address',
+        addressPlaceholder: '123 Main St, City, State',
+        contactNotesLabel: 'Notes',
+        contactNotesPlaceholder: 'Topics discussed, questions...',
+        addContactBtn: 'Add Contact',
+        updateContactBtn: 'Update Contact',
+        savedContactsTitle: '📒 Saved Contacts',
+        editBtn: 'Edit',
+        deleteBtn: 'Delete',
+        cancelBtn: 'Cancel',
+        confirmDeleteActivity: 'Delete this activity entry?',
+        confirmDeleteContact: 'Delete this contact?',
+        openGoogleMaps: '📍 Google Maps',
+        openAppleMaps: '🗺️ Apple Maps',
+        addGoogleCal: '📅 Google Calendar',
+        addAppleCal: '🍎 Apple Calendar',
+        mapPrefLabel: 'Preferred Map App',
+        calPrefLabel: 'Preferred Calendar App',
+        prefBoth: 'Show Both',
+        appleCalOption: 'Apple Calendar',
+        guestName: 'Guest (Local Only)',
+        notSignedInEmail: 'Not signed in',
+        signInBtn: 'Sign in with Google',
+        reconnectBtn: 'Reconnect Google',
+        syncNowBtn: 'Sync Now',
+        signOutBtn: 'Sign Out',
+        languageLabel: 'Language',
+        themeLabel: 'Theme',
+        lightTheme: '☀️ Light',
+        darkTheme: '🌙 Dark',
+        pillLocal: '● Local Only',
+        pillSynced: '● Synced',
+        pillPending: '● Unsynced Changes',
+        pillReconnect: '● Reconnect Google',
+        pillOffline: '● Offline',
+        syncChoiceTitle: '🔄 Sync Options',
+        syncChoiceDesc: 'This device and your Google Drive backup have different data. Choose how you want to sync:',
+        thisDeviceLabel: '📱 This Device',
+        googleDriveLabel: '☁️ Google Drive',
+        syncMergeBtn: '🔀 Merge Both (Recommended)',
+        syncUseRemoteBtn: '☁️ Use Google Drive Backup',
+        syncUseLocalBtn: '📱 Keep This Device & Overwrite Drive',
+        entriesShort: 'activities',
+        contactsShort: 'contacts',
+        updatedShort: 'Updated:',
+        noDataYet: 'No saved data yet',
+        statusLocal: 'Not signed in. Data is saved locally on this device.',
+        statusOfflineAuth: 'Google Sign-In unavailable (offline). Data is saved locally.',
+        statusSyncing: 'Signed in. Syncing with Google Drive...',
+        statusSaving: 'Saving to Google Drive...',
+        statusSynced: 'Synced with Google Drive',
+        statusBackedUp: 'Backed up to Google Drive',
+        statusSignedOut: 'Signed out. Local data stays on this device.',
+        noContacts: 'No contacts saved yet.',
+        hrsLabel: 'hrs',
+        minsLabel: 'mins'
+      },
+      es: {
+        appTitle: 'JW Field Assistant',
+        settingsBtn: 'Ajustes',
+        settingsTitle: '⚙️ Cuenta y Ajustes',
+        summaryTitle: '📊 Resumen de Servicio',
+        currentSYLabel: 'Año de Servicio:',
+        monthsInLabel: 'Mes {n} de 12',
+        ytdBoxLabel: '📈 Acumulado del Año (YTD)',
+        ytdTargetPrefix: 'Meta hasta la fecha:',
+        annualQuotaPrefix: 'Meta anual:',
+        monthlyTargetPrefix: 'Meta mensual:',
+        noQuotaNote: 'Registrando horas totales (sin meta fija).',
+        onTargetLabel: 'En meta',
+        aheadLabel: 'sobre la meta',
+        behindLabel: 'debajo de la meta',
+        entriesLabel: 'registros este mes',
+        entrySingleLabel: 'registro este mes',
+        rolePrefLabel: 'Rol de Servicio / Meta',
+        roleRegular: 'Precursor Regular (600 h/año)',
+        roleAuxiliary: 'Precursor Auxiliar (360 h/año)',
+        rolePublisher: 'Publicador (Sin meta)',
+        recordTitle: '⏱️ Registrar Actividad',
+        editActivityTitle: '✏️ Editar Actividad',
+        dateLabel: 'Fecha',
+        hoursLabel: 'Horas',
+        minutesLabel: 'Minutos',
+        notesLabel: 'Notas del Día',
+        notesPlaceholder: 'Notas de hoy...',
+        saveActivityBtn: 'Guardar Actividad',
+        updateActivityBtn: 'Actualizar Actividad',
+        viewByMonthBtn: '📅 Ver Actividad por Mes',
+        activityLogTitle: '📅 Actividad por Mes',
+        selectMonthLabel: 'Seleccionar Mes',
+        monthTotalLabel: 'Total del Mes',
+        noActivitiesMonth: 'No hay actividad registrada en este mes.',
+        contactsTitle: '👥 Contactos y Cursos',
+        editContactTitle: '✏️ Editar Contacto',
+        nameLabel: 'Nombre',
+        typeLabel: 'Tipo',
+        rvOption: 'Revisita',
+        bsOption: 'Curso Bíblico',
+        addressLabel: 'Dirección',
+        addressPlaceholder: 'Calle Principal 123, Ciudad',
+        contactNotesLabel: 'Notas',
+        contactNotesPlaceholder: 'Temas conversados, preguntas...',
+        addContactBtn: 'Agregar Contacto',
+        updateContactBtn: 'Actualizar Contacto',
+        savedContactsTitle: '📒 Contactos Guardados',
+        editBtn: 'Editar',
+        deleteBtn: 'Eliminar',
+        cancelBtn: 'Cancelar',
+        confirmDeleteActivity: '¿Eliminar este registro de actividad?',
+        confirmDeleteContact: '¿Eliminar este contacto?',
+        openGoogleMaps: '📍 Google Maps',
+        openAppleMaps: '🗺️ Apple Maps',
+        addGoogleCal: '📅 Google Calendar',
+        addAppleCal: '🍎 Apple Calendar',
+        mapPrefLabel: 'App de mapas preferida',
+        calPrefLabel: 'App de calendario preferida',
+        prefBoth: 'Mostrar ambas',
+        appleCalOption: 'Apple Calendar',
+        guestName: 'Invitado (Solo Local)',
+        notSignedInEmail: 'Sesión no iniciada',
+        signInBtn: 'Iniciar sesión con Google',
+        reconnectBtn: 'Reconectar Google',
+        syncNowBtn: 'Sincronizar',
+        signOutBtn: 'Cerrar sesión',
+        languageLabel: 'Idioma',
+        themeLabel: 'Tema',
+        lightTheme: '☀️ Claro',
+        darkTheme: '🌙 Oscuro',
+        pillLocal: '● Solo Local',
+        pillSynced: '● Sincronizado',
+        pillPending: '● Sin sincronizar',
+        pillReconnect: '● Reconectar Google',
+        pillOffline: '● Sin conexión',
+        syncChoiceTitle: '🔄 Opciones de Sincronización',
+        syncChoiceDesc: 'Este dispositivo y tu respaldo en Google Drive tienen datos diferentes. Elige cómo sincronizar:',
+        thisDeviceLabel: '📱 Este Dispositivo',
+        googleDriveLabel: '☁️ Google Drive',
+        syncMergeBtn: '🔀 Combinar Ambos (Recomendado)',
+        syncUseRemoteBtn: '☁️ Usar Respaldo de Google Drive',
+        syncUseLocalBtn: '📱 Mantener Este Dispositivo',
+        entriesShort: 'actividades',
+        contactsShort: 'contactos',
+        updatedShort: 'Actualizado:',
+        noDataYet: 'Aún sin datos',
+        statusLocal: 'Sesión no iniciada. Los datos se guardan en este dispositivo.',
+        statusOfflineAuth: 'Inicio de sesión no disponible (sin conexión). Guardado local.',
+        statusSyncing: 'Sesión iniciada. Sincronizando con Google Drive...',
+        statusSaving: 'Guardando en Google Drive...',
+        statusSynced: 'Sincronizado con Google Drive',
+        statusBackedUp: 'Respaldado en Google Drive',
+        statusSignedOut: 'Sesión cerrada. Los datos locales siguen en este dispositivo.',
+        noContacts: 'Aún no hay contactos guardados.',
+        hrsLabel: 'h',
+        minsLabel: 'min'
+      }
+    };
+
+    // --- AUTH & SYNC STATE (PERSISTED) ---
+    let tokenClient = null;
+    let accessToken = localStorage.getItem('jw_access_token') || null;
+    let tokenExpiresAt = parseInt(localStorage.getItem('jw_token_expires_at') || '0', 10);
+    let driveFileId = null;
+    let pendingSync = localStorage.getItem('jw_pending_sync') === 'true';
+    let localUpdatedAt = localStorage.getItem('jw_local_updated_at') || null;
+    let pendingRemoteData = null;
+
+    function isTokenValid() {
+      return Boolean(accessToken && Date.now() < tokenExpiresAt);
+    }
+
+    function saveToken(token, expiresInSeconds) {
+      accessToken = token;
+      // Subtract 60 seconds as a safety buffer before actual expiry
+      tokenExpiresAt = Date.now() + ((parseInt(expiresInSeconds, 10) || 3600) - 60) * 1000;
+      localStorage.setItem('jw_access_token', accessToken);
+      localStorage.setItem('jw_token_expires_at', String(tokenExpiresAt));
+      updateSyncPill();
+    }
+
+    function clearToken() {
+      accessToken = null;
+      tokenExpiresAt = 0;
+      localStorage.removeItem('jw_access_token');
+      localStorage.removeItem('jw_token_expires_at');
+      updateSyncPill();
+    }
+
+    // Edit & UI state trackers
+    let editingActivityId = null;
+    let editingContactId = null;
+    let selectedActivityMonth = null;
+
+    // Preferences & Profile from localStorage
+    let currentLang = localStorage.getItem('jw_lang') || 'en';
+    let currentTheme = localStorage.getItem('jw_theme') || 'light';
+    let serviceRole = localStorage.getItem('jw_service_role') || 'regular';
+    let mapPref = localStorage.getItem('jw_map_pref') || 'both';
+    let calPref = localStorage.getItem('jw_cal_pref') || 'both';
+    let userProfile = JSON.parse(localStorage.getItem('jw_user_profile') || 'null');
+    let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
+    let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
+
+    function ensureIds() {
+      let changed = false;
+      activities.forEach((a, i) => {
+        if (!a.id) {
+          a.id = Date.now() + i;
+          changed = true;
+        }
+      });
+      contacts.forEach((c, i) => {
+        if (!c.id) {
+          c.id = Date.now() + 10000 + i;
+          changed = true;
+        }
+      });
+      if (changed) saveLocal(false);
+    }
+
+    function t(key) {
+      return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function formatMinutes(totalMins) {
+      const abs = Math.abs(Math.round(totalMins));
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      return `${h} ${t('hrsLabel')} ${m} ${t('minsLabel')}`;
+    }
+
+    function getCurrentMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatMonthKeyLabel(monthKey) {
+      const [y, m] = monthKey.split('-');
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      const label = d.toLocaleString(currentLang === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
+    }
+
+    function updateSyncPill() {
+      const pill = document.getElementById('syncStatusPill');
+      if (!pill) return;
+
+      pill.classList.remove('synced', 'pending', 'offline');
+
+      if (!navigator.onLine) {
+        pill.innerText = t('pillOffline');
+        pill.classList.add('offline');
+      } else if (pendingSync) {
+        pill.innerText = t('pillPending');
+        pill.classList.add('pending');
+      } else if (isTokenValid()) {
+        pill.innerText = t('pillSynced');
+        pill.classList.add('synced');
+      } else if (userProfile && userProfile.email) {
+        pill.innerText = t('pillReconnect');
+        pill.classList.add('offline');
+      } else {
+        pill.innerText = t('pillLocal');
+      }
+    }
+
+    window.addEventListener('online', updateSyncPill);
+    window.addEventListener('offline', updateSyncPill);
+
+    // 1. Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => console.log('Service Worker Registered'))
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+
+    // 2. Theme Handling
+    function applyTheme(theme) {
+      currentTheme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      localStorage.setItem('jw_theme', currentTheme);
+      document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#0f172a' : '#1e3a8a');
+      document.getElementById('themeLightBtn').classList.toggle('active', currentTheme === 'light');
+      document.getElementById('themeDarkBtn').classList.toggle('active', currentTheme === 'dark');
+    }
+
+    document.getElementById('themeLightBtn').addEventListener('click', () => applyTheme('light'));
+    document.getElementById('themeDarkBtn').addEventListener('click', () => applyTheme('dark'));
+
+    // 3. Role / Quota Handling
+    function applyRole(role) {
+      serviceRole = ROLE_CONFIG[role] ? role : 'regular';
+      localStorage.setItem('jw_service_role', serviceRole);
+      document.getElementById('inlineRoleSelect').value = serviceRole;
+      document.getElementById('rolePrefSelect').value = serviceRole;
+      updateTotals();
+    }
+
+    document.getElementById('inlineRoleSelect').addEventListener('change', (e) => applyRole(e.target.value));
+    document.getElementById('rolePrefSelect').addEventListener('change', (e) => applyRole(e.target.value));
+
+    // 4. Language Handling
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'en';
+      localStorage.setItem('jw_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.getElementById('langSelect').value = currentLang;
+      document.getElementById('appTitle').innerText = t('appTitle');
+      document.getElementById('settingsBtnLabel').innerText = t('settingsBtn');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.innerText = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+      });
+
+      syncFormLabels();
+      renderProfile();
+      updateTotals();
+      renderActivityMonthOptions();
+      renderActivities();
+      renderContacts();
+      updateSyncPill();
+    }
+
+    function syncFormLabels() {
+      document.getElementById('activityFormTitle').innerText = editingActivityId ? t('editActivityTitle') : t('recordTitle');
+      document.getElementById('saveActivityBtn').innerText = editingActivityId ? t('updateActivityBtn') : t('saveActivityBtn');
+      document.getElementById('cancelActivityEditBtn').style.display = editingActivityId ? 'block' : 'none';
+
+      document.getElementById('contactFormTitle').innerText = editingContactId ? t('editContactTitle') : t('contactsTitle');
+      document.getElementById('saveContactBtn').innerText = editingContactId ? t('updateContactBtn') : t('addContactBtn');
+      document.getElementById('cancelContactEditBtn').style.display = editingContactId ? 'block' : 'none';
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => applyLanguage(e.target.value));
+
+    // 5. Map & Calendar Preference Handling
+    const mapPrefSelect = document.getElementById('mapPrefSelect');
+    const calPrefSelect = document.getElementById('calPrefSelect');
+
+    mapPrefSelect.value = mapPref;
+    calPrefSelect.value = calPref;
+
+    mapPrefSelect.addEventListener('change', (e) => {
+      mapPref = e.target.value;
+      localStorage.setItem('jw_map_pref', mapPref);
+      renderContacts();
+    });
+
+    calPrefSelect.addEventListener('change', (e) => {
+      calPref = e.target.value;
+      localStorage.setItem('jw_cal_pref', calPref);
+      renderContacts();
+    });
+
+    // 6. Modals Controls
+    const settingsModal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('syncStatusPill').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+
+    const activityLogModal = document.getElementById('activityLogModal');
+    document.getElementById('openActivityLogBtn').addEventListener('click', () => {
+      renderActivityMonthOptions();
+      renderActivities();
+      activityLogModal.classList.add('open');
+    });
+    document.getElementById('closeActivityLogBtn').addEventListener('click', () => activityLogModal.classList.remove('open'));
+    activityLogModal.addEventListener('click', (e) => {
+      if (e.target === activityLogModal) activityLogModal.classList.remove('open');
+    });
+
+    document.getElementById('activityMonthSelect').addEventListener('change', (e) => {
+      selectedActivityMonth = e.target.value;
+      renderActivities();
+    });
+
+    const syncChoiceModal = document.getElementById('syncChoiceModal');
+    document.getElementById('closeSyncChoiceBtn').addEventListener('click', () => syncChoiceModal.classList.remove('open'));
+    syncChoiceModal.addEventListener('click', (e) => {
+      if (e.target === syncChoiceModal) syncChoiceModal.classList.remove('open');
+    });
+
+    // 7. Profile UI
+    function renderProfile() {
+      const avatar = document.getElementById('profileAvatar');
+      const nameEl = document.getElementById('profileName');
+      const emailEl = document.getElementById('profileEmail');
+      const signInBtn = document.getElementById('signInBtn');
+      const syncNowBtn = document.getElementById('syncNowBtn');
+      const signOutBtn = document.getElementById('signOutBtn');
+
+      if (userProfile && userProfile.email) {
+        nameEl.innerText = userProfile.name || userProfile.email;
+        emailEl.innerText = userProfile.email;
+        if (userProfile.picture) {
+          avatar.innerHTML = `<img src="${userProfile.picture}" alt="">`;
+        } else {
+          avatar.innerText = (userProfile.name || userProfile.email).charAt(0).toUpperCase();
+        }
+        signInBtn.innerText = isTokenValid() ? t('reconnectBtn') : t('signInBtn');
+        syncNowBtn.style.display = isTokenValid() ? 'block' : 'none';
+        signOutBtn.style.display = 'block';
+      } else {
+        nameEl.innerText = t('guestName');
+        emailEl.innerText = t('notSignedInEmail');
+        avatar.innerText = '?';
+        signInBtn.innerText = t('signInBtn');
+        syncNowBtn.style.display = 'none';
+        signOutBtn.style.display = 'none';
+      }
+    }
+
+    function setStatus(msg) {
+      document.getElementById('syncStatus').innerText = msg;
+    }
+
+    function saveLocal(markDirty = true) {
+      localStorage.setItem('jw_activities', JSON.stringify(activities));
+      localStorage.setItem('jw_contacts', JSON.stringify(contacts));
+      if (markDirty) {
+        localUpdatedAt = new Date().toISOString();
+        pendingSync = true;
+        localStorage.setItem('jw_local_updated_at', localUpdatedAt);
+        localStorage.setItem('jw_pending_sync', 'true');
+      }
+      updateSyncPill();
+    }
+
+    // 8. Default Date & Service Year Helpers (Sep 1 - Aug 31)
+    document.getElementById('date').valueAsDate = new Date();
+
+    function getServiceYear(dateObj) {
+      const year = dateObj.getFullYear();
+      const month = dateObj.getMonth();
+      return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
+    }
+
+    function getServiceYearMonthsElapsed(dateObj) {
+      const month = dateObj.getMonth();
+      return month >= 8 ? (month - 8 + 1) : (month + 5);
+    }
+
+    function parseLocalDate(dateStr) {
+      const parts = String(dateStr || '').split('-');
+      if (parts.length !== 3) return new Date(dateStr);
+      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    }
+
+    // 9. Google Identity & Smart Drive Sync
+    function initGoogleAuth() {
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        setStatus(t('statusOfflineAuth'));
+        updateSyncPill();
+        return;
+      }
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: SCOPES,
+        callback: async (resp) => {
+          if (resp.error) {
+            setStatus('Sign-in failed: ' + resp.error);
+            updateSyncPill();
+            return;
+          }
+          saveToken(resp.access_token, resp.expires_in);
+          setStatus(t('statusSyncing'));
+          await fetchUserProfile();
+          renderProfile();
+          await loadFromDrive();
+        }
+      });
+    }
+
+    async function fetchUserProfile() {
+      try {
+        const res = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        if (!res.ok) return;
+        const info = await res.json();
+        userProfile = {
+          name: info.name || '',
+          email: info.email || '',
+          picture: info.picture || ''
+        };
+        localStorage.setItem('jw_user_profile', JSON.stringify(userProfile));
+      } catch (err) {
+        console.log('Could not load user profile:', err);
+      }
+    }
+
+    document.getElementById('signInBtn').addEventListener('click', () => {
+      if (!tokenClient) initGoogleAuth();
+      if (tokenClient) tokenClient.requestAccessToken({ prompt: '' });
+    });
+
+    document.getElementById('syncNowBtn').addEventListener('click', async () => {
+      await loadFromDrive();
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      if (accessToken && window.google && google.accounts && google.accounts.oauth2) {
+        google.accounts.oauth2.revoke(accessToken, () => {});
+      }
+      clearToken();
+      driveFileId = null;
+      userProfile = null;
+      localStorage.removeItem('jw_user_profile');
+      renderProfile();
+      setStatus(t('statusSignedOut'));
+      updateSyncPill();
+    });
+
+    function formatShortSummary(actArr, conArr, updatedAt) {
+      const aCount = Array.isArray(actArr) ? actArr.length : 0;
+      const cCount = Array.isArray(conArr) ? conArr.length : 0;
+      if (aCount === 0 && cCount === 0) return t('noDataYet');
+      const timeStr = updatedAt ? new Date(updatedAt).toLocaleString() : '—';
+      return `${aCount} ${t('entriesShort')}<br>${cCount} ${t('contactsShort')}<br><span style="color:var(--muted);font-size:0.8rem;">${t('updatedShort')} ${escapeHtml(timeStr)}</span>`;
+    }
+
+    function dataSignature(actArr, conArr) {
+      const sortById = (arr) => [...(arr || [])].sort((a, b) => String(a.id || '').localeCompare(String(b.id || '')));
+      return JSON.stringify({
+        activities: sortById(actArr),
+        contacts: sortById(conArr)
+      });
+    }
+
+    function mergeById(localArr, remoteArr) {
+      const map = new Map();
+      (remoteArr || []).forEach(item => {
+        if (item && item.id != null) map.set(String(item.id), item);
+      });
+      (localArr || []).forEach(item => {
+        if (item && item.id != null) map.set(String(item.id), item);
+      });
+      return Array.from(map.values());
+    }
+
+    function applySyncedData(newActivities, newContacts, markDirty) {
+      activities = newActivities;
+      contacts = newContacts;
+      ensureIds();
+      saveLocal(markDirty);
+      updateTotals();
+      renderActivityMonthOptions();
+      renderActivities();
+      renderContacts();
+    }
+
+    document.getElementById('syncMergeBtn').addEventListener('click', async () => {
+      if (!pendingRemoteData) return;
+      const mergedActivities = mergeById(activities, pendingRemoteData.activities);
+      const mergedContacts = mergeById(contacts, pendingRemoteData.contacts);
+      syncChoiceModal.classList.remove('open');
+      applySyncedData(mergedActivities, mergedContacts, false);
+      await saveToDrive();
+      pendingRemoteData = null;
+    });
+
+    document.getElementById('syncUseRemoteBtn').addEventListener('click', () => {
+      if (!pendingRemoteData) return;
+      syncChoiceModal.classList.remove('open');
+      pendingSync = false;
+      localStorage.setItem('jw_pending_sync', 'false');
+      applySyncedData(pendingRemoteData.activities, pendingRemoteData.contacts, false);
+      if (pendingRemoteData.updatedAt) {
+        localUpdatedAt = pendingRemoteData.updatedAt;
+        localStorage.setItem('jw_local_updated_at', localUpdatedAt);
+      }
+      setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
+      updateSyncPill();
+      pendingRemoteData = null;
+    });
+
+    document.getElementById('syncUseLocalBtn').addEventListener('click', async () => {
+      syncChoiceModal.classList.remove('open');
+      await saveToDrive();
+      pendingRemoteData = null;
+    });
+
+    async function findDriveFile() {
+      const url = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent(`name='${DATA_FILENAME}'`)}&fields=files(id,name)`;
+      const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      if (!res.ok) {
+        if (res.status === 401) {
+          clearToken();
+          renderProfile();
+        }
+        const errBody = await res.text();
+        throw new Error(`Could not search Drive (${res.status}): ${errBody}`);
+      }
+      const data = await res.json();
+      return data.files && data.files.length > 0 ? data.files[0].id : null;
+    }
+
+    async function loadFromDrive() {
+      if (!isTokenValid()) {
+        updateSyncPill();
+        return;
+      }
+      try {
+        driveFileId = await findDriveFile();
+        if (!driveFileId) {
+          await saveToDrive();
+          return;
+        }
+
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`, {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        if (!res.ok) {
+          if (res.status === 401) {
+            clearToken();
+            renderProfile();
+          }
+          throw new Error(`Could not download backup (${res.status}).`);
+        }
+
+        const remote = await res.json();
+        const remoteActivities = Array.isArray(remote.activities) ? remote.activities : [];
+        const remoteContacts = Array.isArray(remote.contacts) ? remote.contacts : [];
+        const hasLocal = activities.length > 0 || contacts.length > 0;
+        const hasRemote = remoteActivities.length > 0 || remoteContacts.length > 0;
+
+        // Case 1: New browser / empty local -> load Drive backup automatically
+        if (!hasLocal && hasRemote) {
+          pendingSync = false;
+          localStorage.setItem('jw_pending_sync', 'false');
+          applySyncedData(remoteActivities, remoteContacts, false);
+          if (remote.updatedAt) {
+            localUpdatedAt = remote.updatedAt;
+            localStorage.setItem('jw_local_updated_at', localUpdatedAt);
+          }
+          setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
+          updateSyncPill();
+          return;
+        }
+
+        // Case 2: Drive is empty, local has data -> upload local automatically
+        if (hasLocal && !hasRemote) {
+          await saveToDrive();
+          return;
+        }
+
+        // Case 3: Both identical -> already in sync
+        if (dataSignature(activities, contacts) === dataSignature(remoteActivities, remoteContacts)) {
+          pendingSync = false;
+          localStorage.setItem('jw_pending_sync', 'false');
+          setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
+          updateSyncPill();
+          return;
+        }
+
+        // Case 4: Both have different data -> ask the user before overwriting anything
+        pendingRemoteData = {
+          activities: remoteActivities,
+          contacts: remoteContacts,
+          updatedAt: remote.updatedAt || null
+        };
+        document.getElementById('localCompareSummary').innerHTML = formatShortSummary(activities, contacts, localUpdatedAt);
+        document.getElementById('remoteCompareSummary').innerHTML = formatShortSummary(remoteActivities, remoteContacts, remote.updatedAt);
+        syncChoiceModal.classList.add('open');
+      } catch (err) {
+        setStatus('Sync error: ' + err.message);
+        updateSyncPill();
+      }
+    }
+
+    async function saveToDrive() {
+      if (!isTokenValid()) {
+        updateSyncPill();
+        return;
+      }
+      try {
+        setStatus(t('statusSaving'));
+        if (!driveFileId) driveFileId = await findDriveFile();
+
+        const nowIso = new Date().toISOString();
+        const payload = JSON.stringify({ activities, contacts, updatedAt: nowIso });
+        const metadata = driveFileId
+          ? { name: DATA_FILENAME }
+          : { name: DATA_FILENAME, parents: ['appDataFolder'] };
+
+        const boundary = '-------jwfsrBoundary';
+        const body =
+          `--${boundary}\r\n` +
+          `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+          `${JSON.stringify(metadata)}\r\n` +
+          `--${boundary}\r\n` +
+          `Content-Type: application/json\r\n\r\n` +
+          `${payload}\r\n` +
+          `--${boundary}--`;
+
+        const url = driveFileId
+          ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart`
+          : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+
+        const res = await fetch(url, {
+          method: driveFileId ? 'PATCH' : 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': `multipart/related; boundary=${boundary}`
+          },
+          body
+        });
+        if (!res.ok) {
+          if (res.status === 401) {
+            clearToken();
+            renderProfile();
+          }
+          throw new Error(`Upload failed (${res.status}).`);
+        }
+        const saved = await res.json();
+        driveFileId = saved.id;
+        pendingSync = false;
+        localUpdatedAt = nowIso;
+        localStorage.setItem('jw_pending_sync', 'false');
+        localStorage.setItem('jw_local_updated_at', localUpdatedAt);
+        setStatus(`${t('statusBackedUp')} (${new Date().toLocaleTimeString()}).`);
+        updateSyncPill();
+      } catch (err) {
+        setStatus('Backup error: ' + err.message);
+        updateSyncPill();
+      }
+    }
+
+    // 10. Map & Calendar Helpers
+    function getGoogleCalendarUrl(title, details, location) {
+      let url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details || '')}`;
+      if (location) url += `&location=${encodeURIComponent(location)}`;
+      return url;
+    }
+
+    function escapeIcs(text) {
+      return String(text || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+    }
+
+    function formatIcsDate(dateObj) {
+      return dateObj.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    }
+
+    function downloadIcsFile(contactId) {
+      const c = contacts.find(item => String(item.id) === String(contactId));
+      if (!c) return;
+
+      const typeLabel = c.type === 'Bible Study' ? t('bsOption') : t('rvOption');
+      const title = `${typeLabel}: ${c.name}`;
+
+      const start = new Date();
+      start.setDate(start.getDate() + 1);
+      start.setHours(10, 0, 0, 0);
+      const end = new Date(start.getTime() + 60 * 60 * 1000);
+
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//JW Field Assistant//EN',
+        'BEGIN:VEVENT',
+        `UID:${c.id}-${Date.now()}@jwfsr`,
+        `DTSTAMP:${formatIcsDate(new Date())}`,
+        `DTSTART:${formatIcsDate(start)}`,
+        `DTEND:${formatIcsDate(end)}`,
+        `SUMMARY:${escapeIcs(title)}`,
+        c.address ? `LOCATION:${escapeIcs(c.address)}` : '',
+        c.notes ? `DESCRIPTION:${escapeIcs(c.notes)}` : '',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].filter(Boolean).join('\r\n');
+
+      const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${c.name.replace(/[^a-z0-9]/gi, '_') || 'visit'}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function buildMapLinksHtml(address) {
+      if (!address) return '';
+      const q = encodeURIComponent(address);
+      const links = [];
+      if (mapPref === 'both' || mapPref === 'google') {
+        links.push(`<a class="action-link" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${t('openGoogleMaps')}</a>`);
+      }
+      if (mapPref === 'both' || mapPref === 'apple') {
+        links.push(`<a class="action-link" href="https://maps.apple.com/?q=${q}" target="_blank" rel="noopener">${t('openAppleMaps')}</a>`);
+      }
+      return links.join('');
+    }
+
+    function buildCalendarLinksHtml(c, typeLabel) {
+      const calUrl = getGoogleCalendarUrl(`${typeLabel}: ${c.name}`, c.notes, c.address);
+      const links = [];
+      if (calPref === 'both' || calPref === 'google') {
+        links.push(`<a class="action-link" href="${calUrl}" target="_blank" rel="noopener">${t('addGoogleCal')}</a>`);
+      }
+      if (calPref === 'both' || calPref === 'apple') {
+        links.push(`<button type="button" class="action-link" data-ics-id="${escapeHtml(c.id)}">${t('addAppleCal')}</button>`);
+      }
+      return links.join('');
+    }
+
+    // 11. Activity Form: Create / Update / Cancel
+    function resetActivityForm() {
+      editingActivityId = null;
+      document.getElementById('activityForm').reset();
+      document.getElementById('date').valueAsDate = new Date();
+      syncFormLabels();
+    }
+
+    document.getElementById('cancelActivityEditBtn').addEventListener('click', resetActivityForm);
+
+    document.getElementById('activityForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const entryData = {
+        date: document.getElementById('date').value,
+        hours: parseInt(document.getElementById('hours').value, 10) || 0,
+        minutes: parseInt(document.getElementById('minutes').value, 10) || 0,
+        notes: document.getElementById('notes').value.trim()
+      };
+
+      if (editingActivityId !== null) {
+        const idx = activities.findIndex(a => String(a.id) === String(editingActivityId));
+        if (idx !== -1) {
+          activities[idx] = { ...activities[idx], ...entryData };
+        }
+      } else {
+        activities.push({ id: Date.now(), ...entryData });
+      }
+
+      saveLocal(true);
+      resetActivityForm();
+      updateTotals();
+      renderActivityMonthOptions();
+      renderActivities();
+      if (isTokenValid() && navigator.onLine) await saveToDrive();
+    });
+
+    document.getElementById('activityList').addEventListener('click', async (e) => {
+      const editBtn = e.target.closest('[data-edit-activity]');
+      if (editBtn) {
+        const id = editBtn.getAttribute('data-edit-activity');
+        const entry = activities.find(a => String(a.id) === String(id));
+        if (!entry) return;
+        editingActivityId = entry.id;
+        document.getElementById('date').value = entry.date || '';
+        document.getElementById('hours').value = entry.hours || 0;
+        document.getElementById('minutes').value = entry.minutes || 0;
+        document.getElementById('notes').value = entry.notes || '';
+        syncFormLabels();
+        activityLogModal.classList.remove('open');
+        document.getElementById('activityCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const deleteBtn = e.target.closest('[data-delete-activity]');
+      if (deleteBtn) {
+        if (!confirm(t('confirmDeleteActivity'))) return;
+        const id = deleteBtn.getAttribute('data-delete-activity');
+        activities = activities.filter(a => String(a.id) !== String(id));
+        if (String(editingActivityId) === String(id)) resetActivityForm();
+        saveLocal(true);
+        updateTotals();
+        renderActivityMonthOptions();
+        renderActivities();
+        if (isTokenValid() && navigator.onLine) await saveToDrive();
+      }
+    });
+
+    // 12. Contact Form: Create / Update / Cancel
+    function resetContactForm() {
+      editingContactId = null;
+      document.getElementById('contactForm').reset();
+      syncFormLabels();
+    }
+
+    document.getElementById('cancelContactEditBtn').addEventListener('click', resetContactForm);
+
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const contactData = {
+        name: document.getElementById('cName').value.trim(),
+        type: document.getElementById('cType').value,
+        address: document.getElementById('cAddress').value.trim(),
+        notes: document.getElementById('cNotes').value.trim()
+      };
+
+      if (editingContactId !== null) {
+        const idx = contacts.findIndex(c => String(c.id) === String(editingContactId));
+        if (idx !== -1) {
+          contacts[idx] = { ...contacts[idx], ...contactData };
+        }
+      } else {
+        contacts.push({ id: Date.now(), ...contactData });
+      }
+
+      saveLocal(true);
+      resetContactForm();
+      renderContacts();
+      if (isTokenValid() && navigator.onLine) await saveToDrive();
+    });
+
+    document.getElementById('contactList').addEventListener('click', async (e) => {
+      const icsBtn = e.target.closest('[data-ics-id]');
+      if (icsBtn) {
+        downloadIcsFile(icsBtn.getAttribute('data-ics-id'));
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit-contact]');
+      if (editBtn) {
+        const id = editBtn.getAttribute('data-edit-contact');
+        const c = contacts.find(item => String(item.id) === String(id));
+        if (!c) return;
+        editingContactId = c.id;
+        document.getElementById('cName').value = c.name || '';
+        document.getElementById('cType').value = c.type || 'Return Visit';
+        document.getElementById('cAddress').value = c.address || '';
+        document.getElementById('cNotes').value = c.notes || '';
+        syncFormLabels();
+        document.getElementById('contactCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const deleteBtn = e.target.closest('[data-delete-contact]');
+      if (deleteBtn) {
+        if (!confirm(t('confirmDeleteContact'))) return;
+        const id = deleteBtn.getAttribute('data-delete-contact');
+        contacts = contacts.filter(item => String(item.id) !== String(id));
+        if (String(editingContactId) === String(id)) resetContactForm();
+        saveLocal(true);
+        renderContacts();
+        if (isTokenValid() && navigator.onLine) await saveToDrive();
+      }
+    });
+
+    // 13. Monthly Activity Selector & Renderers
+    function renderActivityMonthOptions() {
+      const select = document.getElementById('activityMonthSelect');
+      const monthSet = new Set([getCurrentMonthKey()]);
+      activities.forEach(a => {
+        if (a.date && a.date.length >= 7) {
+          monthSet.add(a.date.slice(0, 7));
+        }
+      });
+
+      const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+      if (!selectedActivityMonth || !months.includes(selectedActivityMonth)) {
+        selectedActivityMonth = getCurrentMonthKey();
+      }
+
+      select.innerHTML = months.map(key => {
+        const selected = key === selectedActivityMonth ? 'selected' : '';
+        return `<option value="${key}" ${selected}>${escapeHtml(formatMonthKeyLabel(key))}</option>`;
+      }).join('');
+    }
+
+    function renderActivities() {
+      const list = document.getElementById('activityList');
+      list.innerHTML = '';
+
+      const monthKey = selectedActivityMonth || getCurrentMonthKey();
+      const filtered = activities
+        .filter(a => String(a.date || '').slice(0, 7) === monthKey)
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+      let totalMins = 0;
+      filtered.forEach(a => {
+        totalMins += ((parseInt(a.hours, 10) || 0) * 60) + (parseInt(a.minutes, 10) || 0);
+      });
+      document.getElementById('selectedMonthTotal').innerText = formatMinutes(totalMins);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="status">${t('noActivitiesMonth')}</p>`;
+        return;
+      }
+
+      filtered.forEach(a => {
+        const hrs = parseInt(a.hours, 10) || 0;
+        const mins = parseInt(a.minutes, 10) || 0;
+        list.innerHTML += `
+          <div class="list-item">
+            <div class="item-header">
+              <strong>${escapeHtml(a.date)}</strong>
+              <span>${hrs} ${t('hrsLabel')} ${mins} ${t('minsLabel')}</span>
+            </div>
+            ${a.notes ? `<p class="note-text">${escapeHtml(a.notes)}</p>` : ''}
+            <div class="small-btn-row">
+              <button type="button" class="small-btn" data-edit-activity="${escapeHtml(a.id)}">${t('editBtn')}</button>
+              <button type="button" class="small-btn delete-btn" data-delete-activity="${escapeHtml(a.id)}">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function renderContacts() {
+      const list = document.getElementById('contactList');
+      list.innerHTML = '';
+      if (contacts.length === 0) {
+        list.innerHTML = `<p class="status">${t('noContacts')}</p>`;
+        return;
+      }
+      contacts.forEach(c => {
+        const typeLabel = c.type === 'Bible Study' ? t('bsOption') : t('rvOption');
+        const mapHtml = buildMapLinksHtml(c.address);
+        const calHtml = buildCalendarLinksHtml(c, typeLabel);
+        list.innerHTML += `
+          <div class="list-item">
+            <strong>${escapeHtml(c.name)}</strong> (${escapeHtml(typeLabel)})
+            ${c.address ? `<p class="address-text">${escapeHtml(c.address)}</p>` : ''}
+            ${c.notes ? `<p class="note-text">${escapeHtml(c.notes)}</p>` : ''}
+            <div class="item-actions">
+              ${mapHtml}
+              ${calHtml}
+            </div>
+            <div class="small-btn-row">
+              <button type="button" class="small-btn" data-edit-contact="${escapeHtml(c.id)}">${t('editBtn')}</button>
+              <button type="button" class="small-btn delete-btn" data-delete-contact="${escapeHtml(c.id)}">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function renderVarianceBadge(el, fillEl, actualMins, targetMins) {
+      const diffMins = actualMins - targetMins;
+      const pct = targetMins > 0 ? Math.min(100, Math.round((actualMins / targetMins) * 100)) : 0;
+      fillEl.style.width = `${pct}%`;
+
+      if (diffMins > 0) {
+        el.innerHTML = `<span class="status-badge status-purple">+${formatMinutes(diffMins)} ${t('aheadLabel')}</span>`;
+        fillEl.className = 'progress-fill fill-purple';
+      } else if (diffMins === 0) {
+        el.innerHTML = `<span class="status-badge status-green">${t('onTargetLabel')} (0 ${t('hrsLabel')} 0 ${t('minsLabel')})</span>`;
+        fillEl.className = 'progress-fill fill-green';
+      } else {
+        el.innerHTML = `<span class="status-badge status-red">-${formatMinutes(diffMins)} ${t('behindLabel')}</span>`;
+        fillEl.className = 'progress-fill fill-red';
+      }
+    }
+
+    function updateTotals() {
+      const now = new Date();
+      const currentSY = getServiceYear(now);
+      const monthsIn = getServiceYearMonthsElapsed(now);
+      const currentMonth = now.getMonth();
+      const currentYear = now.getFullYear();
+
+      document.getElementById('syLabel').innerText = currentSY;
+      document.getElementById('syMonthProgress').innerText = ` · ${t('monthsInLabel').replace('{n}', monthsIn)}`;
+
+      const monthName = now.toLocaleString(currentLang === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' });
+      document.getElementById('monthBoxLabel').innerText = `🗓️ ${monthName}`;
+
+      let ytdMins = 0;
+      let monthMins = 0;
+      let monthEntries = 0;
+
+      activities.forEach(a => {
+        const d = parseLocalDate(a.date);
+        const mins = ((parseInt(a.hours, 10) || 0) * 60) + (parseInt(a.minutes, 10) || 0);
+        if (getServiceYear(d) === currentSY) {
+          ytdMins += mins;
+        }
+        if (d.getFullYear() === currentYear && d.getMonth() === currentMonth) {
+          monthMins += mins;
+          monthEntries++;
+        }
+      });
+
+      document.getElementById('ytdActual').innerText = formatMinutes(ytdMins);
+      document.getElementById('monthActual').innerText = formatMinutes(monthMins);
+
+      const entryWord = monthEntries === 1 ? t('entrySingleLabel') : t('entriesLabel');
+      document.getElementById('monthEntriesLine').innerText = `${monthEntries} ${entryWord}`;
+
+      const cfg = ROLE_CONFIG[serviceRole] || ROLE_CONFIG.regular;
+      const ytdTrack = document.getElementById('ytdProgressTrack');
+      const monthTrack = document.getElementById('monthProgressTrack');
+
+      if (cfg.annualHours > 0) {
+        const expectedYtdMins = monthsIn * cfg.monthlyHours * 60;
+        const monthlyTargetMins = cfg.monthlyHours * 60;
+
+        document.getElementById('ytdTargetLine').innerText = `${t('ytdTargetPrefix')} ${monthsIn * cfg.monthlyHours} ${t('hrsLabel')}`;
+        document.getElementById('annualQuotaLine').innerText = `${t('annualQuotaPrefix')} ${cfg.annualHours} ${t('hrsLabel')}`;
+        document.getElementById('monthTargetLine').innerText = `${t('monthlyTargetPrefix')} ${cfg.monthlyHours} ${t('hrsLabel')}`;
+
+        ytdTrack.style.display = 'block';
+        monthTrack.style.display = 'block';
+
+        renderVarianceBadge(
+          document.getElementById('ytdVarianceBadge'),
+          document.getElementById('ytdProgressFill'),
+          ytdMins,
+          expectedYtdMins
+        );
+        renderVarianceBadge(
+          document.getElementById('monthVarianceBadge'),
+          document.getElementById('monthProgressFill'),
+          monthMins,
+          monthlyTargetMins
+        );
+      } else {
+        document.getElementById('ytdTargetLine').innerText = t('noQuotaNote');
+        document.getElementById('annualQuotaLine').innerText = '';
+        document.getElementById('monthTargetLine').innerText = t('noQuotaNote');
+        document.getElementById('ytdVarianceBadge').innerHTML = '';
+        document.getElementById('monthVarianceBadge').innerHTML = '';
+        ytdTrack.style.display = 'none';
+        monthTrack.style.display = 'none';
+      }
+    }
+
+    // Initial Load
+    window.addEventListener('load', async () => {
+      ensureIds();
+      applyTheme(currentTheme);
+      applyRole(serviceRole);
+      applyLanguage(currentLang);
+      initGoogleAuth();
+      updateSyncPill();
+
+      if (isTokenValid() && navigator.onLine) {
+        setStatus(t('statusSyncing'));
+        await loadFromDrive();
+      } else {
+        setStatus(t('statusLocal'));
+      }
+    });
+  </script>
+</body>
+</html>
