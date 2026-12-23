@@ -1,4 +1,4 @@
-const CACHE_NAME = 'service-tracker-v17';
+const CACHE_NAME = 'service-tracker-v18';
 const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
