@@ -2058,6 +2058,11 @@ async function geocodeAddress(address, city = '') {
   const rawAddr = String(address || '').trim();
   const rawCity = String(city || '').trim();
   if (!rawAddr) return null;
+  // Allow pasting GPS coordinates directly (e.g., 36.5214, -86.0267)
+  const coordMatch = rawAddr.match(/^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/);
+  if (coordMatch) {
+    return { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[3]) };
+  }
 
   // Include the separate City field if it isn't already in the address
   const fullQuery = (rawCity && !rawAddr.toLowerCase().includes(rawCity.toLowerCase()))
