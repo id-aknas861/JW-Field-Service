@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>JW Field Assistant</title>
 
   <!-- PWA Manifest, Theme Color & App Icons -->
@@ -13,37 +13,47 @@
   <meta name="apple-mobile-web-app-title" content="JW Assistant">
   <meta name="apple-mobile-web-app-capable" content="yes">
 
+  <!-- Leaflet (Free OpenStreetMap Library) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
   <!-- Google Identity Services (OAuth 2.0) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #f1f5f9;
       --card-bg: #ffffff;
       --surface: #f8fafc;
-      --text: #1f2933;
-      --muted: #5f6c7b;
-      --border: #d9e2ec;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
       --input-bg: #ffffff;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
-      --secondary: #4b5563;
-      --danger: #c53030;
+      --secondary: #475569;
+      --danger: #dc2626;
+      --status-neutral: #64748b;
+      --status-neutral-bg: #e2e8f0;
       --status-green: #15803d;
       --status-green-bg: #dcfce7;
       --status-red: #b91c1c;
       --status-red-bg: #fee2e2;
       --status-purple: #6b21a8;
       --status-purple-bg: #f3e8ff;
-      --shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-      --overlay: rgba(0, 0, 0, 0.45);
+      --dock-bg: rgba(255, 255, 255, 0.86);
+      --dock-border: rgba(15, 23, 42, 0.1);
+      --dock-active-bg: rgba(29, 78, 216, 0.12);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --dock-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+      --overlay: rgba(15, 23, 42, 0.5);
     }
 
     [data-theme="dark"] {
-      --bg: #0f172a;
+      --bg: #0b1120;
       --card-bg: #1e293b;
       --surface: #0f172a;
-      --text: #f1f5f9;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --border: #334155;
       --input-bg: #0f172a;
@@ -51,20 +61,28 @@
       --primary-hover: #2563eb;
       --secondary: #475569;
       --danger: #ef4444;
+      --status-neutral: #94a3b8;
+      --status-neutral-bg: rgba(148, 163, 184, 0.18);
       --status-green: #4ade80;
       --status-green-bg: rgba(34, 197, 94, 0.16);
       --status-red: #f87171;
       --status-red-bg: rgba(239, 68, 68, 0.16);
       --status-purple: #c084fc;
-      --status-purple-bg: rgba(168, 85, 247, 0.2);
-      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-      --overlay: rgba(0, 0, 0, 0.65);
+      --status-purple-bg: rgba(168, 85, 247, 0.22);
+      --dock-bg: rgba(30, 41, 59, 0.86);
+      --dock-border: rgba(255, 255, 255, 0.12);
+      --dock-active-bg: rgba(59, 130, 246, 0.22);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --dock-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --overlay: rgba(0, 0, 0, 0.68);
     }
+
+    * { box-sizing: border-box; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
-      padding: 1rem;
+      padding: 1rem 1rem calc(6.25rem + env(safe-area-inset-bottom));
       background: var(--bg);
       color: var(--text);
       transition: background 0.2s ease, color 0.2s ease;
@@ -75,6 +93,7 @@
       margin: 0 auto;
     }
 
+    /* Header */
     .app-header {
       display: flex;
       justify-content: space-between;
@@ -101,7 +120,7 @@
 
     .app-header h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
@@ -118,28 +137,27 @@
     .icon-btn {
       width: auto;
       margin: 0;
-      padding: 0.5rem 0.85rem;
+      padding: 0.48rem 0.8rem;
       background: var(--card-bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
       box-shadow: var(--shadow);
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .sync-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      font-size: 0.8rem;
+      gap: 0.3rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.35rem 0.7rem;
+      padding: 0.35rem 0.68rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -149,33 +167,34 @@
       width: auto;
       white-space: nowrap;
     }
-    .sync-pill.synced {
-      color: var(--status-green);
-      background: var(--status-green-bg);
-      border-color: transparent;
+    .sync-pill.synced { color: var(--status-green); background: var(--status-green-bg); border-color: transparent; }
+    .sync-pill.pending { color: var(--status-purple); background: var(--status-purple-bg); border-color: transparent; }
+    .sync-pill.offline { color: var(--status-red); background: var(--status-red-bg); border-color: transparent; }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
     }
-    .sync-pill.pending {
-      color: var(--status-purple);
-      background: var(--status-purple-bg);
-      border-color: transparent;
-    }
-    .sync-pill.offline {
-      color: var(--status-red);
-      background: var(--status-red-bg);
-      border-color: transparent;
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Cards */
     .card {
       background: var(--card-bg);
-      padding: 1rem 1.1rem;
-      border-radius: 12px;
+      padding: 1.15rem;
+      border-radius: 16px;
       margin-bottom: 1rem;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
     }
 
     h2 {
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.85rem;
       font-size: 1.15rem;
       display: flex;
       align-items: center;
@@ -189,18 +208,18 @@
       gap: 0.4rem;
     }
 
-    label { display: block; margin-top: 0.65rem; font-weight: 600; font-size: 0.92rem; }
+    label { display: block; margin-top: 0.65rem; font-weight: 600; font-size: 0.9rem; }
 
     input, textarea, select, button {
       width: 100%;
-      padding: 0.6rem;
+      padding: 0.65rem 0.75rem;
       margin-top: 0.25rem;
       border: 1px solid var(--border);
-      border-radius: 7px;
-      box-sizing: border-box;
-      font-size: 1rem;
+      border-radius: 10px;
+      font-size: 0.98rem;
       background: var(--input-bg);
       color: var(--text);
+      font-family: inherit;
     }
 
     button {
@@ -210,7 +229,9 @@
       font-weight: 600;
       margin-top: 0.85rem;
       cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
     }
+    button:active { transform: scale(0.98); }
     button:hover { background: var(--primary-hover); }
     button.secondary { background: var(--secondary); }
     button.outline-btn {
@@ -222,94 +243,167 @@
     button.danger { background: var(--danger); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Summary Grid & Status Badges */
+    /* Home: Summary & Semi-Circular Gauges */
     .summary-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.9rem;
     }
-    .summary-meta {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .summary-meta { font-size: 0.9rem; color: var(--muted); }
     .summary-meta strong { color: var(--text); }
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
     }
 
-    .stat-box {
+    .gauge-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem;
+      border-radius: 14px;
+      padding: 1rem 0.9rem;
+      text-align: center;
     }
 
     .stat-label {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--muted);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.45rem;
     }
 
-    .stat-value {
-      font-size: 1.4rem;
+    .gauge-wrap {
+      position: relative;
+      width: 210px;
+      height: 118px;
+      margin: 0 auto 0.2rem;
+    }
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .gauge-track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 16;
+      stroke-linecap: round;
+    }
+    .gauge-fill {
+      fill: none;
+      stroke: var(--status-neutral);
+      stroke-width: 16;
+      stroke-linecap: round;
+      stroke-dasharray: 251.33;
+      stroke-dashoffset: 251.33;
+      transition: stroke-dashoffset 0.55s ease, stroke 0.25s ease;
+    }
+    .gauge-center {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      text-align: center;
+    }
+    .gauge-value {
+      font-size: 1.28rem;
       font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 0.25rem;
+      line-height: 1.15;
+    }
+    .gauge-pct {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 0.1rem;
     }
 
     .stat-sub {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
       margin: 0.15rem 0;
     }
 
     .status-badge {
       display: inline-block;
-      margin-top: 0.45rem;
-      padding: 0.25rem 0.6rem;
+      margin-top: 0.5rem;
+      padding: 0.26rem 0.68rem;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
     }
-    .status-green {
-      color: var(--status-green);
-      background: var(--status-green-bg);
-    }
-    .status-red {
-      color: var(--status-red);
-      background: var(--status-red-bg);
-    }
-    .status-purple {
-      color: var(--status-purple);
-      background: var(--status-purple-bg);
-    }
+    .status-neutral { color: var(--status-neutral); background: var(--status-neutral-bg); }
+    .status-green { color: var(--status-green); background: var(--status-green-bg); }
+    .status-red { color: var(--status-red); background: var(--status-red-bg); }
+    .status-purple { color: var(--status-purple); background: var(--status-purple-bg); }
 
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 0.6rem;
+    /* Activity Timer Card */
+    .timer-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%);
+      color: #fff;
+      border: none;
     }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.25s ease;
+    .timer-card h2 { color: #fff; margin-bottom: 0.35rem; }
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin: 0.5rem 0 0.2rem;
     }
-    .fill-green { background: var(--status-green); }
-    .fill-red { background: var(--status-red); }
-    .fill-purple { background: var(--status-purple); }
+    .timer-sub {
+      text-align: center;
+      font-size: 0.86rem;
+      opacity: 0.9;
+      margin: 0 0 0.75rem;
+    }
+    .timer-btn-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .timer-btn-start {
+      background: #ffffff;
+      color: #1e3a8a;
+      margin-top: 0;
+    }
+    .timer-btn-start:hover { background: #e0e7ff; }
+    .timer-btn-stop {
+      background: #ef4444;
+      color: #fff;
+      margin-top: 0;
+    }
+    .timer-btn-stop:hover { background: #dc2626; }
+    .timer-btn-cancel {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      margin-top: 0;
+      max-width: 110px;
+    }
+    .timer-btn-cancel:hover { background: rgba(255, 255, 255, 0.3); }
+
+    /* Lists & Contacts */
+    .city-group-header {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      margin: 0.9rem 0 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .city-group-header:first-child { margin-top: 0.25rem; }
 
     .list-item {
       border-bottom: 1px solid var(--border);
@@ -329,7 +423,7 @@
     .item-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 0.85rem;
+      gap: 0.5rem 0.9rem;
       margin-top: 0.45rem;
       align-items: center;
     }
@@ -337,7 +431,7 @@
     .action-link {
       color: var(--primary);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       background: none;
       border: none;
@@ -347,10 +441,7 @@
       cursor: pointer;
       display: inline;
     }
-    .action-link:hover {
-      background: none;
-      text-decoration: underline;
-    }
+    .action-link:hover { background: none; text-decoration: underline; }
 
     .small-btn-row {
       display: flex;
@@ -360,40 +451,111 @@
     .small-btn {
       width: auto;
       margin: 0;
-      padding: 0.32rem 0.7rem;
-      font-size: 0.85rem;
-      border-radius: 5px;
+      padding: 0.34rem 0.72rem;
+      font-size: 0.84rem;
+      border-radius: 7px;
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
     }
     .small-btn:hover { background: var(--border); }
-    .small-btn.delete-btn {
-      color: var(--danger);
-      border-color: var(--danger);
-      background: transparent;
-    }
-    .small-btn.delete-btn:hover {
-      background: var(--danger);
-      color: #fff;
-    }
+    .small-btn.delete-btn { color: var(--danger); border-color: var(--danger); background: transparent; }
+    .small-btn.delete-btn:hover { background: var(--danger); color: #fff; }
 
-    .address-text {
-      margin: 0.2rem 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .note-text {
-      margin: 0.25rem 0;
-      white-space: pre-wrap;
-    }
-
+    .address-text { margin: 0.2rem 0; font-size: 0.9rem; color: var(--muted); }
+    .note-text { margin: 0.25rem 0; white-space: pre-wrap; font-size: 0.94rem; }
     .status { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; word-break: break-word; }
-    .row { display: flex; gap: 0.5rem; }
+    .row { display: flex; gap: 0.55rem; }
     .row button { margin-top: 0.5rem; }
 
-    /* Month Log Summary Banner inside Modal */
+    /* Map Tab */
+    #serviceMap {
+      width: 100%;
+      height: 410px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      z-index: 1;
+      background: var(--surface);
+    }
+    .map-controls {
+      display: flex;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .map-controls button {
+      margin-top: 0;
+      flex: 1;
+      min-width: 130px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.88rem;
+    }
+    .map-legend {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+
+    /* Floating Bottom Dock (WhatsApp for iPhone style) */
+    .floating-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(0.85rem + env(safe-area-inset-bottom));
+      width: min(calc(100% - 1.5rem), 460px);
+      background: var(--dock-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--dock-border);
+      border-radius: 999px;
+      padding: 0.35rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.25rem;
+      box-shadow: var(--dock-shadow);
+      z-index: 900;
+    }
+
+    .dock-item {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 999px;
+      margin: 0;
+      padding: 0.5rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.16rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .dock-item:hover { background: var(--dock-active-bg); }
+    .dock-item.active {
+      background: var(--dock-active-bg);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .dock-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    /* Month Log Banner & Sync Grid */
     .month-summary-banner {
       display: flex;
       justify-content: space-between;
@@ -401,12 +563,10 @@
       padding: 0.65rem 0.85rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       margin: 0.75rem 0 1rem;
       font-size: 0.95rem;
     }
-
-    /* Sync Compare Grid inside Conflict Modal */
     .sync-compare-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -420,11 +580,7 @@
       padding: 0.75rem;
       font-size: 0.88rem;
     }
-    .sync-box strong {
-      display: block;
-      margin-bottom: 0.35rem;
-      font-size: 0.92rem;
-    }
+    .sync-box strong { display: block; margin-bottom: 0.35rem; font-size: 0.92rem; }
 
     /* Modals */
     .modal-backdrop {
@@ -434,9 +590,8 @@
       display: none;
       justify-content: center;
       align-items: flex-start;
-      padding: 2rem 1rem;
+      padding: 1.5rem 1rem 5rem;
       z-index: 1000;
-      box-sizing: border-box;
       overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
@@ -445,10 +600,10 @@
       background: var(--card-bg);
       color: var(--text);
       width: 100%;
-      max-width: 480px;
-      border-radius: 12px;
+      max-width: 500px;
+      border-radius: 16px;
       padding: 1.25rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
       border: 1px solid var(--border);
     }
 
@@ -456,17 +611,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
-    .modal-header h2 { margin: 0; font-size: 1.2rem; }
+    .modal-header h2 { margin: 0; font-size: 1.18rem; }
     .close-btn {
       width: auto;
       margin: 0;
-      padding: 0.35rem 0.65rem;
+      padding: 0.32rem 0.68rem;
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
-      font-size: 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
     }
 
     .profile-box {
@@ -474,7 +630,7 @@
       align-items: center;
       gap: 0.75rem;
       padding: 0.75rem;
-      border-radius: 8px;
+      border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
       margin-bottom: 0.5rem;
@@ -496,25 +652,11 @@
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .profile-meta { min-width: 0; }
     .profile-name { font-weight: 700; font-size: 0.95rem; }
-    .profile-email {
-      font-size: 0.85rem;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .profile-email { font-size: 0.85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .setting-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 1rem 0;
-    }
+    .setting-divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
 
-    .theme-toggle {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.35rem;
-    }
+    .theme-toggle { display: flex; gap: 0.5rem; margin-top: 0.35rem; }
     .theme-btn {
       margin-top: 0;
       background: var(--surface);
@@ -522,11 +664,7 @@
       border: 1px solid var(--border);
       font-weight: 600;
     }
-    .theme-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .theme-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   </style>
 </head>
 <body>
@@ -547,111 +685,187 @@
       </div>
     </header>
 
-    <!-- 1. SERVICE SUMMARY (YTD + QUICK MONTHLY) -->
-    <section class="card" id="summaryCard">
-      <h2 data-i18n="summaryTitle">📊 Service Summary</h2>
+    <!-- TAB 1: HOME (SERVICE SUMMARY) -->
+    <main id="tab-home" class="tab-panel active">
+      <section class="card" id="summaryCard">
+        <h2 data-i18n="summaryTitle">📊 Service Summary</h2>
 
-      <div class="summary-top-row">
-        <div class="summary-meta">
-          <span data-i18n="currentSYLabel">Service Year:</span> <strong id="syLabel"></strong>
-          <span id="syMonthProgress"></span>
-        </div>
-        <div style="min-width: 190px;">
-          <select id="inlineRoleSelect" aria-label="Service Role">
-            <option value="regular" data-i18n="roleRegular">Regular Pioneer (600 hrs/yr)</option>
-            <option value="auxiliary" data-i18n="roleAuxiliary">Auxiliary Pioneer (360 hrs/yr)</option>
-            <option value="publisher" data-i18n="rolePublisher">Publisher (No Quota)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="summary-grid">
-        <!-- YTD Progress Card -->
-        <div class="stat-box">
-          <div class="stat-label" data-i18n="ytdBoxLabel">📈 Year-to-Date (YTD)</div>
-          <div class="stat-value" id="ytdActual">0 hrs 0 mins</div>
-          <p class="stat-sub" id="ytdTargetLine"></p>
-          <p class="stat-sub" id="annualQuotaLine"></p>
-          <div id="ytdVarianceBadge"></div>
-          <div class="progress-track" id="ytdProgressTrack">
-            <div class="progress-fill" id="ytdProgressFill"></div>
+        <div class="summary-top-row">
+          <div class="summary-meta">
+            <span data-i18n="currentSYLabel">Service Year:</span> <strong id="syLabel"></strong>
+            <span id="syMonthProgress"></span>
+          </div>
+          <div style="min-width: 195px;">
+            <select id="inlineRoleSelect" aria-label="Service Role">
+              <option value="regular" data-i18n="roleRegular">Regular Pioneer (600 hrs/yr)</option>
+              <option value="auxiliary" data-i18n="roleAuxiliary">Auxiliary Pioneer (360 hrs/yr)</option>
+              <option value="publisher" data-i18n="rolePublisher">Publisher (No Quota)</option>
+            </select>
           </div>
         </div>
 
-        <!-- Quick Monthly Summary Card -->
-        <div class="stat-box">
-          <div class="stat-label" id="monthBoxLabel">🗓️ This Month</div>
-          <div class="stat-value" id="monthActual">0 hrs 0 mins</div>
-          <p class="stat-sub" id="monthTargetLine"></p>
-          <p class="stat-sub" id="monthEntriesLine"></p>
-          <div id="monthVarianceBadge"></div>
-          <div class="progress-track" id="monthProgressTrack">
-            <div class="progress-fill" id="monthProgressFill"></div>
+        <div class="summary-grid">
+          <!-- YTD Semi-Circular Gauge -->
+          <div class="gauge-card">
+            <div class="stat-label" data-i18n="ytdBoxLabel">📈 Year-to-Date (YTD)</div>
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 200 115" aria-label="YTD progress meter">
+                <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" />
+                <path class="gauge-fill" id="ytdGaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" />
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-value" id="ytdActual">0 hrs 0 mins</div>
+                <div class="gauge-pct" id="ytdPctLabel">0%</div>
+              </div>
+            </div>
+            <p class="stat-sub" id="ytdTargetLine"></p>
+            <p class="stat-sub" id="annualQuotaLine"></p>
+            <div id="ytdVarianceBadge"></div>
+          </div>
+
+          <!-- Monthly Semi-Circular Gauge -->
+          <div class="gauge-card">
+            <div class="stat-label" id="monthBoxLabel">🗓️ This Month</div>
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 200 115" aria-label="Monthly progress meter">
+                <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" />
+                <path class="gauge-fill" id="monthGaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" />
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-value" id="monthActual">0 hrs 0 mins</div>
+                <div class="gauge-pct" id="monthPctLabel">0%</div>
+              </div>
+            </div>
+            <p class="stat-sub" id="monthTargetLine"></p>
+            <p class="stat-sub" id="monthEntriesLine"></p>
+            <div id="monthVarianceBadge"></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- 2. RECORD ACTIVITY -->
-    <section class="card" id="activityCard">
-      <h2 id="activityFormTitle" data-i18n="recordTitle">⏱️ Record Activity</h2>
-      <form id="activityForm">
-        <label for="date" data-i18n="dateLabel">Date</label>
-        <input type="date" id="date" required>
+    <!-- TAB 2: RECORD ACTIVITY + PERSISTENT TIMER -->
+    <main id="tab-activity" class="tab-panel">
+      <!-- Persistent Service Timer -->
+      <section class="card timer-card">
+        <h2 data-i18n="timerTitle">⏲️ Service Timer</h2>
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+        <p class="timer-sub" id="timerSubText" data-i18n="timerReady">Tap Start when you begin preaching. Runs even if closed or offline.</p>
+        <div class="timer-btn-row">
+          <button type="button" id="timerStartBtn" class="timer-btn-start" data-i18n="timerStartBtn">▶ Start</button>
+          <button type="button" id="timerStopBtn" class="timer-btn-stop" style="display:none;" data-i18n="timerStopBtn">⏹ Stop & Save</button>
+          <button type="button" id="timerCancelBtn" class="timer-btn-cancel" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </section>
 
-        <div class="row">
-          <div style="flex:1;">
-            <label for="hours" data-i18n="hoursLabel">Hours</label>
-            <input type="number" id="hours" min="0" value="0">
+      <!-- Manual Activity Entry / Edit Form -->
+      <section class="card" id="activityCard">
+        <h2 id="activityFormTitle" data-i18n="recordTitle">⏱️ Record Activity</h2>
+        <form id="activityForm">
+          <label for="date" data-i18n="dateLabel">Date</label>
+          <input type="date" id="date" required>
+
+          <div class="row">
+            <div style="flex:1;">
+              <label for="hours" data-i18n="hoursLabel">Hours</label>
+              <input type="number" id="hours" min="0" value="0">
+            </div>
+            <div style="flex:1;">
+              <label for="minutes" data-i18n="minutesLabel">Minutes</label>
+              <input type="number" id="minutes" min="0" max="59" value="0">
+            </div>
           </div>
-          <div style="flex:1;">
-            <label for="minutes" data-i18n="minutesLabel">Minutes</label>
-            <input type="number" id="minutes" min="0" max="59" value="0">
+
+          <label for="notes" data-i18n="notesLabel">Daily Notes</label>
+          <textarea id="notes" rows="3" data-i18n-placeholder="notesPlaceholder" placeholder="Notes for today..."></textarea>
+
+          <div class="row">
+            <button type="submit" id="saveActivityBtn">Save Activity</button>
+            <button type="button" id="cancelActivityEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
           </div>
+        </form>
+
+        <button type="button" id="openActivityLogBtn" class="outline-btn" data-i18n="viewByMonthBtn">📅 View Logged Activity by Month</button>
+      </section>
+    </main>
+
+    <!-- TAB 3: CONTACTS & BIBLE STUDIES -->
+    <main id="tab-contacts" class="tab-panel">
+      <section class="card" id="contactCard">
+        <h2 id="contactFormTitle" data-i18n="contactsTitle">👥 Contacts & Studies</h2>
+        <form id="contactForm">
+          <label for="cName" data-i18n="nameLabel">Name</label>
+          <input type="text" id="cName" required>
+
+          <div class="row">
+            <div style="flex:1;">
+              <label for="cType" data-i18n="typeLabel">Type</label>
+              <select id="cType">
+                <option value="Return Visit" data-i18n="rvOption">Return Visit</option>
+                <option value="Bible Study" data-i18n="bsOption">Bible Study</option>
+              </select>
+            </div>
+            <div style="flex:1;">
+              <label for="cCity" data-i18n="cityLabel">City</label>
+              <input type="text" id="cCity" data-i18n-placeholder="cityPlaceholder" placeholder="e.g. Lafayette">
+            </div>
+          </div>
+
+          <label for="cAddress" data-i18n="addressLabel">Address</label>
+          <input type="text" id="cAddress" data-i18n-placeholder="addressPlaceholder" placeholder="123 Main St, City, State">
+
+          <label for="cNotes" data-i18n="contactNotesLabel">Notes</label>
+          <textarea id="cNotes" rows="2" data-i18n-placeholder="contactNotesPlaceholder" placeholder="Topics discussed, questions..."></textarea>
+
+          <div class="row">
+            <button type="submit" id="saveContactBtn">Add Contact</button>
+            <button type="button" id="cancelContactEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+          </div>
+        </form>
+
+        <button type="button" id="openContactsModalBtn" class="outline-btn" data-i18n="viewContactsBtn">📒 View Saved Contacts</button>
+      </section>
+    </main>
+
+    <!-- TAB 4: MAPS -->
+    <main id="tab-maps" class="tab-panel">
+      <section class="card">
+        <h2 data-i18n="mapsTitle">🗺️ Field Service Map</h2>
+        <div class="map-controls">
+          <button type="button" id="locateMeBtn" data-i18n="locateMeBtn">📍 My Location</button>
+          <button type="button" id="refreshPinsBtn" class="outline-btn" data-i18n="refreshPinsBtn">🔄 Plot Visits</button>
         </div>
-
-        <label for="notes" data-i18n="notesLabel">Daily Notes</label>
-        <textarea id="notes" rows="3" data-i18n-placeholder="notesPlaceholder" placeholder="Notes for today..."></textarea>
-
-        <div class="row">
-          <button type="submit" id="saveActivityBtn">Save Activity</button>
-          <button type="button" id="cancelActivityEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+        <div id="serviceMap"></div>
+        <p class="status" id="mapStatus"></p>
+        <div class="map-legend">
+          <span><span class="legend-dot" style="background:#0ea5e9;"></span><span data-i18n="legendYou">You</span></span>
+          <span><span class="legend-dot" style="background:#1d4ed8;"></span><span data-i18n="rvOption">Return Visit</span></span>
+          <span><span class="legend-dot" style="background:#6b21a8;"></span><span data-i18n="bsOption">Bible Study</span></span>
         </div>
-      </form>
-
-      <button type="button" id="openActivityLogBtn" class="outline-btn" data-i18n="viewByMonthBtn">📅 View Logged Activity by Month</button>
-    </section>
-
-    <!-- 3. CONTACTS & STUDIES -->
-    <section class="card" id="contactCard">
-      <h2 id="contactFormTitle" data-i18n="contactsTitle">👥 Contacts & Studies</h2>
-      <form id="contactForm">
-        <label for="cName" data-i18n="nameLabel">Name</label>
-        <input type="text" id="cName" required>
-
-        <label for="cType" data-i18n="typeLabel">Type</label>
-        <select id="cType">
-          <option value="Return Visit" data-i18n="rvOption">Return Visit</option>
-          <option value="Bible Study" data-i18n="bsOption">Bible Study</option>
-        </select>
-
-        <label for="cAddress" data-i18n="addressLabel">Address</label>
-        <input type="text" id="cAddress" data-i18n-placeholder="addressPlaceholder" placeholder="123 Main St, City, State">
-
-        <label for="cNotes" data-i18n="contactNotesLabel">Notes</label>
-        <textarea id="cNotes" rows="2" data-i18n-placeholder="contactNotesPlaceholder" placeholder="Topics discussed, questions..."></textarea>
-
-        <div class="row">
-          <button type="submit" id="saveContactBtn">Add Contact</button>
-          <button type="button" id="cancelContactEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
-        </div>
-      </form>
-
-      <h3 data-i18n="savedContactsTitle" style="margin-top: 1.25rem;">📒 Saved Contacts</h3>
-      <div id="contactList"></div>
-    </section>
+      </section>
+    </main>
 
   </div>
+
+  <!-- FLOATING BOTTOM DOCK -->
+  <nav class="floating-dock" aria-label="Main navigation">
+    <button type="button" class="dock-item active" data-tab="home">
+      <span class="dock-icon">🏠</span>
+      <span data-i18n="navHome">Home</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="activity">
+      <span class="dock-icon">⏱️</span>
+      <span data-i18n="navActivity">Activity</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="contacts">
+      <span class="dock-icon">👥</span>
+      <span data-i18n="navContacts">Contacts</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="maps">
+      <span class="dock-icon">🗺️</span>
+      <span data-i18n="navMaps">Maps</span>
+    </button>
+  </nav>
 
   <!-- MONTHLY ACTIVITY LOG MODAL -->
   <div class="modal-backdrop" id="activityLogModal" role="dialog" aria-modal="true" aria-labelledby="activityLogHeading">
@@ -670,6 +884,17 @@
       </div>
 
       <div id="activityList"></div>
+    </div>
+  </div>
+
+  <!-- SAVED CONTACTS MODAL (GROUPED BY CITY) -->
+  <div class="modal-backdrop" id="contactsModal" role="dialog" aria-modal="true" aria-labelledby="contactsModalHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="contactsModalHeading" data-i18n="savedContactsTitle">📒 Saved Contacts</h2>
+        <button type="button" class="close-btn" id="closeContactsModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="contactList"></div>
     </div>
   </div>
 
@@ -709,7 +934,6 @@
         <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
       </div>
 
-      <!-- Account Info -->
       <div class="profile-box">
         <div class="avatar" id="profileAvatar">?</div>
         <div class="profile-meta">
@@ -727,7 +951,6 @@
 
       <hr class="setting-divider">
 
-      <!-- Pioneer / Service Role -->
       <label for="rolePrefSelect" data-i18n="rolePrefLabel">Service Role / Quota</label>
       <select id="rolePrefSelect">
         <option value="regular" data-i18n="roleRegular">Regular Pioneer (600 hrs/yr)</option>
@@ -735,14 +958,12 @@
         <option value="publisher" data-i18n="rolePublisher">Publisher (No Quota)</option>
       </select>
 
-      <!-- Language Selector -->
       <label for="langSelect" data-i18n="languageLabel">Language</label>
       <select id="langSelect">
         <option value="en">English</option>
         <option value="es">Español</option>
       </select>
 
-      <!-- Default Map App Selector -->
       <label for="mapPrefSelect" data-i18n="mapPrefLabel">Preferred Map App</label>
       <select id="mapPrefSelect">
         <option value="both" data-i18n="prefBoth">Show Both</option>
@@ -750,7 +971,6 @@
         <option value="apple">Apple Maps</option>
       </select>
 
-      <!-- Default Calendar App Selector -->
       <label for="calPrefSelect" data-i18n="calPrefLabel">Preferred Calendar App</label>
       <select id="calPrefSelect">
         <option value="both" data-i18n="prefBoth">Show Both</option>
@@ -758,7 +978,6 @@
         <option value="apple" data-i18n="appleCalOption">Apple Calendar</option>
       </select>
 
-      <!-- Theme Selector -->
       <label data-i18n="themeLabel" style="margin-top: 1rem;">Theme</label>
       <div class="theme-toggle">
         <button type="button" class="theme-btn" id="themeLightBtn" data-i18n="lightTheme">☀️ Light</button>
@@ -772,6 +991,7 @@
     const CLIENT_ID = '617567965267-cn7if1e93pa15bsjl0e6r8fhde1qjo86.apps.googleusercontent.com';
     const SCOPES = 'https://www.googleapis.com/auth/drive.appdata openid email profile';
     const DATA_FILENAME = 'jw_service_data.json';
+    const GAUGE_ARC_LEN = 251.33; // pi * 80
 
     const ROLE_CONFIG = {
       regular: { annualHours: 600, monthlyHours: 50 },
@@ -784,6 +1004,10 @@
         appTitle: 'JW Field Assistant',
         settingsBtn: 'Settings',
         settingsTitle: '⚙️ Account & Settings',
+        navHome: 'Home',
+        navActivity: 'Activity',
+        navContacts: 'Contacts',
+        navMaps: 'Maps',
         summaryTitle: '📊 Service Summary',
         currentSYLabel: 'Service Year:',
         monthsInLabel: 'Month {n} of 12',
@@ -795,12 +1019,21 @@
         onTargetLabel: 'On target',
         aheadLabel: 'ahead of quota',
         behindLabel: 'behind quota',
+        remainingLabel: 'to go this month',
         entriesLabel: 'entries logged this month',
         entrySingleLabel: 'entry logged this month',
         rolePrefLabel: 'Service Role / Quota',
         roleRegular: 'Regular Pioneer (600 hrs/yr)',
         roleAuxiliary: 'Auxiliary Pioneer (360 hrs/yr)',
         rolePublisher: 'Publisher (No Quota)',
+        timerTitle: '⏲️ Service Timer',
+        timerReady: 'Tap Start when you begin preaching. Runs even if closed or offline.',
+        timerRunningPrefix: 'Started at',
+        timerStartBtn: '▶ Start',
+        timerStopBtn: '⏹ Stop & Save',
+        timerSavedMsg: 'Timer saved: {time}',
+        timerAutoNote: 'Logged via Service Timer',
+        timerCancelConfirm: 'Cancel the running timer without saving?',
         recordTitle: '⏱️ Record Activity',
         editActivityTitle: '✏️ Edit Activity',
         dateLabel: 'Date',
@@ -819,6 +1052,9 @@
         editContactTitle: '✏️ Edit Contact',
         nameLabel: 'Name',
         typeLabel: 'Type',
+        cityLabel: 'City',
+        cityPlaceholder: 'e.g. Lafayette',
+        otherCityLabel: 'Other / Unspecified',
         rvOption: 'Return Visit',
         bsOption: 'Bible Study',
         addressLabel: 'Address',
@@ -827,6 +1063,7 @@
         contactNotesPlaceholder: 'Topics discussed, questions...',
         addContactBtn: 'Add Contact',
         updateContactBtn: 'Update Contact',
+        viewContactsBtn: '📒 View Saved Contacts',
         savedContactsTitle: '📒 Saved Contacts',
         editBtn: 'Edit',
         deleteBtn: 'Delete',
@@ -837,6 +1074,17 @@
         openAppleMaps: '🗺️ Apple Maps',
         addGoogleCal: '📅 Google Calendar',
         addAppleCal: '🍎 Apple Calendar',
+        mapsTitle: '🗺️ Field Service Map',
+        locateMeBtn: '📍 My Location',
+        refreshPinsBtn: '🔄 Plot Visits',
+        legendYou: 'You',
+        mapLoading: 'Locating addresses on map...',
+        mapReady: 'Showing {n} plotted visit(s).',
+        mapNoAddresses: 'Add addresses to your contacts to plot them here.',
+        mapOffline: 'Map tiles require an internet connection.',
+        mapGeoDenied: 'Location permission denied or unavailable.',
+        mapYouAreHere: 'Your current location',
+        mapDirections: 'Directions',
         mapPrefLabel: 'Preferred Map App',
         calPrefLabel: 'Preferred Calendar App',
         prefBoth: 'Show Both',
@@ -882,6 +1130,10 @@
         appTitle: 'JW Field Assistant',
         settingsBtn: 'Ajustes',
         settingsTitle: '⚙️ Cuenta y Ajustes',
+        navHome: 'Inicio',
+        navActivity: 'Actividad',
+        navContacts: 'Contactos',
+        navMaps: 'Mapas',
         summaryTitle: '📊 Resumen de Servicio',
         currentSYLabel: 'Año de Servicio:',
         monthsInLabel: 'Mes {n} de 12',
@@ -893,12 +1145,21 @@
         onTargetLabel: 'En meta',
         aheadLabel: 'sobre la meta',
         behindLabel: 'debajo de la meta',
+        remainingLabel: 'restantes este mes',
         entriesLabel: 'registros este mes',
         entrySingleLabel: 'registro este mes',
         rolePrefLabel: 'Rol de Servicio / Meta',
         roleRegular: 'Precursor Regular (600 h/año)',
         roleAuxiliary: 'Precursor Auxiliar (360 h/año)',
         rolePublisher: 'Publicador (Sin meta)',
+        timerTitle: '⏲️ Temporizador de Servicio',
+        timerReady: 'Toca Iniciar al comenzar a predicar. Sigue corriendo sin conexión o cerrado.',
+        timerRunningPrefix: 'Iniciado a las',
+        timerStartBtn: '▶ Iniciar',
+        timerStopBtn: '⏹ Detener y Guardar',
+        timerSavedMsg: 'Tiempo guardado: {time}',
+        timerAutoNote: 'Registrado con Temporizador',
+        timerCancelConfirm: '¿Cancelar el temporizador sin guardar?',
         recordTitle: '⏱️ Registrar Actividad',
         editActivityTitle: '✏️ Editar Actividad',
         dateLabel: 'Fecha',
@@ -917,6 +1178,9 @@
         editContactTitle: '✏️ Editar Contacto',
         nameLabel: 'Nombre',
         typeLabel: 'Tipo',
+        cityLabel: 'Ciudad',
+        cityPlaceholder: 'ej. Lafayette',
+        otherCityLabel: 'Otra / Sin especificar',
         rvOption: 'Revisita',
         bsOption: 'Curso Bíblico',
         addressLabel: 'Dirección',
@@ -925,6 +1189,7 @@
         contactNotesPlaceholder: 'Temas conversados, preguntas...',
         addContactBtn: 'Agregar Contacto',
         updateContactBtn: 'Actualizar Contacto',
+        viewContactsBtn: '📒 Ver Contactos Guardados',
         savedContactsTitle: '📒 Contactos Guardados',
         editBtn: 'Editar',
         deleteBtn: 'Eliminar',
@@ -935,6 +1200,17 @@
         openAppleMaps: '🗺️ Apple Maps',
         addGoogleCal: '📅 Google Calendar',
         addAppleCal: '🍎 Apple Calendar',
+        mapsTitle: '🗺️ Mapa de Servicio',
+        locateMeBtn: '📍 Mi Ubicación',
+        refreshPinsBtn: '🔄 Mostrar Visitas',
+        legendYou: 'Tú',
+        mapLoading: 'Ubicando direcciones en el mapa...',
+        mapReady: 'Mostrando {n} visita(s) en el mapa.',
+        mapNoAddresses: 'Agrega direcciones a tus contactos para verlas aquí.',
+        mapOffline: 'El mapa requiere conexión a internet.',
+        mapGeoDenied: 'Permiso de ubicación denegado o no disponible.',
+        mapYouAreHere: 'Tu ubicación actual',
+        mapDirections: 'Cómo llegar',
         mapPrefLabel: 'App de mapas preferida',
         calPrefLabel: 'App de calendario preferida',
         prefBoth: 'Mostrar ambas',
@@ -978,7 +1254,7 @@
       }
     };
 
-    // --- AUTH & SYNC STATE (PERSISTED) ---
+    // --- AUTH & SYNC STATE ---
     let tokenClient = null;
     let accessToken = localStorage.getItem('jw_access_token') || null;
     let tokenExpiresAt = parseInt(localStorage.getItem('jw_token_expires_at') || '0', 10);
@@ -987,13 +1263,36 @@
     let localUpdatedAt = localStorage.getItem('jw_local_updated_at') || null;
     let pendingRemoteData = null;
 
+    // --- TIMER STATE (PERSISTED) ---
+    let timerStartMs = parseInt(localStorage.getItem('jw_timer_start_ms') || '0', 10) || null;
+    let timerInterval = null;
+
+    // --- MAP STATE ---
+    let mapInstance = null;
+    let userMarker = null;
+    let contactLayer = null;
+    let geocodeCache = JSON.parse(localStorage.getItem('jw_geocode_cache') || '{}');
+
+    // --- UI & DATA STATE ---
+    let editingActivityId = null;
+    let editingContactId = null;
+    let selectedActivityMonth = null;
+
+    let currentLang = localStorage.getItem('jw_lang') || 'en';
+    let currentTheme = localStorage.getItem('jw_theme') || 'light';
+    let serviceRole = localStorage.getItem('jw_service_role') || 'regular';
+    let mapPref = localStorage.getItem('jw_map_pref') || 'both';
+    let calPref = localStorage.getItem('jw_cal_pref') || 'both';
+    let userProfile = JSON.parse(localStorage.getItem('jw_user_profile') || 'null');
+    let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
+    let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
+
     function isTokenValid() {
       return Boolean(accessToken && Date.now() < tokenExpiresAt);
     }
 
     function saveToken(token, expiresInSeconds) {
       accessToken = token;
-      // Subtract 60 seconds as a safety buffer before actual expiry
       tokenExpiresAt = Date.now() + ((parseInt(expiresInSeconds, 10) || 3600) - 60) * 1000;
       localStorage.setItem('jw_access_token', accessToken);
       localStorage.setItem('jw_token_expires_at', String(tokenExpiresAt));
@@ -1008,34 +1307,13 @@
       updateSyncPill();
     }
 
-    // Edit & UI state trackers
-    let editingActivityId = null;
-    let editingContactId = null;
-    let selectedActivityMonth = null;
-
-    // Preferences & Profile from localStorage
-    let currentLang = localStorage.getItem('jw_lang') || 'en';
-    let currentTheme = localStorage.getItem('jw_theme') || 'light';
-    let serviceRole = localStorage.getItem('jw_service_role') || 'regular';
-    let mapPref = localStorage.getItem('jw_map_pref') || 'both';
-    let calPref = localStorage.getItem('jw_cal_pref') || 'both';
-    let userProfile = JSON.parse(localStorage.getItem('jw_user_profile') || 'null');
-    let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
-    let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
-
     function ensureIds() {
       let changed = false;
       activities.forEach((a, i) => {
-        if (!a.id) {
-          a.id = Date.now() + i;
-          changed = true;
-        }
+        if (!a.id) { a.id = Date.now() + i; changed = true; }
       });
       contacts.forEach((c, i) => {
-        if (!c.id) {
-          c.id = Date.now() + 10000 + i;
-          changed = true;
-        }
+        if (!c.id) { c.id = Date.now() + 10000 + i; changed = true; }
       });
       if (changed) saveLocal(false);
     }
@@ -1046,11 +1324,7 @@
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, ch => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[ch]));
     }
 
@@ -1066,6 +1340,13 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     }
 
+    function getLocalDateIso(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     function formatMonthKeyLabel(monthKey) {
       const [y, m] = monthKey.split('-');
       const d = new Date(Number(y), Number(m) - 1, 1);
@@ -1073,10 +1354,44 @@
       return label.charAt(0).toUpperCase() + label.slice(1);
     }
 
+    function extractCity(contact) {
+      if (contact.city && contact.city.trim()) return contact.city.trim();
+      const addr = String(contact.address || '').trim();
+      if (addr.includes(',')) {
+        const parts = addr.split(',').map(p => p.trim()).filter(Boolean);
+        if (parts.length >= 2) return parts[1].replace(/\b[A-Z]{2}\b|\d{5}(-\d{4})?/g, '').trim() || parts[1];
+      }
+      return '';
+    }
+
+    // --- DOCK TAB NAVIGATION ---
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+
+      const panel = document.getElementById(`tab-${tabName}`);
+      const btn = document.querySelector(`.dock-item[data-tab="${tabName}"]`);
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+
+      if (tabName === 'maps') {
+        setTimeout(() => {
+          initServiceMap();
+          if (mapInstance) mapInstance.invalidateSize();
+          plotContactsOnMap();
+        }, 60);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.dock-item').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    // --- SYNC PILL ---
     function updateSyncPill() {
       const pill = document.getElementById('syncStatusPill');
       if (!pill) return;
-
       pill.classList.remove('synced', 'pending', 'offline');
 
       if (!navigator.onLine) {
@@ -1099,21 +1414,19 @@
     window.addEventListener('online', updateSyncPill);
     window.addEventListener('offline', updateSyncPill);
 
-    // 1. Service Worker
+    // --- SERVICE WORKER ---
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(() => console.log('Service Worker Registered'))
-          .catch(err => console.log('SW registration failed:', err));
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // 2. Theme Handling
+    // --- THEME ---
     function applyTheme(theme) {
       currentTheme = theme === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', currentTheme);
       localStorage.setItem('jw_theme', currentTheme);
-      document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#0f172a' : '#1e3a8a');
+      document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#0b1120' : '#1e3a8a');
       document.getElementById('themeLightBtn').classList.toggle('active', currentTheme === 'light');
       document.getElementById('themeDarkBtn').classList.toggle('active', currentTheme === 'dark');
     }
@@ -1121,7 +1434,7 @@
     document.getElementById('themeLightBtn').addEventListener('click', () => applyTheme('light'));
     document.getElementById('themeDarkBtn').addEventListener('click', () => applyTheme('dark'));
 
-    // 3. Role / Quota Handling
+    // --- ROLE ---
     function applyRole(role) {
       serviceRole = ROLE_CONFIG[role] ? role : 'regular';
       localStorage.setItem('jw_service_role', serviceRole);
@@ -1133,7 +1446,7 @@
     document.getElementById('inlineRoleSelect').addEventListener('change', (e) => applyRole(e.target.value));
     document.getElementById('rolePrefSelect').addEventListener('change', (e) => applyRole(e.target.value));
 
-    // 4. Language Handling
+    // --- LANGUAGE ---
     function applyLanguage(lang) {
       currentLang = TRANSLATIONS[lang] ? lang : 'en';
       localStorage.setItem('jw_lang', currentLang);
@@ -1150,6 +1463,7 @@
       });
 
       syncFormLabels();
+      updateTimerUI();
       renderProfile();
       updateTotals();
       renderActivityMonthOptions();
@@ -1170,10 +1484,9 @@
 
     document.getElementById('langSelect').addEventListener('change', (e) => applyLanguage(e.target.value));
 
-    // 5. Map & Calendar Preference Handling
+    // --- MAP & CALENDAR PREFS ---
     const mapPrefSelect = document.getElementById('mapPrefSelect');
     const calPrefSelect = document.getElementById('calPrefSelect');
-
     mapPrefSelect.value = mapPref;
     calPrefSelect.value = calPref;
 
@@ -1182,21 +1495,18 @@
       localStorage.setItem('jw_map_pref', mapPref);
       renderContacts();
     });
-
     calPrefSelect.addEventListener('change', (e) => {
       calPref = e.target.value;
       localStorage.setItem('jw_cal_pref', calPref);
       renderContacts();
     });
 
-    // 6. Modals Controls
+    // --- MODALS ---
     const settingsModal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
     document.getElementById('syncStatusPill').addEventListener('click', () => settingsModal.classList.add('open'));
     document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
-    settingsModal.addEventListener('click', (e) => {
-      if (e.target === settingsModal) settingsModal.classList.remove('open');
-    });
+    settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
 
     const activityLogModal = document.getElementById('activityLogModal');
     document.getElementById('openActivityLogBtn').addEventListener('click', () => {
@@ -1205,22 +1515,107 @@
       activityLogModal.classList.add('open');
     });
     document.getElementById('closeActivityLogBtn').addEventListener('click', () => activityLogModal.classList.remove('open'));
-    activityLogModal.addEventListener('click', (e) => {
-      if (e.target === activityLogModal) activityLogModal.classList.remove('open');
-    });
+    activityLogModal.addEventListener('click', (e) => { if (e.target === activityLogModal) activityLogModal.classList.remove('open'); });
 
     document.getElementById('activityMonthSelect').addEventListener('change', (e) => {
       selectedActivityMonth = e.target.value;
       renderActivities();
     });
 
+    const contactsModal = document.getElementById('contactsModal');
+    document.getElementById('openContactsModalBtn').addEventListener('click', () => {
+      renderContacts();
+      contactsModal.classList.add('open');
+    });
+    document.getElementById('closeContactsModalBtn').addEventListener('click', () => contactsModal.classList.remove('open'));
+    contactsModal.addEventListener('click', (e) => { if (e.target === contactsModal) contactsModal.classList.remove('open'); });
+
     const syncChoiceModal = document.getElementById('syncChoiceModal');
     document.getElementById('closeSyncChoiceBtn').addEventListener('click', () => syncChoiceModal.classList.remove('open'));
-    syncChoiceModal.addEventListener('click', (e) => {
-      if (e.target === syncChoiceModal) syncChoiceModal.classList.remove('open');
+    syncChoiceModal.addEventListener('click', (e) => { if (e.target === syncChoiceModal) syncChoiceModal.classList.remove('open'); });
+
+    // --- PERSISTENT TIMER ---
+    function formatElapsed(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const sub = document.getElementById('timerSubText');
+      const startBtn = document.getElementById('timerStartBtn');
+      const stopBtn = document.getElementById('timerStopBtn');
+      const cancelBtn = document.getElementById('timerCancelBtn');
+
+      if (timerStartMs) {
+        display.innerText = formatElapsed(Date.now() - timerStartMs);
+        const startStr = new Date(timerStartMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        sub.innerText = `${t('timerRunningPrefix')} ${startStr}`;
+        startBtn.style.display = 'none';
+        stopBtn.style.display = 'block';
+        cancelBtn.style.display = 'block';
+      } else {
+        display.innerText = '00:00:00';
+        sub.innerText = t('timerReady');
+        startBtn.style.display = 'block';
+        stopBtn.style.display = 'none';
+        cancelBtn.style.display = 'none';
+      }
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      if (timerStartMs) {
+        timerInterval = setInterval(updateTimerUI, 1000);
+      }
+      updateTimerUI();
+    }
+
+    document.getElementById('timerStartBtn').addEventListener('click', () => {
+      timerStartMs = Date.now();
+      localStorage.setItem('jw_timer_start_ms', String(timerStartMs));
+      startTimerLoop();
     });
 
-    // 7. Profile UI
+    document.getElementById('timerCancelBtn').addEventListener('click', () => {
+      if (!confirm(t('timerCancelConfirm'))) return;
+      timerStartMs = null;
+      localStorage.removeItem('jw_timer_start_ms');
+      startTimerLoop();
+    });
+
+    document.getElementById('timerStopBtn').addEventListener('click', async () => {
+      if (!timerStartMs) return;
+      const elapsedMs = Date.now() - timerStartMs;
+      const totalMins = Math.max(1, Math.round(elapsedMs / 60000));
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      const todayIso = getLocalDateIso(new Date());
+
+      timerStartMs = null;
+      localStorage.removeItem('jw_timer_start_ms');
+      startTimerLoop();
+
+      activities.push({
+        id: Date.now(),
+        date: todayIso,
+        hours: hrs,
+        minutes: mins,
+        notes: t('timerAutoNote')
+      });
+
+      saveLocal(true);
+      updateTotals();
+      renderActivityMonthOptions();
+      renderActivities();
+      document.getElementById('timerSubText').innerText = t('timerSavedMsg').replace('{time}', formatMinutes(totalMins));
+      if (isTokenValid() && navigator.onLine) await saveToDrive();
+    });
+
+    // --- PROFILE & GOOGLE DRIVE SYNC ---
     function renderProfile() {
       const avatar = document.getElementById('profileAvatar');
       const nameEl = document.getElementById('profileName');
@@ -1232,11 +1627,9 @@
       if (userProfile && userProfile.email) {
         nameEl.innerText = userProfile.name || userProfile.email;
         emailEl.innerText = userProfile.email;
-        if (userProfile.picture) {
-          avatar.innerHTML = `<img src="${userProfile.picture}" alt="">`;
-        } else {
-          avatar.innerText = (userProfile.name || userProfile.email).charAt(0).toUpperCase();
-        }
+        avatar.innerHTML = userProfile.picture
+          ? `<img src="${userProfile.picture}" alt="">`
+          : (userProfile.name || userProfile.email).charAt(0).toUpperCase();
         signInBtn.innerText = isTokenValid() ? t('reconnectBtn') : t('signInBtn');
         syncNowBtn.style.display = isTokenValid() ? 'block' : 'none';
         signOutBtn.style.display = 'block';
@@ -1266,27 +1659,6 @@
       updateSyncPill();
     }
 
-    // 8. Default Date & Service Year Helpers (Sep 1 - Aug 31)
-    document.getElementById('date').valueAsDate = new Date();
-
-    function getServiceYear(dateObj) {
-      const year = dateObj.getFullYear();
-      const month = dateObj.getMonth();
-      return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
-    }
-
-    function getServiceYearMonthsElapsed(dateObj) {
-      const month = dateObj.getMonth();
-      return month >= 8 ? (month - 8 + 1) : (month + 5);
-    }
-
-    function parseLocalDate(dateStr) {
-      const parts = String(dateStr || '').split('-');
-      if (parts.length !== 3) return new Date(dateStr);
-      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    }
-
-    // 9. Google Identity & Smart Drive Sync
     function initGoogleAuth() {
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
         setStatus(t('statusOfflineAuth'));
@@ -1318,15 +1690,9 @@
         });
         if (!res.ok) return;
         const info = await res.json();
-        userProfile = {
-          name: info.name || '',
-          email: info.email || '',
-          picture: info.picture || ''
-        };
+        userProfile = { name: info.name || '', email: info.email || '', picture: info.picture || '' };
         localStorage.setItem('jw_user_profile', JSON.stringify(userProfile));
-      } catch (err) {
-        console.log('Could not load user profile:', err);
-      }
+      } catch (err) {}
     }
 
     document.getElementById('signInBtn').addEventListener('click', () => {
@@ -1361,20 +1727,13 @@
 
     function dataSignature(actArr, conArr) {
       const sortById = (arr) => [...(arr || [])].sort((a, b) => String(a.id || '').localeCompare(String(b.id || '')));
-      return JSON.stringify({
-        activities: sortById(actArr),
-        contacts: sortById(conArr)
-      });
+      return JSON.stringify({ activities: sortById(actArr), contacts: sortById(conArr) });
     }
 
     function mergeById(localArr, remoteArr) {
       const map = new Map();
-      (remoteArr || []).forEach(item => {
-        if (item && item.id != null) map.set(String(item.id), item);
-      });
-      (localArr || []).forEach(item => {
-        if (item && item.id != null) map.set(String(item.id), item);
-      });
+      (remoteArr || []).forEach(item => { if (item && item.id != null) map.set(String(item.id), item); });
+      (localArr || []).forEach(item => { if (item && item.id != null) map.set(String(item.id), item); });
       return Array.from(map.values());
     }
 
@@ -1391,10 +1750,10 @@
 
     document.getElementById('syncMergeBtn').addEventListener('click', async () => {
       if (!pendingRemoteData) return;
-      const mergedActivities = mergeById(activities, pendingRemoteData.activities);
-      const mergedContacts = mergeById(contacts, pendingRemoteData.contacts);
+      const mergedA = mergeById(activities, pendingRemoteData.activities);
+      const mergedC = mergeById(contacts, pendingRemoteData.contacts);
       syncChoiceModal.classList.remove('open');
-      applySyncedData(mergedActivities, mergedContacts, false);
+      applySyncedData(mergedA, mergedC, false);
       await saveToDrive();
       pendingRemoteData = null;
     });
@@ -1422,14 +1781,9 @@
 
     async function findDriveFile() {
       const url = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent(`name='${DATA_FILENAME}'`)}&fields=files(id,name)`;
-      const res = await fetch(url, {
-        headers: { Authorization: `Bearer ${accessToken}` }
-      });
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } });
       if (!res.ok) {
-        if (res.status === 401) {
-          clearToken();
-          renderProfile();
-        }
+        if (res.status === 401) { clearToken(); renderProfile(); }
         const errBody = await res.text();
         throw new Error(`Could not search Drive (${res.status}): ${errBody}`);
       }
@@ -1438,25 +1792,16 @@
     }
 
     async function loadFromDrive() {
-      if (!isTokenValid()) {
-        updateSyncPill();
-        return;
-      }
+      if (!isTokenValid()) { updateSyncPill(); return; }
       try {
         driveFileId = await findDriveFile();
-        if (!driveFileId) {
-          await saveToDrive();
-          return;
-        }
+        if (!driveFileId) { await saveToDrive(); return; }
 
         const res = await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`, {
           headers: { Authorization: `Bearer ${accessToken}` }
         });
         if (!res.ok) {
-          if (res.status === 401) {
-            clearToken();
-            renderProfile();
-          }
+          if (res.status === 401) { clearToken(); renderProfile(); }
           throw new Error(`Could not download backup (${res.status}).`);
         }
 
@@ -1466,7 +1811,6 @@
         const hasLocal = activities.length > 0 || contacts.length > 0;
         const hasRemote = remoteActivities.length > 0 || remoteContacts.length > 0;
 
-        // Case 1: New browser / empty local -> load Drive backup automatically
         if (!hasLocal && hasRemote) {
           pendingSync = false;
           localStorage.setItem('jw_pending_sync', 'false');
@@ -1479,14 +1823,7 @@
           updateSyncPill();
           return;
         }
-
-        // Case 2: Drive is empty, local has data -> upload local automatically
-        if (hasLocal && !hasRemote) {
-          await saveToDrive();
-          return;
-        }
-
-        // Case 3: Both identical -> already in sync
+        if (hasLocal && !hasRemote) { await saveToDrive(); return; }
         if (dataSignature(activities, contacts) === dataSignature(remoteActivities, remoteContacts)) {
           pendingSync = false;
           localStorage.setItem('jw_pending_sync', 'false');
@@ -1495,12 +1832,7 @@
           return;
         }
 
-        // Case 4: Both have different data -> ask the user before overwriting anything
-        pendingRemoteData = {
-          activities: remoteActivities,
-          contacts: remoteContacts,
-          updatedAt: remote.updatedAt || null
-        };
+        pendingRemoteData = { activities: remoteActivities, contacts: remoteContacts, updatedAt: remote.updatedAt || null };
         document.getElementById('localCompareSummary').innerHTML = formatShortSummary(activities, contacts, localUpdatedAt);
         document.getElementById('remoteCompareSummary').innerHTML = formatShortSummary(remoteActivities, remoteContacts, remote.updatedAt);
         syncChoiceModal.classList.add('open');
@@ -1511,29 +1843,18 @@
     }
 
     async function saveToDrive() {
-      if (!isTokenValid()) {
-        updateSyncPill();
-        return;
-      }
+      if (!isTokenValid()) { updateSyncPill(); return; }
       try {
         setStatus(t('statusSaving'));
         if (!driveFileId) driveFileId = await findDriveFile();
 
         const nowIso = new Date().toISOString();
         const payload = JSON.stringify({ activities, contacts, updatedAt: nowIso });
-        const metadata = driveFileId
-          ? { name: DATA_FILENAME }
-          : { name: DATA_FILENAME, parents: ['appDataFolder'] };
-
+        const metadata = driveFileId ? { name: DATA_FILENAME } : { name: DATA_FILENAME, parents: ['appDataFolder'] };
         const boundary = '-------jwfsrBoundary';
         const body =
-          `--${boundary}\r\n` +
-          `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
-          `${JSON.stringify(metadata)}\r\n` +
-          `--${boundary}\r\n` +
-          `Content-Type: application/json\r\n\r\n` +
-          `${payload}\r\n` +
-          `--${boundary}--`;
+          `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
+          `--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
 
         const url = driveFileId
           ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart`
@@ -1541,17 +1862,11 @@
 
         const res = await fetch(url, {
           method: driveFileId ? 'PATCH' : 'POST',
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            'Content-Type': `multipart/related; boundary=${boundary}`
-          },
+          headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': `multipart/related; boundary=${boundary}` },
           body
         });
         if (!res.ok) {
-          if (res.status === 401) {
-            clearToken();
-            renderProfile();
-          }
+          if (res.status === 401) { clearToken(); renderProfile(); }
           throw new Error(`Upload failed (${res.status}).`);
         }
         const saved = await res.json();
@@ -1568,7 +1883,27 @@
       }
     }
 
-    // 10. Map & Calendar Helpers
+    // --- SERVICE YEAR & DATE HELPERS ---
+    document.getElementById('date').valueAsDate = new Date();
+
+    function getServiceYear(dateObj) {
+      const year = dateObj.getFullYear();
+      const month = dateObj.getMonth();
+      return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
+    }
+
+    function getServiceYearMonthsElapsed(dateObj) {
+      const month = dateObj.getMonth();
+      return month >= 8 ? (month - 8 + 1) : (month + 5);
+    }
+
+    function parseLocalDate(dateStr) {
+      const parts = String(dateStr || '').split('-');
+      if (parts.length !== 3) return new Date(dateStr);
+      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    }
+
+    // --- MAP & CALENDAR HELPERS ---
     function getGoogleCalendarUrl(title, details, location) {
       let url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details || '')}`;
       if (location) url += `&location=${encodeURIComponent(location)}`;
@@ -1576,11 +1911,7 @@
     }
 
     function escapeIcs(text) {
-      return String(text || '')
-        .replace(/\\/g, '\\\\')
-        .replace(/\n/g, '\\n')
-        .replace(/,/g, '\\,')
-        .replace(/;/g, '\\;');
+      return String(text || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
     }
 
     function formatIcsDate(dateObj) {
@@ -1590,29 +1921,23 @@
     function downloadIcsFile(contactId) {
       const c = contacts.find(item => String(item.id) === String(contactId));
       if (!c) return;
-
       const typeLabel = c.type === 'Bible Study' ? t('bsOption') : t('rvOption');
-      const title = `${typeLabel}: ${c.name}`;
-
       const start = new Date();
       start.setDate(start.getDate() + 1);
       start.setHours(10, 0, 0, 0);
       const end = new Date(start.getTime() + 60 * 60 * 1000);
 
       const icsLines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//JW Field Assistant//EN',
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JW Field Assistant//EN',
         'BEGIN:VEVENT',
         `UID:${c.id}-${Date.now()}@jwfsr`,
         `DTSTAMP:${formatIcsDate(new Date())}`,
         `DTSTART:${formatIcsDate(start)}`,
         `DTEND:${formatIcsDate(end)}`,
-        `SUMMARY:${escapeIcs(title)}`,
+        `SUMMARY:${escapeIcs(`${typeLabel}: ${c.name}`)}`,
         c.address ? `LOCATION:${escapeIcs(c.address)}` : '',
         c.notes ? `DESCRIPTION:${escapeIcs(c.notes)}` : '',
-        'END:VEVENT',
-        'END:VCALENDAR'
+        'END:VEVENT', 'END:VCALENDAR'
       ].filter(Boolean).join('\r\n');
 
       const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
@@ -1651,7 +1976,125 @@
       return links.join('');
     }
 
-    // 11. Activity Form: Create / Update / Cancel
+    // --- INTERACTIVE MAP (LEAFLET + OPENSTREETMAP) ---
+    function initServiceMap() {
+      if (!window.L) {
+        document.getElementById('mapStatus').innerText = t('mapOffline');
+        return;
+      }
+      if (!mapInstance) {
+        mapInstance = L.map('serviceMap').setView([36.5214, -86.0267], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(mapInstance);
+        contactLayer = L.layerGroup().addTo(mapInstance);
+      }
+    }
+
+    function locateUserOnMap() {
+      initServiceMap();
+      if (!mapInstance || !navigator.geolocation) {
+        document.getElementById('mapStatus').innerText = t('mapGeoDenied');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const latlng = [pos.coords.latitude, pos.coords.longitude];
+          if (userMarker) mapInstance.removeLayer(userMarker);
+          userMarker = L.circleMarker(latlng, {
+            radius: 9,
+            fillColor: '#0ea5e9',
+            color: '#ffffff',
+            weight: 3,
+            opacity: 1,
+            fillOpacity: 1
+          }).addTo(mapInstance).bindPopup(`<strong>${t('mapYouAreHere')}</strong>`).openPopup();
+          mapInstance.setView(latlng, 13);
+        },
+        () => {
+          document.getElementById('mapStatus').innerText = t('mapGeoDenied');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    async function geocodeAddress(address) {
+      const key = String(address || '').trim().toLowerCase();
+      if (!key) return null;
+      if (geocodeCache[key]) return geocodeCache[key];
+      if (!navigator.onLine) return null;
+
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(address)}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data && data.length > 0) {
+          const coords = { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+          geocodeCache[key] = coords;
+          localStorage.setItem('jw_geocode_cache', JSON.stringify(geocodeCache));
+          return coords;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function plotContactsOnMap() {
+      if (!mapInstance || !contactLayer) return;
+      const statusEl = document.getElementById('mapStatus');
+      contactLayer.clearLayers();
+
+      const withAddress = contacts.filter(c => c.address && c.address.trim());
+      if (withAddress.length === 0) {
+        statusEl.innerText = t('mapNoAddresses');
+        return;
+      }
+
+      statusEl.innerText = t('mapLoading');
+      const bounds = [];
+      let plotted = 0;
+
+      for (const c of withAddress) {
+        const coords = await geocodeAddress(c.address);
+        if (!coords) continue;
+        const isStudy = c.type === 'Bible Study';
+        const color = isStudy ? '#6b21a8' : '#1d4ed8';
+        const typeLabel = isStudy ? t('bsOption') : t('rvOption');
+        const q = encodeURIComponent(c.address);
+        const dirUrl = mapPref === 'apple'
+          ? `https://maps.apple.com/?q=${q}`
+          : `https://www.google.com/maps/search/?api=1&query=${q}`;
+
+        L.circleMarker([coords.lat, coords.lon], {
+          radius: 9,
+          fillColor: color,
+          color: '#ffffff',
+          weight: 2.5,
+          opacity: 1,
+          fillOpacity: 0.95
+        })
+          .addTo(contactLayer)
+          .bindPopup(
+            `<strong>${escapeHtml(c.name)}</strong><br>` +
+            `<small>${escapeHtml(typeLabel)}</small><br>` +
+            `${escapeHtml(c.address)}<br>` +
+            (c.notes ? `<em>${escapeHtml(c.notes)}</em><br>` : '') +
+            `<a href="${dirUrl}" target="_blank" rel="noopener">${t('mapDirections')}</a>`
+          );
+
+        bounds.push([coords.lat, coords.lon]);
+        plotted++;
+      }
+
+      if (bounds.length > 0 && !userMarker) {
+        mapInstance.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+      }
+      statusEl.innerText = t('mapReady').replace('{n}', plotted);
+    }
+
+    document.getElementById('locateMeBtn').addEventListener('click', locateUserOnMap);
+    document.getElementById('refreshPinsBtn').addEventListener('click', plotContactsOnMap);
+
+    // --- ACTIVITY FORM ---
     function resetActivityForm() {
       editingActivityId = null;
       document.getElementById('activityForm').reset();
@@ -1672,9 +2115,7 @@
 
       if (editingActivityId !== null) {
         const idx = activities.findIndex(a => String(a.id) === String(editingActivityId));
-        if (idx !== -1) {
-          activities[idx] = { ...activities[idx], ...entryData };
-        }
+        if (idx !== -1) activities[idx] = { ...activities[idx], ...entryData };
       } else {
         activities.push({ id: Date.now(), ...entryData });
       }
@@ -1700,7 +2141,7 @@
         document.getElementById('notes').value = entry.notes || '';
         syncFormLabels();
         activityLogModal.classList.remove('open');
-        document.getElementById('activityCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        switchTab('activity');
         return;
       }
 
@@ -1718,7 +2159,7 @@
       }
     });
 
-    // 12. Contact Form: Create / Update / Cancel
+    // --- CONTACT FORM ---
     function resetContactForm() {
       editingContactId = null;
       document.getElementById('contactForm').reset();
@@ -1732,15 +2173,14 @@
       const contactData = {
         name: document.getElementById('cName').value.trim(),
         type: document.getElementById('cType').value,
+        city: document.getElementById('cCity').value.trim(),
         address: document.getElementById('cAddress').value.trim(),
         notes: document.getElementById('cNotes').value.trim()
       };
 
       if (editingContactId !== null) {
         const idx = contacts.findIndex(c => String(c.id) === String(editingContactId));
-        if (idx !== -1) {
-          contacts[idx] = { ...contacts[idx], ...contactData };
-        }
+        if (idx !== -1) contacts[idx] = { ...contacts[idx], ...contactData };
       } else {
         contacts.push({ id: Date.now(), ...contactData });
       }
@@ -1753,10 +2193,7 @@
 
     document.getElementById('contactList').addEventListener('click', async (e) => {
       const icsBtn = e.target.closest('[data-ics-id]');
-      if (icsBtn) {
-        downloadIcsFile(icsBtn.getAttribute('data-ics-id'));
-        return;
-      }
+      if (icsBtn) { downloadIcsFile(icsBtn.getAttribute('data-ics-id')); return; }
 
       const editBtn = e.target.closest('[data-edit-contact]');
       if (editBtn) {
@@ -1766,10 +2203,12 @@
         editingContactId = c.id;
         document.getElementById('cName').value = c.name || '';
         document.getElementById('cType').value = c.type || 'Return Visit';
+        document.getElementById('cCity').value = c.city || '';
         document.getElementById('cAddress').value = c.address || '';
         document.getElementById('cNotes').value = c.notes || '';
         syncFormLabels();
-        document.getElementById('contactCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        contactsModal.classList.remove('open');
+        switchTab('contacts');
         return;
       }
 
@@ -1785,31 +2224,26 @@
       }
     });
 
-    // 13. Monthly Activity Selector & Renderers
+    // --- RENDERERS ---
     function renderActivityMonthOptions() {
       const select = document.getElementById('activityMonthSelect');
       const monthSet = new Set([getCurrentMonthKey()]);
       activities.forEach(a => {
-        if (a.date && a.date.length >= 7) {
-          monthSet.add(a.date.slice(0, 7));
-        }
+        if (a.date && a.date.length >= 7) monthSet.add(a.date.slice(0, 7));
       });
-
       const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
       if (!selectedActivityMonth || !months.includes(selectedActivityMonth)) {
         selectedActivityMonth = getCurrentMonthKey();
       }
-
       select.innerHTML = months.map(key => {
-        const selected = key === selectedActivityMonth ? 'selected' : '';
-        return `<option value="${key}" ${selected}>${escapeHtml(formatMonthKeyLabel(key))}</option>`;
+        const sel = key === selectedActivityMonth ? 'selected' : '';
+        return `<option value="${key}" ${sel}>${escapeHtml(formatMonthKeyLabel(key))}</option>`;
       }).join('');
     }
 
     function renderActivities() {
       const list = document.getElementById('activityList');
       list.innerHTML = '';
-
       const monthKey = selectedActivityMonth || getCurrentMonthKey();
       const filtered = activities
         .filter(a => String(a.date || '').slice(0, 7) === monthKey)
@@ -1852,42 +2286,81 @@
         list.innerHTML = `<p class="status">${t('noContacts')}</p>`;
         return;
       }
+
+      // Group contacts by City
+      const groups = new Map();
       contacts.forEach(c => {
-        const typeLabel = c.type === 'Bible Study' ? t('bsOption') : t('rvOption');
-        const mapHtml = buildMapLinksHtml(c.address);
-        const calHtml = buildCalendarLinksHtml(c, typeLabel);
+        const city = extractCity(c) || t('otherCityLabel');
+        if (!groups.has(city)) groups.set(city, []);
+        groups.get(city).push(c);
+      });
+
+      const sortedCities = Array.from(groups.keys()).sort((a, b) => {
+        if (a === t('otherCityLabel')) return 1;
+        if (b === t('otherCityLabel')) return -1;
+        return a.localeCompare(b);
+      });
+
+      sortedCities.forEach(city => {
+        const items = groups.get(city).sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
         list.innerHTML += `
-          <div class="list-item">
-            <strong>${escapeHtml(c.name)}</strong> (${escapeHtml(typeLabel)})
-            ${c.address ? `<p class="address-text">${escapeHtml(c.address)}</p>` : ''}
-            ${c.notes ? `<p class="note-text">${escapeHtml(c.notes)}</p>` : ''}
-            <div class="item-actions">
-              ${mapHtml}
-              ${calHtml}
-            </div>
-            <div class="small-btn-row">
-              <button type="button" class="small-btn" data-edit-contact="${escapeHtml(c.id)}">${t('editBtn')}</button>
-              <button type="button" class="small-btn delete-btn" data-delete-contact="${escapeHtml(c.id)}">${t('deleteBtn')}</button>
-            </div>
+          <div class="city-group-header">
+            <span>🏙️ ${escapeHtml(city)}</span>
+            <span>${items.length}</span>
           </div>
         `;
+        items.forEach(c => {
+          const typeLabel = c.type === 'Bible Study' ? t('bsOption') : t('rvOption');
+          list.innerHTML += `
+            <div class="list-item">
+              <strong>${escapeHtml(c.name)}</strong> (${escapeHtml(typeLabel)})
+              ${c.address ? `<p class="address-text">${escapeHtml(c.address)}</p>` : ''}
+              ${c.notes ? `<p class="note-text">${escapeHtml(c.notes)}</p>` : ''}
+              <div class="item-actions">
+                ${buildMapLinksHtml(c.address)}
+                ${buildCalendarLinksHtml(c, typeLabel)}
+              </div>
+              <div class="small-btn-row">
+                <button type="button" class="small-btn" data-edit-contact="${escapeHtml(c.id)}">${t('editBtn')}</button>
+                <button type="button" class="small-btn delete-btn" data-delete-contact="${escapeHtml(c.id)}">${t('deleteBtn')}</button>
+              </div>
+            </div>
+          `;
+        });
       });
     }
 
-    function renderVarianceBadge(el, fillEl, actualMins, targetMins) {
-      const diffMins = actualMins - targetMins;
-      const pct = targetMins > 0 ? Math.min(100, Math.round((actualMins / targetMins) * 100)) : 0;
-      fillEl.style.width = `${pct}%`;
+    // --- SEMI-CIRCULAR GAUGE RENDERER ---
+    function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly) {
+      if (targetMins <= 0) {
+        fillEl.style.strokeDashoffset = GAUGE_ARC_LEN;
+        fillEl.style.stroke = 'var(--status-neutral)';
+        pctEl.innerText = '';
+        badgeEl.innerHTML = '';
+        return;
+      }
 
+      const ratio = actualMins / targetMins;
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const offset = GAUGE_ARC_LEN * (1 - clamped);
+      fillEl.style.strokeDashoffset = offset;
+      pctEl.innerText = `${Math.round(ratio * 100)}%`;
+
+      const diffMins = actualMins - targetMins;
       if (diffMins > 0) {
-        el.innerHTML = `<span class="status-badge status-purple">+${formatMinutes(diffMins)} ${t('aheadLabel')}</span>`;
-        fillEl.className = 'progress-fill fill-purple';
+        fillEl.style.stroke = 'var(--status-purple)';
+        badgeEl.innerHTML = `<span class="status-badge status-purple">+${formatMinutes(diffMins)} ${t('aheadLabel')}</span>`;
       } else if (diffMins === 0) {
-        el.innerHTML = `<span class="status-badge status-green">${t('onTargetLabel')} (0 ${t('hrsLabel')} 0 ${t('minsLabel')})</span>`;
-        fillEl.className = 'progress-fill fill-green';
+        fillEl.style.stroke = 'var(--status-green)';
+        badgeEl.innerHTML = `<span class="status-badge status-green">${t('onTargetLabel')}</span>`;
+      } else if (isMonthly) {
+        // Neutral tone while still working toward the monthly goal
+        fillEl.style.stroke = 'var(--status-neutral)';
+        badgeEl.innerHTML = `<span class="status-badge status-neutral">${formatMinutes(diffMins)} ${t('remainingLabel')}</span>`;
       } else {
-        el.innerHTML = `<span class="status-badge status-red">-${formatMinutes(diffMins)} ${t('behindLabel')}</span>`;
-        fillEl.className = 'progress-fill fill-red';
+        // YTD keeps red when behind quota
+        fillEl.style.stroke = 'var(--status-red)';
+        badgeEl.innerHTML = `<span class="status-badge status-red">-${formatMinutes(diffMins)} ${t('behindLabel')}</span>`;
       }
     }
 
@@ -1911,9 +2384,7 @@
       activities.forEach(a => {
         const d = parseLocalDate(a.date);
         const mins = ((parseInt(a.hours, 10) || 0) * 60) + (parseInt(a.minutes, 10) || 0);
-        if (getServiceYear(d) === currentSY) {
-          ytdMins += mins;
-        }
+        if (getServiceYear(d) === currentSY) ytdMins += mins;
         if (d.getFullYear() === currentYear && d.getMonth() === currentMonth) {
           monthMins += mins;
           monthEntries++;
@@ -1927,49 +2398,32 @@
       document.getElementById('monthEntriesLine').innerText = `${monthEntries} ${entryWord}`;
 
       const cfg = ROLE_CONFIG[serviceRole] || ROLE_CONFIG.regular;
-      const ytdTrack = document.getElementById('ytdProgressTrack');
-      const monthTrack = document.getElementById('monthProgressTrack');
+      const ytdFill = document.getElementById('ytdGaugeFill');
+      const monthFill = document.getElementById('monthGaugeFill');
 
       if (cfg.annualHours > 0) {
-        const expectedYtdMins = monthsIn * cfg.monthlyHours * 60;
-        const monthlyTargetMins = cfg.monthlyHours * 60;
-
         document.getElementById('ytdTargetLine').innerText = `${t('ytdTargetPrefix')} ${monthsIn * cfg.monthlyHours} ${t('hrsLabel')}`;
         document.getElementById('annualQuotaLine').innerText = `${t('annualQuotaPrefix')} ${cfg.annualHours} ${t('hrsLabel')}`;
         document.getElementById('monthTargetLine').innerText = `${t('monthlyTargetPrefix')} ${cfg.monthlyHours} ${t('hrsLabel')}`;
 
-        ytdTrack.style.display = 'block';
-        monthTrack.style.display = 'block';
-
-        renderVarianceBadge(
-          document.getElementById('ytdVarianceBadge'),
-          document.getElementById('ytdProgressFill'),
-          ytdMins,
-          expectedYtdMins
-        );
-        renderVarianceBadge(
-          document.getElementById('monthVarianceBadge'),
-          document.getElementById('monthProgressFill'),
-          monthMins,
-          monthlyTargetMins
-        );
+        setGauge(ytdFill, document.getElementById('ytdPctLabel'), document.getElementById('ytdVarianceBadge'), ytdMins, monthsIn * cfg.monthlyHours * 60, false);
+        setGauge(monthFill, document.getElementById('monthPctLabel'), document.getElementById('monthVarianceBadge'), monthMins, cfg.monthlyHours * 60, true);
       } else {
         document.getElementById('ytdTargetLine').innerText = t('noQuotaNote');
         document.getElementById('annualQuotaLine').innerText = '';
         document.getElementById('monthTargetLine').innerText = t('noQuotaNote');
-        document.getElementById('ytdVarianceBadge').innerHTML = '';
-        document.getElementById('monthVarianceBadge').innerHTML = '';
-        ytdTrack.style.display = 'none';
-        monthTrack.style.display = 'none';
+        setGauge(ytdFill, document.getElementById('ytdPctLabel'), document.getElementById('ytdVarianceBadge'), 0, 0, false);
+        setGauge(monthFill, document.getElementById('monthPctLabel'), document.getElementById('monthVarianceBadge'), 0, 0, true);
       }
     }
 
-    // Initial Load
+    // --- INITIAL LOAD ---
     window.addEventListener('load', async () => {
       ensureIds();
       applyTheme(currentTheme);
       applyRole(serviceRole);
       applyLanguage(currentLang);
+      startTimerLoop();
       initGoogleAuth();
       updateSyncPill();
 
