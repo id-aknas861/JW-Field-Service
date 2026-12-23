@@ -1,4 +1,4 @@
-const CACHE_NAME = 'service-tracker-v18';
+const CACHE_NAME = 'service-tracker-v19';
 const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -16,6 +16,10 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || !e.request.url.startsWith('http')) {
+    return;
+  }
+
   e.respondWith(
     fetch(e.request)
       .then((res) => {
