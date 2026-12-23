@@ -808,6 +808,9 @@
 
           <label for="cAddress" data-i18n="addressLabel">Address</label>
           <input type="text" id="cAddress" data-i18n-placeholder="addressPlaceholder" placeholder="123 Main St, City, State">
+          
+          <label for="cCoords" data-i18n="coordsLabel">Coordinates (Optional — for map pin)</label>
+          <input type="text" id="cCoords" data-i18n-placeholder="coordsPlaceholder" placeholder="e.g. 36.5214, -86.0267">
 
           <div class="row">
             <div style="flex:1;">
@@ -1076,6 +1079,8 @@
         bsOption: 'Bible Study',
         addressLabel: 'Address',
         addressPlaceholder: '123 Main St, City, State',
+        coordsLabel: 'Coordinates (Optional — for map pin)',
+        coordsPlaceholder: 'e.g. 36.5214, -86.0267',
         contactNotesLabel: 'Notes',
         contactNotesPlaceholder: 'Topics discussed, questions...',
         addContactBtn: 'Add Contact',
@@ -1141,7 +1146,8 @@
         statusSignedOut: 'Signed out. Local data stays on this device.',
         noContacts: 'No contacts saved yet.',
         hrsLabel: 'hrs',
-        minsLabel: 'mins'
+        minsLabel: 'mins',
+        
       },
       es: {
         appTitle: 'JW Field Assistant',
@@ -1198,6 +1204,8 @@
         phonePlaceholder: '(555) 123-4567',
         filterByCityLabel: 'Filtrar por ciudad',
         allCitiesOption: 'Todas las ciudades',
+        coordsLabel: 'Coordenadas (Opcional — para el mapa)',
+        coordsPlaceholder: 'ej. 36.5214, -86.0267',
         typeLabel: 'Tipo',
         cityLabel: 'Ciudad',
         cityPlaceholder: 'ej. Lafayette',
@@ -2099,8 +2107,8 @@ async function plotContactsOnMap(fitToPins = false) {
   const statusEl = document.getElementById('mapStatus');
   contactLayer.clearLayers();
 
-  const withAddress = contacts.filter(c => c.address && c.address.trim());
-  if (withAddress.length === 0) {
+  const withLocation = contacts.filter(c => (c.coords && c.coords.trim()) || (c.address && c.address.trim()));
+  if (withLocation.length === 0) {
     statusEl.innerText = t('mapNoAddresses');
     return;
   }
@@ -2110,8 +2118,17 @@ async function plotContactsOnMap(fitToPins = false) {
   const notFound = [];
   let plotted = 0;
 
-  for (const c of withAddress) {
-    const coords = await geocodeAddress(c.address, c.city);
+  for (const c of withLocation) {
+    let coords = null;
+    const rawCoords = String(c.coords || '').trim();
+    const coordMatch = rawCoords.match(/^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/);
+
+    if (coordMatch) {
+      coords = { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[3]) };
+    } else if (c.address && c.address.trim()) {
+      coords = await geocodeAddress(c.address, c.city);
+    }
+
     if (!coords) {
       notFound.push(c.name || 'Unnamed');
       continue;
@@ -2120,7 +2137,10 @@ async function plotContactsOnMap(fitToPins = false) {
     const isStudy = c.type === 'Bible Study';
     const color = isStudy ? '#6b21a8' : '#1d4ed8';
     const typeLabel = isStudy ? t('bsOption') : t('rvOption');
-    const q = encodeURIComponent(c.city ? `${c.address}, ${c.city}` : c.address);
+    const dirTarget = (c.address && c.address.trim())
+      ? (c.city ? `${c.address}, ${c.city}` : c.address)
+      : `${coords.lat}, ${coords.lon}`;
+    const q = encodeURIComponent(dirTarget);
     const dirUrl = mapPref === 'apple'
       ? `https://maps.apple.com/?q=${q}`
       : `https://www.google.com/maps/search/?api=1&query=${q}`;
@@ -2137,7 +2157,7 @@ async function plotContactsOnMap(fitToPins = false) {
       .bindPopup(
         `<strong>${escapeHtml(c.name)}</strong><br>` +
         `<small>${escapeHtml(typeLabel)}</small><br>` +
-        `${escapeHtml(c.address)}${c.city ? `, ${escapeHtml(c.city)}` : ''}<br>` +
+        `${escapeHtml(c.address || `${coords.lat}, ${coords.lon}`)}${c.address && c.city ? `, ${escapeHtml(c.city)}` : ''}<br>` +
         (c.notes ? `<em>${escapeHtml(c.notes)}</em><br>` : '') +
         `<a href="${dirUrl}" target="_blank" rel="noopener">${t('mapDirections')}</a>`
       );
@@ -2241,6 +2261,7 @@ async function plotContactsOnMap(fitToPins = false) {
         type: document.getElementById('cType').value,
         city: document.getElementById('cCity').value.trim(),
         address: document.getElementById('cAddress').value.trim(),
+        coords: document.getElementById('cCoords').value.trim(),
         notes: document.getElementById('cNotes').value.trim()
       };
 
@@ -2273,6 +2294,7 @@ async function plotContactsOnMap(fitToPins = false) {
         document.getElementById('cType').value = c.type || 'Return Visit';
         document.getElementById('cCity').value = c.city || '';
         document.getElementById('cAddress').value = c.address || '';
+        document.getElementById('cCoords').value = c.coords || '';
         document.getElementById('cNotes').value = c.notes || '';
         syncFormLabels();
         contactsModal.classList.remove('open');
