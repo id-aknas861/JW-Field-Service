@@ -420,4 +420,2089 @@
 
     .item-header {
       display: flex;
-      justify-content: space-between
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+      margin-top: 0.45rem;
+      align-items: center;
+    }
+
+    .action-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      width: auto;
+      cursor: pointer;
+      display: inline;
+    }
+    .action-link:hover { background: none; text-decoration: underline; }
+
+    .small-btn-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .small-btn {
+      width: auto;
+      margin: 0;
+      padding: 0.34rem 0.72rem;
+      font-size: 0.84rem;
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .small-btn:hover { background: var(--border); }
+    .small-btn.delete-btn { color: var(--danger); border-color: var(--danger); background: transparent; }
+    .small-btn.delete-btn:hover { background: var(--danger); color: #fff; }
+
+    .address-text { margin: 0.2rem 0; font-size: 0.9rem; color: var(--muted); }
+    .note-text { margin: 0.25rem 0; white-space: pre-wrap; font-size: 0.94rem; }
+    .status { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; word-break: break-word; }
+    .row { display: flex; gap: 0.55rem; }
+    .row button { margin-top: 0.5rem; }
+
+    /* Map Tab */
+    #serviceMap {
+      width: 100%;
+      height: 410px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      z-index: 1;
+      background: var(--surface);
+    }
+    .map-controls {
+      display: flex;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .map-controls button {
+      margin-top: 0;
+      flex: 1;
+      min-width: 130px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.88rem;
+    }
+    .map-legend {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+
+    /* Floating Bottom Dock (WhatsApp for iPhone style) */
+    .floating-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(0.85rem + env(safe-area-inset-bottom));
+      width: min(calc(100% - 1.5rem), 460px);
+      background: var(--dock-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--dock-border);
+      border-radius: 999px;
+      padding: 0.35rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.25rem;
+      box-shadow: var(--dock-shadow);
+      z-index: 900;
+    }
+
+    .dock-item {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 999px;
+      margin: 0;
+      padding: 0.5rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.16rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .dock-item:hover { background: var(--dock-active-bg); }
+    .dock-item.active {
+      background: var(--dock-active-bg);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .dock-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    /* Month Log Banner & Sync Grid */
+    .month-summary-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.95rem;
+    }
+    .sync-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .sync-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .sync-box strong { display: block; margin-bottom: 0.35rem; font-size: 0.92rem; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      display: none;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1.5rem 1rem 5rem;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card-bg);
+      color: var(--text);
+      width: 100%;
+      max-width: 500px;
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.18rem; }
+    .close-btn {
+      width: auto;
+      margin: 0;
+      padding: 0.32rem 0.68rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-meta { min-width: 0; }
+    .profile-name { font-weight: 700; font-size: 0.95rem; }
+    .profile-email { font-size: 0.85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .setting-divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+
+    .theme-toggle { display: flex; gap: 0.5rem; margin-top: 0.35rem; }
+    .theme-btn {
+      margin-top: 0;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .theme-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- APP HEADER -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="./icon.svg" alt="JW Field Assistant logo" class="brand-icon">
+        <h1 id="appTitle">JW Field Assistant</h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="sync-pill" id="syncStatusPill" aria-label="Sync Status">● Local Only</button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Account Settings">
+          <span>⚙️</span>
+          <span id="settingsBtnLabel">Settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: HOME (SERVICE SUMMARY) -->
+    <main id="tab-home" class="tab-panel active">
+      <section class="card" id="summaryCard">
+        <h2 data-i18n="summaryTitle">📊 Service Summary</h2>
+
+        <div class="summary-top-row">
+          <div class="summary-meta">
+            <span data-i18n="currentSYLabel">Service Year:</span> <strong id="syLabel"></strong>
+            <span id="syMonthProgress"></span>
+          </div>
+          <div style="min-width: 195px;">
+            <select id="inlineRoleSelect" aria-label="Service Role">
+              <option value="regular" data-i18n="roleRegular">Regular Pioneer (600 hrs/yr)</option>
+              <option value="auxiliary" data-i18n="roleAuxiliary">Auxiliary Pioneer (360 hrs/yr)</option>
+              <option value="publisher" data-i18n="rolePublisher">Publisher (No Quota)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <!-- YTD Semi-Circular Gauge -->
+          <div class="gauge-card">
+            <div class="stat-label" data-i18n="ytdBoxLabel">📈 Year-to-Date (YTD)</div>
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 200 115" aria-label="YTD progress meter">
+                <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" />
+                <path class="gauge-fill" id="ytdGaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" />
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-value" id="ytdActual">0 hrs 0 mins</div>
+                <div class="gauge-pct" id="ytdPctLabel">0%</div>
+              </div>
+            </div>
+            <p class="stat-sub" id="ytdTargetLine"></p>
+            <p class="stat-sub" id="annualQuotaLine"></p>
+            <div id="ytdVarianceBadge"></div>
+          </div>
+
+          <!-- Monthly Semi-Circular Gauge -->
+          <div class="gauge-card">
+            <div class="stat-label" id="monthBoxLabel">🗓️ This Month</div>
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 200 115" aria-label="Monthly progress meter">
+                <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" />
+                <path class="gauge-fill" id="monthGaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" />
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-value" id="monthActual">0 hrs 0 mins</div>
+                <div class="gauge-pct" id="monthPctLabel">0%</div>
+              </div>
+            </div>
+            <p class="stat-sub" id="monthTargetLine"></p>
+            <p class="stat-sub" id="monthEntriesLine"></p>
+            <div id="monthVarianceBadge"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: RECORD ACTIVITY + PERSISTENT TIMER -->
+    <main id="tab-activity" class="tab-panel">
+      <!-- Persistent Service Timer -->
+      <section class="card timer-card">
+        <h2 data-i18n="timerTitle">⏲️ Service Timer</h2>
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+        <p class="timer-sub" id="timerSubText" data-i18n="timerReady">Tap Start when you begin preaching. Runs even if closed or offline.</p>
+        <div class="timer-btn-row">
+          <button type="button" id="timerStartBtn" class="timer-btn-start" data-i18n="timerStartBtn">▶ Start</button>
+          <button type="button" id="timerStopBtn" class="timer-btn-stop" style="display:none;" data-i18n="timerStopBtn">⏹ Stop & Save</button>
+          <button type="button" id="timerCancelBtn" class="timer-btn-cancel" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </section>
+
+      <!-- Manual Activity Entry / Edit Form -->
+      <section class="card" id="activityCard">
+        <h2 id="activityFormTitle" data-i18n="recordTitle">⏱️ Record Activity</h2>
+        <form id="activityForm">
+          <label for="date" data-i18n="dateLabel">Date</label>
+          <input type="date" id="date" required>
+
+          <div class="row">
+            <div style="flex:1;">
+              <label for="hours" data-i18n="hoursLabel">Hours</label>
+              <input type="number" id="hours" min="0" value="0">
+            </div>
+            <div style="flex:1;">
+              <label for="minutes" data-i18n="minutesLabel">Minutes</label>
+              <input type="number" id="minutes" min="0" max="59" value="0">
+            </div>
+          </div>
+
+          <label for="notes" data-i18n="notesLabel">Daily Notes</label>
+          <textarea id="notes" rows="3" data-i18n-placeholder="notesPlaceholder" placeholder="Notes for today..."></textarea>
+
+          <div class="row">
+            <button type="submit" id="saveActivityBtn">Save Activity</button>
+            <button type="button" id="cancelActivityEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+          </div>
+        </form>
+
+        <button type="button" id="openActivityLogBtn" class="outline-btn" data-i18n="viewByMonthBtn">📅 View Logged Activity by Month</button>
+      </section>
+    </main>
+
+    <!-- TAB 3: CONTACTS & BIBLE STUDIES -->
+    <main id="tab-contacts" class="tab-panel">
+      <section class="card" id="contactCard">
+        <h2 id="contactFormTitle" data-i18n="contactsTitle">👥 Contacts & Studies</h2>
+        <form id="contactForm">
+          <label for="cName" data-i18n="nameLabel">Name</label>
+          <input type="text" id="cName" required>
+
+          <label for="cPhone" data-i18n="phoneLabel">Phone Number</label>
+          <input type="tel" id="cPhone" data-i18n-placeholder="phonePlaceholder" placeholder="(555) 123-4567">
+
+          <label for="cAddress" data-i18n="addressLabel">Address</label>
+          <input type="text" id="cAddress" data-i18n-placeholder="addressPlaceholder" placeholder="123 Main St, City, State">
+
+          <div class="row">
+            <div style="flex:1;">
+              <label for="cType" data-i18n="typeLabel">Type</label>
+              <select id="cType">
+                <option value="Return Visit" data-i18n="rvOption">Return Visit</option>
+                <option value="Bible Study" data-i18n="bsOption">Bible Study</option>
+              </select>
+            </div>
+            <div style="flex:1;">
+              <label for="cCity" data-i18n="cityLabel">City</label>
+              <input type="text" id="cCity" data-i18n-placeholder="cityPlaceholder" placeholder="e.g. Lafayette">
+            </div>
+          </div>
+
+          <label for="cNotes" data-i18n="contactNotesLabel">Notes</label>
+          <textarea id="cNotes" rows="2" data-i18n-placeholder="contactNotesPlaceholder" placeholder="Topics discussed, questions..."></textarea>
+
+          <div class="row">
+            <button type="submit" id="saveContactBtn">Add Contact</button>
+            <button type="button" id="cancelContactEditBtn" class="secondary" style="display:none;" data-i18n="cancelBtn">Cancel</button>
+          </div>
+        </form>
+
+        <button type="button" id="openContactsModalBtn" class="outline-btn" data-i18n="viewContactsBtn">📒 View Saved Contacts</button>
+      </section>
+    </main>
+
+    <!-- TAB 4: MAPS -->
+    <main id="tab-maps" class="tab-panel">
+      <section class="card">
+        <h2 data-i18n="mapsTitle">🗺️ Field Service Map</h2>
+        <div class="map-controls">
+          <button type="button" id="locateMeBtn" data-i18n="locateMeBtn">📍 My Location</button>
+          <button type="button" id="refreshPinsBtn" class="outline-btn" data-i18n="refreshPinsBtn">🔄 Plot Visits</button>
+        </div>
+        <div id="serviceMap"></div>
+        <p class="status" id="mapStatus"></p>
+        <div class="map-legend">
+          <span><span class="legend-dot" style="background:#0ea5e9;"></span><span data-i18n="legendYou">You</span></span>
+          <span><span class="legend-dot" style="background:#1d4ed8;"></span><span data-i18n="rvOption">Return Visit</span></span>
+          <span><span class="legend-dot" style="background:#6b21a8;"></span><span data-i18n="bsOption">Bible Study</span></span>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- FLOATING BOTTOM DOCK -->
+  <nav class="floating-dock" aria-label="Main navigation">
+    <button type="button" class="dock-item active" data-tab="home">
+      <span class="dock-icon">🏠</span>
+      <span data-i18n="navHome">Home</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="activity">
+      <span class="dock-icon">⏱️</span>
+      <span data-i18n="navActivity">Activity</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="contacts">
+      <span class="dock-icon">👥</span>
+      <span data-i18n="navContacts">Contacts</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="maps">
+      <span class="dock-icon">🗺️</span>
+      <span data-i18n="navMaps">Maps</span>
+    </button>
+  </nav>
+
+  <!-- MONTHLY ACTIVITY LOG MODAL -->
+  <div class="modal-backdrop" id="activityLogModal" role="dialog" aria-modal="true" aria-labelledby="activityLogHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="activityLogHeading" data-i18n="activityLogTitle">📅 Activity by Month</h2>
+        <button type="button" class="close-btn" id="closeActivityLogBtn" aria-label="Close">✕</button>
+      </div>
+
+      <label for="activityMonthSelect" data-i18n="selectMonthLabel" style="margin-top:0;">Select Month</label>
+      <select id="activityMonthSelect"></select>
+
+      <div class="month-summary-banner">
+        <span data-i18n="monthTotalLabel">Month Total</span>
+        <strong id="selectedMonthTotal">0 hrs 0 mins</strong>
+      </div>
+
+      <div id="activityList"></div>
+    </div>
+  </div>
+
+  <!-- SAVED CONTACTS MODAL (GROUPED & FILTERED BY CITY) -->
+  <div class="modal-backdrop" id="contactsModal" role="dialog" aria-modal="true" aria-labelledby="contactsModalHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="contactsModalHeading" data-i18n="savedContactsTitle">📒 Saved Contacts</h2>
+        <button type="button" class="close-btn" id="closeContactsModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <label for="cityFilterSelect" data-i18n="filterByCityLabel" style="margin-top:0;">Filter by City</label>
+      <select id="cityFilterSelect" style="margin-bottom:0.85rem;"></select>
+
+      <div id="contactList"></div>
+    </div>
+  </div>
+
+  <!-- SYNC CONFLICT / CHOICE MODAL -->
+  <div class="modal-backdrop" id="syncChoiceModal" role="dialog" aria-modal="true" aria-labelledby="syncChoiceHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="syncChoiceHeading" data-i18n="syncChoiceTitle">🔄 Sync Options</h2>
+        <button type="button" class="close-btn" id="closeSyncChoiceBtn" aria-label="Close">✕</button>
+      </div>
+      <p class="status" style="margin-top:0;" data-i18n="syncChoiceDesc">
+        This device and your Google Drive backup have different data. Choose how you want to sync:
+      </p>
+
+      <div class="sync-compare-grid">
+        <div class="sync-box">
+          <strong data-i18n="thisDeviceLabel">📱 This Device</strong>
+          <div id="localCompareSummary"></div>
+        </div>
+        <div class="sync-box">
+          <strong data-i18n="googleDriveLabel">☁️ Google Drive</strong>
+          <div id="remoteCompareSummary"></div>
+        </div>
+      </div>
+
+      <button type="button" id="syncMergeBtn" data-i18n="syncMergeBtn">🔀 Merge Both (Recommended)</button>
+      <button type="button" id="syncUseRemoteBtn" class="secondary" data-i18n="syncUseRemoteBtn">☁️ Use Google Drive Backup</button>
+      <button type="button" id="syncUseLocalBtn" class="outline-btn" data-i18n="syncUseLocalBtn">📱 Keep This Device & Overwrite Drive</button>
+    </div>
+  </div>
+
+  <!-- ACCOUNT & SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settingsHeading" data-i18n="settingsTitle">⚙️ Account & Settings</h2>
+        <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="profile-box">
+        <div class="avatar" id="profileAvatar">?</div>
+        <div class="profile-meta">
+          <div class="profile-name" id="profileName">Guest (Local Only)</div>
+          <div class="profile-email" id="profileEmail">Not signed in</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="signInBtn" type="button" data-i18n="signInBtn">Sign in with Google</button>
+        <button id="syncNowBtn" type="button" class="secondary" style="display:none;" data-i18n="syncNowBtn">Sync Now</button>
+      </div>
+      <button id="signOutBtn" type="button" class="danger" style="display:none;" data-i18n="signOutBtn">Sign Out</button>
+      <p id="syncStatus" class="status"></p>
+
+      <hr class="setting-divider">
+
+      <label for="rolePrefSelect" data-i18n="rolePrefLabel">Service Role / Quota</label>
+      <select id="rolePrefSelect">
+        <option value="regular" data-i18n="roleRegular">Regular Pioneer (600 hrs/yr)</option>
+        <option value="auxiliary" data-i18n="roleAuxiliary">Auxiliary Pioneer (360 hrs/yr)</option>
+        <option value="publisher" data-i18n="rolePublisher">Publisher (No Quota)</option>
+      </select>
+
+      <label for="langSelect" data-i18n="languageLabel">Language</label>
+      <select id="langSelect">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+
+      <label for="mapPrefSelect" data-i18n="mapPrefLabel">Preferred Map App</label>
+      <select id="mapPrefSelect">
+        <option value="both" data-i18n="prefBoth">Show Both</option>
+        <option value="google">Google Maps</option>
+        <option value="apple">Apple Maps</option>
+      </select>
+
+      <label for="calPrefSelect" data-i18n="calPrefLabel">Preferred Calendar App</label>
+      <select id="calPrefSelect">
+        <option value="both" data-i18n="prefBoth">Show Both</option>
+        <option value="google">Google Calendar</option>
+        <option value="apple" data-i18n="appleCalOption">Apple Calendar</option>
+      </select>
+
+      <label data-i18n="themeLabel" style="margin-top: 1rem;">Theme</label>
+      <div class="theme-toggle">
+        <button type="button" class="theme-btn" id="themeLightBtn" data-i18n="lightTheme">☀️ Light</button>
+        <button type="button" class="theme-btn" id="themeDarkBtn" data-i18n="darkTheme">🌙 Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- CONFIG ---
+    const CLIENT_ID = '617567965267-cn7if1e93pa15bsjl0e6r8fhde1qjo86.apps.googleusercontent.com';
+    const SCOPES = 'https://www.googleapis.com/auth/drive.appdata openid email profile';
+    const DATA_FILENAME = 'jw_service_data.json';
+    const GAUGE_ARC_LEN = 251.33;
+
+    const ROLE_CONFIG = {
+      regular: { annualHours: 600, monthlyHours: 50 },
+      auxiliary: { annualHours: 360, monthlyHours: 30 },
+      publisher: { annualHours: 0, monthlyHours: 0 }
+    };
+
+    const TRANSLATIONS = {
+      en: {
+        appTitle: 'JW Field Assistant',
+        settingsBtn: 'Settings',
+        settingsTitle: '⚙️ Account & Settings',
+        navHome: 'Home',
+        navActivity: 'Activity',
+        navContacts: 'Contacts',
+        navMaps: 'Maps',
+        summaryTitle: '📊 Service Summary',
+        currentSYLabel: 'Service Year:',
+        monthsInLabel: 'Month {n} of 12',
+        ytdBoxLabel: '📈 Year-to-Date (YTD)',
+        ytdTargetPrefix: 'Target to date:',
+        annualQuotaPrefix: 'Annual quota:',
+        monthlyTargetPrefix: 'Monthly goal:',
+        noQuotaNote: 'Tracking total hours (no quota set).',
+        onTargetLabel: 'On target',
+        aheadLabel: 'ahead of quota',
+        behindLabel: 'behind quota',
+        remainingLabel: 'to go this month',
+        entriesLabel: 'entries logged this month',
+        entrySingleLabel: 'entry logged this month',
+        rolePrefLabel: 'Service Role / Quota',
+        roleRegular: 'Regular Pioneer (600 hrs/yr)',
+        roleAuxiliary: 'Auxiliary Pioneer (360 hrs/yr)',
+        rolePublisher: 'Publisher (No Quota)',
+        timerTitle: '⏲️ Service Timer',
+        timerReady: 'Tap Start when you begin preaching. Runs even if closed or offline.',
+        timerRunningPrefix: 'Started at',
+        timerStartBtn: '▶ Start',
+        timerStopBtn: '⏹ Stop & Save',
+        timerSavedMsg: 'Timer saved: {time}',
+        timerAutoNote: 'Logged via Service Timer',
+        timerCancelConfirm: 'Cancel the running timer without saving?',
+        recordTitle: '⏱️ Record Activity',
+        editActivityTitle: '✏️ Edit Activity',
+        dateLabel: 'Date',
+        hoursLabel: 'Hours',
+        minutesLabel: 'Minutes',
+        notesLabel: 'Daily Notes',
+        notesPlaceholder: 'Notes for today...',
+        saveActivityBtn: 'Save Activity',
+        updateActivityBtn: 'Update Activity',
+        viewByMonthBtn: '📅 View Logged Activity by Month',
+        activityLogTitle: '📅 Activity by Month',
+        selectMonthLabel: 'Select Month',
+        monthTotalLabel: 'Month Total',
+        noActivitiesMonth: 'No activity recorded for this month.',
+        contactsTitle: '👥 Contacts & Studies',
+        editContactTitle: '✏️ Edit Contact',
+        nameLabel: 'Name',
+        phoneLabel: 'Phone Number',
+        phonePlaceholder: '(555) 123-4567',
+        filterByCityLabel: 'Filter by City',
+        allCitiesOption: 'All Cities',
+        typeLabel: 'Type',
+        cityLabel: 'City',
+        cityPlaceholder: 'e.g. Lafayette',
+        otherCityLabel: 'Other / Unspecified',
+        rvOption: 'Return Visit',
+        bsOption: 'Bible Study',
+        addressLabel: 'Address',
+        addressPlaceholder: '123 Main St, City, State',
+        contactNotesLabel: 'Notes',
+        contactNotesPlaceholder: 'Topics discussed, questions...',
+        addContactBtn: 'Add Contact',
+        updateContactBtn: 'Update Contact',
+        viewContactsBtn: '📒 View Saved Contacts',
+        savedContactsTitle: '📒 Saved Contacts',
+        editBtn: 'Edit',
+        deleteBtn: 'Delete',
+        cancelBtn: 'Cancel',
+        confirmDeleteActivity: 'Delete this activity entry?',
+        confirmDeleteContact: 'Delete this contact?',
+        openGoogleMaps: '📍 Google Maps',
+        openAppleMaps: '🗺️ Apple Maps',
+        addGoogleCal: '📅 Google Calendar',
+        addAppleCal: '🍎 Apple Calendar',
+        mapsTitle: '🗺️ Field Service Map',
+        locateMeBtn: '📍 My Location',
+        refreshPinsBtn: '🔄 Plot Visits',
+        legendYou: 'You',
+        mapLoading: 'Locating addresses on map...',
+        mapReady: 'Showing {n} plotted visit(s).',
+        mapNoAddresses: 'Add addresses to your contacts to plot them here.',
+        mapOffline: 'Map tiles require an internet connection.',
+        mapGeoDenied: 'Location permission denied or unavailable.',
+        mapYouAreHere: 'Your current location',
+        mapDirections: 'Directions',
+        mapPrefLabel: 'Preferred Map App',
+        calPrefLabel: 'Preferred Calendar App',
+        prefBoth: 'Show Both',
+        appleCalOption: 'Apple Calendar',
+        guestName: 'Guest (Local Only)',
+        notSignedInEmail: 'Not signed in',
+        signInBtn: 'Sign in with Google',
+        reconnectBtn: 'Reconnect Google',
+        syncNowBtn: 'Sync Now',
+        signOutBtn: 'Sign Out',
+        languageLabel: 'Language',
+        themeLabel: 'Theme',
+        lightTheme: '☀️ Light',
+        darkTheme: '🌙 Dark',
+        pillLocal: '● Local Only',
+        pillSynced: '● Synced',
+        pillPending: '● Unsynced Changes',
+        pillReconnect: '● Reconnect Google',
+        pillOffline: '● Offline',
+        syncChoiceTitle: '🔄 Sync Options',
+        syncChoiceDesc: 'This device and your Google Drive backup have different data. Choose how you want to sync:',
+        thisDeviceLabel: '📱 This Device',
+        googleDriveLabel: '☁️ Google Drive',
+        syncMergeBtn: '🔀 Merge Both (Recommended)',
+        syncUseRemoteBtn: '☁️ Use Google Drive Backup',
+        syncUseLocalBtn: '📱 Keep This Device & Overwrite Drive',
+        entriesShort: 'activities',
+        contactsShort: 'contacts',
+        updatedShort: 'Updated:',
+        noDataYet: 'No saved data yet',
+        statusLocal: 'Not signed in. Data is saved locally on this device.',
+        statusOfflineAuth: 'Google Sign-In unavailable (offline). Data is saved locally.',
+        statusSyncing: 'Signed in. Syncing with Google Drive...',
+        statusSaving: 'Saving to Google Drive...',
+        statusSynced: 'Synced with Google Drive',
+        statusBackedUp: 'Backed up to Google Drive',
+        statusSignedOut: 'Signed out. Local data stays on this device.',
+        noContacts: 'No contacts saved yet.',
+        hrsLabel: 'hrs',
+        minsLabel: 'mins'
+      },
+      es: {
+        appTitle: 'JW Field Assistant',
+        settingsBtn: 'Ajustes',
+        settingsTitle: '⚙️ Cuenta y Ajustes',
+        navHome: 'Inicio',
+        navActivity: 'Actividad',
+        navContacts: 'Contactos',
+        navMaps: 'Mapas',
+        summaryTitle: '📊 Resumen de Servicio',
+        currentSYLabel: 'Año de Servicio:',
+        monthsInLabel: 'Mes {n} de 12',
+        ytdBoxLabel: '📈 Acumulado del Año (YTD)',
+        ytdTargetPrefix: 'Meta hasta la fecha:',
+        annualQuotaPrefix: 'Meta anual:',
+        monthlyTargetPrefix: 'Meta mensual:',
+        noQuotaNote: 'Registrando horas totales (sin meta fija).',
+        onTargetLabel: 'En meta',
+        aheadLabel: 'sobre la meta',
+        behindLabel: 'debajo de la meta',
+        remainingLabel: 'restantes este mes',
+        entriesLabel: 'registros este mes',
+        entrySingleLabel: 'registro este mes',
+        rolePrefLabel: 'Rol de Servicio / Meta',
+        roleRegular: 'Precursor Regular (600 h/año)',
+        roleAuxiliary: 'Precursor Auxiliar (360 h/año)',
+        rolePublisher: 'Publicador (Sin meta)',
+        timerTitle: '⏲️ Temporizador de Servicio',
+        timerReady: 'Toca Iniciar al comenzar a predicar. Sigue corriendo sin conexión o cerrado.',
+        timerRunningPrefix: 'Iniciado a las',
+        timerStartBtn: '▶ Iniciar',
+        timerStopBtn: '⏹ Detener y Guardar',
+        timerSavedMsg: 'Tiempo guardado: {time}',
+        timerAutoNote: 'Registrado con Temporizador',
+        timerCancelConfirm: '¿Cancelar el temporizador sin guardar?',
+        recordTitle: '⏱️ Registrar Actividad',
+        editActivityTitle: '✏️ Editar Actividad',
+        dateLabel: 'Fecha',
+        hoursLabel: 'Horas',
+        minutesLabel: 'Minutos',
+        notesLabel: 'Notas del Día',
+        notesPlaceholder: 'Notas de hoy...',
+        saveActivityBtn: 'Guardar Actividad',
+        updateActivityBtn: 'Actualizar Actividad',
+        viewByMonthBtn: '📅 Ver Actividad por Mes',
+        activityLogTitle: '📅 Actividad por Mes',
+        selectMonthLabel: 'Seleccionar Mes',
+        monthTotalLabel: 'Total del Mes',
+        noActivitiesMonth: 'No hay actividad registrada en este mes.',
+        contactsTitle: '👥 Contactos y Cursos',
+        editContactTitle: '✏️ Editar Contacto',
+        nameLabel: 'Nombre',
+        phoneLabel: 'Teléfono',
+        phonePlaceholder: '(555) 123-4567',
+        filterByCityLabel: 'Filtrar por ciudad',
+        allCitiesOption: 'Todas las ciudades',
+        typeLabel: 'Tipo',
+        cityLabel: 'Ciudad',
+        cityPlaceholder: 'ej. Lafayette',
+        otherCityLabel: 'Otra / Sin especificar',
+        rvOption: 'Revisita',
+        bsOption: 'Curso Bíblico',
+        addressLabel: 'Dirección',
+        addressPlaceholder: 'Calle Principal 123, Ciudad',
+        contactNotesLabel: 'Notas',
+        contactNotesPlaceholder: 'Temas conversados, preguntas...',
+        addContactBtn: 'Agregar Contacto',
+        updateContactBtn: 'Actualizar Contacto',
+        viewContactsBtn: '📒 Ver Contactos Guardados',
+        savedContactsTitle: '📒 Contactos Guardados',
+        editBtn: 'Editar',
+        deleteBtn: 'Eliminar',
+        cancelBtn: 'Cancelar',
+        confirmDeleteActivity: '¿Eliminar este registro de actividad?',
+        confirmDeleteContact: '¿Eliminar este contacto?',
+        openGoogleMaps: '📍 Google Maps',
+        openAppleMaps: '🗺️ Apple Maps',
+        addGoogleCal: '📅 Google Calendar',
+        addAppleCal: '🍎 Apple Calendar',
+        mapsTitle: '🗺️ Mapa de Servicio',
+        locateMeBtn: '📍 Mi Ubicación',
+        refreshPinsBtn: '🔄 Mostrar Visitas',
+        legendYou: 'Tú',
+        mapLoading: 'Ubicando direcciones en el mapa...',
+        mapReady: 'Mostrando {n} visita(s) en el mapa.',
+        mapNoAddresses: 'Agrega direcciones a tus contactos para verlas aquí.',
+        mapOffline: 'El mapa requiere conexión a internet.',
+        mapGeoDenied: 'Permiso de ubicación denegado o no disponible.',
+        mapYouAreHere: 'Tu ubicación actual',
+        mapDirections: 'Cómo llegar',
+        mapPrefLabel: 'App de mapas preferida',
+        calPrefLabel: 'App de calendario preferida',
+        prefBoth: 'Mostrar ambas',
+        appleCalOption: 'Apple Calendar',
+        guestName: 'Invitado (Solo Local)',
+        notSignedInEmail: 'Sesión no iniciada',
+        signInBtn: 'Iniciar sesión con Google',
+        reconnectBtn: 'Reconectar Google',
+        syncNowBtn: 'Sincronizar',
+        signOutBtn: 'Cerrar sesión',
+        languageLabel: 'Idioma',
+        themeLabel: 'Tema',
+        lightTheme: '☀️ Claro',
+        darkTheme: '🌙 Oscuro',
+        pillLocal: '● Solo Local',
+        pillSynced: '● Sincronizado',
+        pillPending: '● Sin sincronizar',
+        pillReconnect: '● Reconectar Google',
+        pillOffline: '● Sin conexión',
+        syncChoiceTitle: '🔄 Opciones de Sincronización',
+        syncChoiceDesc: 'Este dispositivo y tu respaldo en Google Drive tienen datos diferentes. Elige cómo sincronizar:',
+        thisDeviceLabel: '📱 Este Dispositivo',
+        googleDriveLabel: '☁️ Google Drive',
+        syncMergeBtn: '🔀 Combinar Ambos (Recomendado)',
+        syncUseRemoteBtn: '☁️ Usar Respaldo de Google Drive',
+        syncUseLocalBtn: '📱 Mantener Este Dispositivo',
+        entriesShort: 'actividades',
+        contactsShort: 'contactos',
+        updatedShort: 'Actualizado:',
+        noDataYet: 'Aún sin datos',
+        statusLocal: 'Sesión no iniciada. Los datos se guardan en este dispositivo.',
+        statusOfflineAuth: 'Inicio de sesión no disponible (sin conexión). Guardado local.',
+        statusSyncing: 'Sesión iniciada. Sincronizando con Google Drive...',
+        statusSaving: 'Guardando en Google Drive...',
+        statusSynced: 'Sincronizado con Google Drive',
+        statusBackedUp: 'Respaldado en Google Drive',
+        statusSignedOut: 'Sesión cerrada. Los datos locales siguen en este dispositivo.',
+        noContacts: 'Aún no hay contactos guardados.',
+        hrsLabel: 'h',
+        minsLabel: 'min'
+      }
+    };
+
+    // --- AUTH & SYNC STATE ---
+    let tokenClient = null;
+    let accessToken = localStorage.getItem('jw_access_token') || null;
+    let tokenExpiresAt = parseInt(localStorage.getItem('jw_token_expires_at') || '0', 10);
+    let driveFileId = null;
+    let pendingSync = localStorage.getItem('jw_pending_sync') === 'true';
+    let localUpdatedAt = localStorage.getItem('jw_local_updated_at') || null;
+    let pendingRemoteData = null;
+
+    // --- TIMER STATE ---
+    let timerStartMs = parseInt(localStorage.getItem('jw_timer_start_ms') || '0', 10) || null;
+    let timerInterval = null;
+
+    // --- MAP STATE ---
+    let mapInstance = null;
+    let userMarker = null;
+    let contactLayer = null;
+    let geocodeCache = JSON.parse(localStorage.getItem('jw_geocode_cache') || '{}');
+
+    // --- UI & DATA STATE ---
+    let editingActivityId = null;
+    let editingContactId = null;
+    let selectedActivityMonth = null;
+    let selectedCityFilter = 'all';
+
+    let currentLang = localStorage.getItem('jw_lang') || 'en';
+    let currentTheme = localStorage.getItem('jw_theme') || 'light';
+    let serviceRole = localStorage.getItem('jw_service_role') || 'regular';
+    let mapPref = localStorage.getItem('jw_map_pref') || 'both';
+    let calPref = localStorage.getItem('jw_cal_pref') || 'both';
+    let userProfile = JSON.parse(localStorage.getItem('jw_user_profile') || 'null');
+    let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
+    let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
+
+    function isTokenValid() {
+      return Boolean(accessToken && Date.now() < tokenExpiresAt);
+    }
+
+    function saveToken(token, expiresInSeconds) {
+      accessToken = token;
+      tokenExpiresAt = Date.now() + ((parseInt(expiresInSeconds, 10) || 3600) - 60) * 1000;
+      localStorage.setItem('jw_access_token', accessToken);
+      localStorage.setItem('jw_token_expires_at', String(tokenExpiresAt));
+      updateSyncPill();
+    }
+
+    function clearToken() {
+      accessToken = null;
+      tokenExpiresAt = 0;
+      localStorage.removeItem('jw_access_token');
+      localStorage.removeItem('jw_token_expires_at');
+      updateSyncPill();
+    }
+
+    function ensureIds() {
+      let changed = false;
+      activities.forEach((a, i) => {
+        if (!a.id) { a.id = Date.now() + i; changed = true; }
+      });
+      contacts.forEach((c, i) => {
+        if (!c.id) { c.id = Date.now() + 10000 + i; changed = true; }
+      });
+      if (changed) saveLocal(false);
+    }
+
+    function t(key) {
+      return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function formatMinutes(totalMins) {
+      const abs = Math.abs(Math.round(totalMins));
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      return `${h} ${t('hrsLabel')} ${m} ${t('minsLabel')}`;
+    }
+
+    function getCurrentMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getLocalDateIso(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatMonthKeyLabel(monthKey) {
+      const [y, m] = monthKey.split('-');
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      const label = d.toLocaleString(currentLang === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
+    }
+
+    function extractCity(contact) {
+      if (contact.city && contact.city.trim()) return contact.city.trim();
+      const addr = String(contact.address || '').trim();
+      if (addr.includes(',')) {
+        const parts = addr.split(',').map(p => p.trim()).filter(Boolean);
+        if (parts.length >= 2) return parts[1].replace(/\b[A-Z]{2}\b|\d{5}(-\d{4})?/g, '').trim() || parts[1];
+      }
+      return '';
+    }
+
+    // --- DOCK TAB NAVIGATION ---
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+
+      const panel = document.getElementById(`tab-${tabName}`);
+      const btn = document.querySelector(`.dock-item[data-tab="${tabName}"]`);
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+
+      if (tabName === 'maps') {
+        setTimeout(() => {
+          initServiceMap();
+          if (mapInstance) mapInstance.invalidateSize();
+          plotContactsOnMap();
+        }, 60);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.dock-item').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    // --- SYNC PILL ---
+    function updateSyncPill() {
+      const pill = document.getElementById('syncStatusPill');
+      if (!pill) return;
+      pill.classList.remove('synced', 'pending', 'offline');
+
+      if (!navigator.onLine) {
+        pill.innerText = t('pillOffline');
+        pill.classList.add('offline');
+      } else if (pendingSync) {
+        pill.innerText = t('pillPending');
+        pill.classList.add('pending');
+      } else if (isTokenValid()) {
+        pill.innerText = t('pillSynced');
+        pill.classList.add('synced');
+      } else if (userProfile && userProfile.email) {
+        pill.innerText = t('pillReconnect');
+        pill.classList.add('offline');
+      } else {
+        pill.innerText = t('pillLocal');
+      }
+    }
+
+    window.addEventListener('online', updateSyncPill);
+    window.addEventListener('offline', updateSyncPill);
+
+    // --- SERVICE WORKER ---
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // --- THEME ---
+    function applyTheme(theme) {
+      currentTheme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      localStorage.setItem('jw_theme', currentTheme);
+      document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#0b1120' : '#1e3a8a');
+      document.getElementById('themeLightBtn').classList.toggle('active', currentTheme === 'light');
+      document.getElementById('themeDarkBtn').classList.toggle('active', currentTheme === 'dark');
+    }
+
+    document.getElementById('themeLightBtn').addEventListener('click', () => applyTheme('light'));
+    document.getElementById('themeDarkBtn').addEventListener('click', () => applyTheme('dark'));
+
+    // --- ROLE ---
+    function applyRole(role) {
+      serviceRole = ROLE_CONFIG[role] ? role : 'regular';
+      localStorage.setItem('jw_service_role', serviceRole);
+      document.getElementById('inlineRoleSelect').value = serviceRole;
+      document.getElementById('rolePrefSelect').value = serviceRole;
+      updateTotals();
+    }
+
+    document.getElementById('inlineRoleSelect').addEventListener('change', (e) => applyRole(e.target.value));
+    document.getElementById('rolePrefSelect').addEventListener('change', (e) => applyRole(e.target.value));
+
+    // --- LANGUAGE ---
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'en';
+      localStorage.setItem('jw_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.getElementById('langSelect').value = currentLang;
+      document.getElementById('appTitle').innerText = t('appTitle');
+      document.getElementById('settingsBtnLabel').innerText = t('settingsBtn');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.innerText = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+      });
+
+      syncFormLabels();
+      updateTimerUI();
+      renderProfile();
+      updateTotals();
+      renderActivityMonthOptions();
+      renderActivities();
+      renderCityFilterOptions();
+      renderContacts();
+      updateSyncPill();
+    }
+
+    function syncFormLabels() {
+      document.getElementById('activityFormTitle').innerText = editingActivityId ? t('editActivityTitle') : t('recordTitle');
+      document.getElementById('saveActivityBtn').innerText = editingActivityId ? t('updateActivityBtn') : t('saveActivityBtn');
+      document.getElementById('cancelActivityEditBtn').style.display = editingActivityId ? 'block' : 'none';
+
+      document.getElementById('contactFormTitle').innerText = editingContactId ? t('editContactTitle') : t('contactsTitle');
+      document.getElementById('saveContactBtn').innerText = editingContactId ? t('updateContactBtn') : t('addContactBtn');
+      document.getElementById('cancelContactEditBtn').style.display = editingContactId ? 'block' : 'none';
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => applyLanguage(e.target.value));
+
+    // --- MAP & CALENDAR PREFS ---
+    const mapPrefSelect = document.getElementById('mapPrefSelect');
+    const calPrefSelect = document.getElementById('calPrefSelect');
+    mapPrefSelect.value = mapPref;
+    calPrefSelect.value = calPref;
+
+    mapPrefSelect.addEventListener('change', (e) => {
+      mapPref = e.target.value;
+      localStorage.setItem('jw_map_pref', mapPref);
+      renderContacts();
+    });
+    calPrefSelect.addEventListener('change', (e) => {
+      calPref = e.target.value;
+      localStorage.setItem('jw_cal_pref', calPref);
+      renderContacts();
+    });
+
+    // --- MODALS ---
+    const settingsModal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('syncStatusPill').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
+
+    const activityLogModal = document.getElementById('activityLogModal');
+    document.getElementById('openActivityLogBtn').addEventListener('click', () => {
+      renderActivityMonthOptions();
+      renderActivities();
+      activityLogModal.classList.add('open');
+    });
+    document.getElementById('closeActivityLogBtn').addEventListener('click', () => activityLogModal.classList.remove('open'));
+    activityLogModal.addEventListener('click', (e) => { if (e.target === activityLogModal) activityLogModal.classList.remove('open'); });
+
+    document.getElementById('activityMonthSelect').addEventListener('change', (e) => {
+      selectedActivityMonth = e.target.value;
+      renderActivities();
+    });
+
+    const contactsModal = document.getElementById('contactsModal');
+    document.getElementById('openContactsModalBtn').addEventListener('click', () => {
+      renderCityFilterOptions();
+      renderContacts();
+      contactsModal.classList.add('open');
+    });
+    document.getElementById('cityFilterSelect').addEventListener('change', (e) => {
+      selectedCityFilter = e.target.value;
+      renderContacts();
+    });
+    document.getElementById('closeContactsModalBtn').addEventListener('click', () => contactsModal.classList.remove('open'));
+    contactsModal.addEventListener('click', (e) => { if (e.target === contactsModal) contactsModal.classList.remove('open'); });
+
+    const syncChoiceModal = document.getElementById('syncChoiceModal');
+    document.getElementById('closeSyncChoiceBtn').addEventListener('click', () => syncChoiceModal.classList.remove('open'));
+    syncChoiceModal.addEventListener('click', (e) => { if (e.target === syncChoiceModal) syncChoiceModal.classList.remove('open'); });
+
+    // --- AUTO-FILL CITY FROM ADDRESS ---
+    document.getElementById('cAddress').addEventListener('blur', (e) => {
+      const cityInput = document.getElementById('cCity');
+      if (!cityInput.value.trim()) {
+        const detected = extractCity({ address: e.target.value });
+        if (detected) cityInput.value = detected;
+      }
+    });
+
+    // --- PERSISTENT TIMER ---
+    function formatElapsed(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const sub = document.getElementById('timerSubText');
+      const startBtn = document.getElementById('timerStartBtn');
+      const stopBtn = document.getElementById('timerStopBtn');
+      const cancelBtn = document.getElementById('timerCancelBtn');
+
+      if (timerStartMs) {
+        display.innerText = formatElapsed(Date.now() - timerStartMs);
+        const startStr = new Date(timerStartMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        sub.innerText = `${t('timerRunningPrefix')} ${startStr}`;
+        startBtn.style.display = 'none';
+        stopBtn.style.display = 'block';
+        cancelBtn.style.display = 'block';
+      } else {
+        display.innerText = '00:00:00';
+        sub.innerText = t('timerReady');
+        startBtn.style.display = 'block';
+        stopBtn.style.display = 'none';
+        cancelBtn.style.display = 'none';
+      }
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      if (timerStartMs) timerInterval = setInterval(updateTimerUI, 1000);
+      updateTimerUI();
+    }
+
+    document.getElementById('timerStartBtn').addEventListener('click', () => {
+      timerStartMs = Date.now();
+      localStorage.setItem('jw_timer_start_ms', String(timerStartMs));
+      startTimerLoop();
+    });
+
+    document.getElementById('timerCancelBtn').addEventListener('click', () => {
+      if (!confirm(t('timerCancelConfirm'))) return;
+      timerStartMs = null;
+      localStorage.removeItem('jw_timer_start_ms');
+      startTimerLoop();
+    });
+
+    document.getElementById('timerStopBtn').addEventListener('click', async () => {
+      if (!timerStartMs) return;
+      const elapsedMs = Date.now() - timerStartMs;
+      const totalMins = Math.max(1, Math.round(elapsedMs / 60000));
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      const todayIso = getLocalDateIso(new Date());
+
+      timerStartMs = null;
+      localStorage.removeItem('jw_timer_start_ms');
+      startTimerLoop();
+
+      activities.push({
+        id: Date.now(),
+        date: todayIso,
+        hours: hrs,
+        minutes: mins,
+        notes: t('timerAutoNote')
+      });
+
+      saveLocal(true);
+      updateTotals();
+      renderActivityMonthOptions();
+      renderActivities();
+      document.getElementById('timerSubText').innerText = t('timerSavedMsg').replace('{time}', formatMinutes(totalMins));
+      if (isTokenValid() && navigator.onLine) await saveToDrive();
+    });
+
+    // --- PROFILE & GOOGLE DRIVE SYNC ---
+    function renderProfile() {
+      const avatar = document.getElementById('profileAvatar');
+      const nameEl = document.getElementById('profileName');
+      const emailEl = document.getElementById('profileEmail');
+      const signInBtn = document.getElementById('signInBtn');
+      const syncNowBtn = document.getElementById('syncNowBtn');
+      const signOutBtn = document.getElementById('signOutBtn');
+
+      if (userProfile && userProfile.email) {
+        nameEl.innerText = userProfile.name || userProfile.email;
+        emailEl.innerText = userProfile.email;
+        avatar.innerHTML = userProfile.picture
+          ? `<img src="${userProfile.picture}" alt="">`
+          : (userProfile.name || userProfile.email).charAt(0).toUpperCase();
+        signInBtn.innerText = isTokenValid() ? t('reconnectBtn') : t('signInBtn');
+        syncNowBtn.style.display = isTokenValid() ? 'block' : 'none';
+        signOutBtn.style.display = 'block';
+      } else {
+        nameEl.innerText = t('guestName');
+        emailEl.innerText = t('notSignedInEmail');
+        avatar.innerText = '?';
+        signInBtn.innerText = t('signInBtn');
+        syncNowBtn.style.display = 'none';
+        signOutBtn.style.display = 'none';
+      }
+    }
+
+    function setStatus(msg) {
+      document.getElementById('syncStatus').innerText = msg;
+    }
+
+    function saveLocal(markDirty = true) {
+      localStorage.setItem('jw_activities', JSON.stringify(activities));
+      localStorage.setItem('jw_contacts', JSON.stringify(contacts));
+      if (markDirty) {
+        localUpdatedAt = new Date().toISOString();
+        pendingSync = true;
+        localStorage.setItem('jw_local_updated_at', localUpdatedAt);
+        localStorage.setItem('jw_pending_sync', 'true');
+      }
+      updateSyncPill();
+    }
+
+    function initGoogleAuth() {
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        setStatus(t('statusOfflineAuth'));
+        updateSyncPill();
+        return;
+      }
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: SCOPES,
+        callback: async (resp) => {
+          if (resp.error) {
+            setStatus('Sign-in failed: ' + resp.error);
+            updateSyncPill();
+            return;
+          }
+          saveToken(resp.access_token, resp.expires_in);
+          setStatus(t('statusSyncing'));
+          await fetchUserProfile();
+          renderProfile();
+          await loadFromDrive();
+        }
+      });
+    }
+
+    async function fetchUserProfile() {
+      try {
+        const res = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        if (!res.ok) return;
+        const info = await res.json();
+        userProfile = { name: info.name || '', email: info.email || '', picture: info.picture || '' };
+        localStorage.setItem('jw_user_profile', JSON.stringify(userProfile));
+      } catch (err) {}
+    }
+
+    document.getElementById('signInBtn').addEventListener('click', () => {
+      if (!tokenClient) initGoogleAuth();
+      if (tokenClient) tokenClient.requestAccessToken({ prompt: '' });
+    });
+
+    document.getElementById('syncNowBtn').addEventListener('click', async () => {
+      await loadFromDrive();
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      if (accessToken && window.google && google.accounts && google.accounts.oauth2) {
+        google.accounts.oauth2.revoke(accessToken, () => {});
+      }
+      clearToken();
+      driveFileId = null;
+      userProfile = null;
+      localStorage.removeItem('jw_user_profile');
+      renderProfile();
+      setStatus(t('statusSignedOut'));
+      updateSyncPill();
+    });
+
+    function formatShortSummary(actArr, conArr, updatedAt) {
+      const aCount = Array.isArray(actArr) ? actArr.length : 0;
+      const cCount = Array.isArray(conArr) ? conArr.length : 0;
+      if (aCount === 0 && cCount === 0) return t('noDataYet');
+      const timeStr = updatedAt ? new Date(updatedAt).toLocaleString() : '—';
+      return `${aCount} ${t('entriesShort')}<br>${cCount} ${t('contactsShort')}<br><span style="color:var(--muted);font-size:0.8rem;">${t('updatedShort')} ${escapeHtml(timeStr)}</span>`;
+    }
+
+    function dataSignature(actArr, conArr) {
+      const sortById = (arr) => [...(arr || [])].sort((a, b) => String(a.id || '').localeCompare(String(b.id || '')));
+      return JSON.stringify({ activities: sortById(actArr), contacts: sortById(conArr) });
+    }
+
+    function mergeById(localArr, remoteArr) {
+      const map = new Map();
+      (remoteArr || []).forEach(item => { if (item && item.id != null) map.set(String(item.id), item); });
+      (localArr || []).forEach(item => { if (item && item.id != null) map.set(String(item.id), item); });
+      return Array.from(map.values());
+    }
+
+    function applySyncedData(newActivities, newContacts, markDirty) {
+      activities = newActivities;
+      contacts = newContacts;
+      ensureIds();
+      saveLocal(markDirty);
+      updateTotals();
+      renderActivityMonthOptions();
+      renderActivities();
+      renderCityFilterOptions();
+      renderContacts();
+    }
+
+    document.getElementById('syncMergeBtn').addEventListener('click', async () => {
+      if (!pendingRemoteData) return;
+      const mergedA = mergeById(activities, pendingRemoteData.activities);
+      const mergedC = mergeById(contacts, pendingRemoteData.contacts);
+      syncChoiceModal.classList.remove('open');
+      applySyncedData(mergedA, mergedC, false);
+      await saveToDrive();
+      pendingRemoteData = null;
+    });
+
+    document.getElementById('syncUseRemoteBtn').addEventListener('click', () => {
+      if (!pendingRemoteData) return;
+      syncChoiceModal.classList.remove('open');
+      pendingSync = false;
+      localStorage.setItem('jw_pending_sync', 'false');
+      applySyncedData(pendingRemoteData.activities, pendingRemoteData.contacts, false);
+      if (pendingRemoteData.updatedAt) {
+        localUpdatedAt = pendingRemoteData.updatedAt;
+        localStorage.setItem('jw_local_updated_at', localUpdatedAt);
+      }
+      setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
+      updateSyncPill();
+      pendingRemoteData = null;
+    });
+
+    document.getElementById('syncUseLocalBtn').addEventListener('click', async () => {
+      syncChoiceModal.classList.remove('open');
+      await saveToDrive();
+      pendingRemoteData = null;
+    });
+
+    async function findDriveFile() {
+      const url = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent(`name='${DATA_FILENAME}'`)}&fields=files(id,name)`;
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } });
+      if (!res.ok) {
+        if (res.status === 401) { clearToken(); renderProfile(); }
+        const errBody = await res.text();
+        throw new Error(`Could not search Drive (${res.status}): ${errBody}`);
+      }
+      const data = await res.json();
+      return data.files && data.files.length > 0 ? data.files[0].id : null;
+    }
+
+    async function loadFromDrive() {
+      if (!isTokenValid()) { updateSyncPill(); return; }
+      try {
+        driveFileId = await findDriveFile();
+        if (!driveFileId) { await saveToDrive(); return; }
+
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`, {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        if (!res.ok) {
+          if (res.status === 401) { clearToken(); renderProfile(); }
+          throw new Error(`Could not download backup (${res.status}).`);
+        }
+
+        const remote = await res.json();
+        const remoteActivities = Array.isArray(remote.activities) ? remote.activities : [];
+        const remoteContacts = Array.isArray(remote.contacts) ? remote.contacts : [];
+        const hasLocal = activities.length > 0 || contacts.length > 0;
+        const hasRemote = remoteActivities.length > 0 || remoteContacts.length > 0;
+
+        if (!hasLocal && hasRemote) {
+          pendingSync = false;
+          localStorage.setItem('jw_pending_sync', 'false');
+          applySyncedData(remoteActivities, remoteContacts, false);
+          if (remote.updatedAt) {
+            localUpdatedAt = remote.updatedAt;
+            localStorage.setItem('jw_local_updated_at', localUpdatedAt);
+          }
+          setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
+          updateSyncPill();
+          return;
+        }
+        if (hasLocal && !hasRemote) { await saveToDrive(); return; }
+        if (dataSignature(activities, contacts) === dataSignature(remoteActivities, remoteContacts)) {
+          pendingSync = false;
+          localStorage.setItem('jw_pending_sync', 'false');
+          setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
+          updateSyncPill();
+          return;
+        }
+
+        pendingRemoteData = { activities: remoteActivities, contacts: remoteContacts, updatedAt: remote.updatedAt || null };
+        document.getElementById('localCompareSummary').innerHTML = formatShortSummary(activities, contacts, localUpdatedAt);
+        document.getElementById('remoteCompareSummary').innerHTML = formatShortSummary(remoteActivities, remoteContacts, remote.updatedAt);
+        syncChoiceModal.classList.add('open');
+      } catch (err) {
+        setStatus('Sync error: ' + err.message);
+        updateSyncPill();
+      }
+    }
+
+    async function saveToDrive() {
+      if (!isTokenValid()) { updateSyncPill(); return; }
+      try {
+        setStatus(t('statusSaving'));
+        if (!driveFileId) driveFileId = await findDriveFile();
+
+        const nowIso = new Date().toISOString();
+        const payload = JSON.stringify({ activities, contacts, updatedAt: nowIso });
+        const metadata = driveFileId ? { name: DATA_FILENAME } : { name: DATA_FILENAME, parents: ['appDataFolder'] };
+        const boundary = '-------jwfsrBoundary';
+        const body =
+          `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
+          `--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
+
+        const url = driveFileId
+          ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart`
+          : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+
+        const res = await fetch(url, {
+          method: driveFileId ? 'PATCH' : 'POST',
+          headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': `multipart/related; boundary=${boundary}` },
+          body
+        });
+        if (!res.ok) {
+          if (res.status === 401) { clearToken(); renderProfile(); }
+          throw new Error(`Upload failed (${res.status}).`);
+        }
+        const saved = await res.json();
+        driveFileId = saved.id;
+        pendingSync = false;
+        localUpdatedAt = nowIso;
+        localStorage.setItem('jw_pending_sync', 'false');
+        localStorage.setItem('jw_local_updated_at', localUpdatedAt);
+        setStatus(`${t('statusBackedUp')} (${new Date().toLocaleTimeString()}).`);
+        updateSyncPill();
+      } catch (err) {
+        setStatus('Backup error: ' + err.message);
+        updateSyncPill();
+      }
+    }
+
+    // --- SERVICE YEAR & DATE HELPERS ---
+    document.getElementById('date').valueAsDate = new Date();
+
+    function getServiceYear(dateObj) {
+      const year = dateObj.getFullYear();
+      const month = dateObj.getMonth();
+      return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
+    }
+
+    function getServiceYearMonthsElapsed(dateObj) {
+      const month = dateObj.getMonth();
+      return month >= 8 ? (month - 8 + 1) : (month + 5);
+    }
+
+    function parseLocalDate(dateStr) {
+      const parts = String(dateStr || '').split('-');
+      if (parts.length !== 3) return new Date(dateStr);
+      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    }
+
+    // --- MAP & CALENDAR HELPERS ---
+    function getGoogleCalendarUrl(title, details, location) {
+      let url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details || '')}`;
+      if (location) url += `&location=${encodeURIComponent(location)}`;
+      return url;
+    }
+
+    function escapeIcs(text) {
+      return String(text || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    }
+
+    function formatIcsDate(dateObj) {
+      return dateObj.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    }
+
+    function downloadIcsFile(contactId) {
+      const c = contacts.find(item => String(item.id) === String(contactId));
+      if (!c) return;
+      const typeLabel = c.type === 'Bible Study' ? t('bsOption') : t('rvOption');
+      const start = new Date();
+      start.setDate(start.getDate() + 1);
+      start.setHours(10, 0, 0, 0);
+      const end = new Date(start.getTime() + 60 * 60 * 1000);
+
+      const icsLines = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JW Field Assistant//EN',
+        'BEGIN:VEVENT',
+        `UID:${c.id}-${Date.now()}@jwfsr`,
+        `DTSTAMP:${formatIcsDate(new Date())}`,
+        `DTSTART:${formatIcsDate(start)}`,
+        `DTEND:${formatIcsDate(end)}`,
+        `SUMMARY:${escapeIcs(`${typeLabel}: ${c.name}`)}`,
+        c.address ? `LOCATION:${escapeIcs(c.address)}` : '',
+        c.notes ? `DESCRIPTION:${escapeIcs(c.notes)}` : '',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].filter(Boolean).join('\r\n');
+
+      const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${c.name.replace(/[^a-z0-9]/gi, '_') || 'visit'}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function buildMapLinksHtml(address) {
+      if (!address) return '';
+      const q = encodeURIComponent(address);
+      const links = [];
+      if (mapPref === 'both' || mapPref === 'google') {
+        links.push(`<a class="action-link" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${t('openGoogleMaps')}</a>`);
+      }
+      if (mapPref === 'both' || mapPref === 'apple') {
+        links.push(`<a class="action-link" href="https://maps.apple.com/?q=${q}" target="_blank" rel="noopener">${t('openAppleMaps')}</a>`);
+      }
+      return links.join('');
+    }
+
+    function buildCalendarLinksHtml(c, typeLabel) {
+      const calUrl = getGoogleCalendarUrl(`${typeLabel}: ${c.name}`, c.notes, c.address);
+      const links = [];
+      if (calPref === 'both' || calPref === 'google') {
+        links.push(`<a class="action-link" href="${calUrl}" target="_blank" rel="noopener">${t('addGoogleCal')}</a>`);
+      }
+      if (calPref === 'both' || calPref === 'apple') {
+        links.push(`<button type="button" class="action-link" data-ics-id="${escapeHtml(c.id)}">${t('addAppleCal')}</button>`);
+      }
+      return links.join('');
+    }
+
+    // --- INTERACTIVE MAP (LEAFLET + OPENSTREETMAP) ---
+    function initServiceMap() {
+      if (!window.L) {
+        document.getElementById('mapStatus').innerText = t('mapOffline');
+        return;
+      }
+      if (!mapInstance) {
+        mapInstance = L.map('serviceMap').setView([36.5214, -86.0267], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(mapInstance);
+        contactLayer = L.layerGroup().addTo(mapInstance);
+      }
+    }
+
+    function locateUserOnMap() {
+      initServiceMap();
+      if (!mapInstance || !navigator.geolocation) {
+        document.getElementById('mapStatus').innerText = t('mapGeoDenied');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const latlng = [pos.coords.latitude, pos.coords.longitude];
+          if (userMarker) mapInstance.removeLayer(userMarker);
+          userMarker = L.circleMarker(latlng, {
+            radius: 9,
+            fillColor: '#0ea5e9',
+            color: '#ffffff',
+            weight: 3,
+            opacity: 1,
+            fillOpacity: 1
+          }).addTo(mapInstance).bindPopup(`<strong>${t('mapYouAreHere')}</strong>`).openPopup();
+          mapInstance.setView(latlng, 13);
+        },
+        () => {
+          document.getElementById('mapStatus').innerText = t('mapGeoDenied');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    async function geocodeAddress(address) {
+      const key = String(address || '').trim().toLowerCase();
+      if (!key) return null;
+      if (geocodeCache[key]) return geocodeCache[key];
+      if (!navigator.onLine) return null;
+
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(address)}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data && data.length > 0) {
+          const coords = { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+          geocodeCache[key] = coords;
+          localStorage.setItem('jw_geocode_cache', JSON.stringify(geocodeCache));
+          return coords;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function plotContactsOnMap() {
+      if (!mapInstance || !contactLayer) return;
+      const statusEl = document.getElementById('mapStatus');
+      contactLayer.clearLayers();
+
+      const withAddress = contacts.filter(c => c.address && c.address.trim());
+      if (withAddress.length === 0) {
+        statusEl.innerText = t('mapNoAddresses');
+        return;
+      }
+
+      statusEl.innerText = t('mapLoading');
+      const bounds = [];
+      let plotted = 0;
+
+      for (const c of withAddress) {
+        const coords = await geocodeAddress(c.address);
+        if (!coords) continue;
+        const isStudy = c.type === 'Bible Study';
+        const color = isStudy ? '#6b21a8' : '#1d4ed8';
+        const typeLabel = isStudy ? t('bsOption') : t('rvOption');
+        const q = encodeURIComponent(c.address);
+        const dirUrl = mapPref === 'apple'
+          ? `https://maps.apple.com/?q=${q}`
+          : `https://www.google.com/maps/search/?api=1&query=${q}`;
+
+        L.circleMarker([coords.lat, coords.lon], {
+          radius: 9,
+          fillColor: color,
+          color: '#ffffff',
+          weight: 2.5,
+          opacity: 1,
+          fillOpacity: 0.95
+        })
+          .addTo(contactLayer)
+          .bindPopup(
+            `<strong>${escapeHtml(c.name)}</strong><br>` +
+            `<small>${escapeHtml(typeLabel)}</small><br>` +
+            `${escapeHtml(c.address)}<br>` +
+            (c.notes ? `<em>${escapeHtml(c.notes)}</em><br>` : '') +
+            `<a href="${dirUrl}" target="_blank" rel="noopener">${t('mapDirections')}</a>`
+          );
+
+        bounds.push([coords.lat, coords.lon]);
+        plotted++;
+      }
+
+      if (bounds.length > 0 && !userMarker) {
+        mapInstance.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+      }
+      statusEl.innerText = t('mapReady').replace('{n}', plotted);
+    }
+
+    document.getElementById('locateMeBtn').addEventListener('click', locateUserOnMap);
+    document.getElementById('refreshPinsBtn').addEventListener('click', plotContactsOnMap);
+
+    // --- ACTIVITY FORM ---
+    function resetActivityForm() {
+      editingActivityId = null;
+      document.getElementById('activityForm').reset();
+      document.getElementById('date').valueAsDate = new Date();
+      syncFormLabels();
+    }
+
+    document.getElementById('cancelActivityEditBtn').addEventListener('click', resetActivityForm);
+
+    document.getElementById('activityForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const entryData = {
+        date: document.getElementById('date').value,
+        hours: parseInt(document.getElementById('hours').value, 10) || 0,
+        minutes: parseInt(document.getElementById('minutes').value, 10) || 0,
+        notes: document.getElementById('notes').value.trim()
+      };
+
+      if (editingActivityId !== null) {
+        const idx = activities.findIndex(a => String(a.id) === String(editingActivityId));
+        if (idx !== -1) activities[idx] = { ...activities[idx], ...entryData };
+      } else {
+        activities.push({ id: Date.now(), ...entryData });
+      }
+
+      saveLocal(true);
+      resetActivityForm();
+      updateTotals();
+      renderActivityMonthOptions();
+      renderActivities();
+      if (isTokenValid() && navigator.onLine) await saveToDrive();
+    });
+
+    document.getElementById('activityList').addEventListener('click', async (e) => {
+      const editBtn = e.target.closest('[data-edit-activity]');
+      if (editBtn) {
+        const id = editBtn.getAttribute('data-edit-activity');
+        const entry = activities.find(a => String(a.id) === String(id));
+        if (!entry) return;
+        editingActivityId = entry.id;
+        document.getElementById('date').value = entry.date || '';
+        document.getElementById('hours').value = entry.hours || 0;
+        document.getElementById('minutes').value = entry.minutes || 0;
+        document.getElementById('notes').value = entry.notes || '';
+        syncFormLabels();
+        activityLogModal.classList.remove('open');
+        switchTab('activity');
+        return;
+      }
+
+      const deleteBtn = e.target.closest('[data-delete-activity]');
+      if (deleteBtn) {
+        if (!confirm(t('confirmDeleteActivity'))) return;
+        const id = deleteBtn.getAttribute('data-delete-activity');
+        activities = activities.filter(a => String(a.id) !== String(id));
+        if (String(editingActivityId) === String(id)) resetActivityForm();
+        saveLocal(true);
+        updateTotals();
+        renderActivityMonthOptions();
+        renderActivities();
+        if (isTokenValid() && navigator.onLine) await saveToDrive();
+      }
+    });
+
+    // --- CONTACT FORM ---
+    function resetContactForm() {
+      editingContactId = null;
+      document.getElementById('contactForm').reset();
+      syncFormLabels();
+    }
+
+    document.getElementById('cancelContactEditBtn').addEventListener('click', resetContactForm);
+
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const contactData = {
+        name: document.getElementById('cName').value.trim(),
+        phone: document.getElementById('cPhone').value.trim(),
+        type: document.getElementById('cType').value,
+        city: document.getElementById('cCity').value.trim(),
+        address: document.getElementById('cAddress').value.trim(),
+        notes: document.getElementById('cNotes').value.trim()
+      };
+
+      if (editingContactId !== null) {
+        const idx = contacts.findIndex(c => String(c.id) === String(editingContactId));
+        if (idx !== -1) contacts[idx] = { ...contacts[idx], ...contactData };
+      } else {
+        contacts.push({ id: Date.now(), ...contactData });
+      }
+
+      saveLocal(true);
+      resetContactForm();
+      renderCityFilterOptions();
+      renderContacts();
+      if (isTokenValid() && navigator.onLine) await saveToDrive();
+    });
+
+    document.getElementById('contactList').addEventListener('click', async (e) => {
+      const icsBtn = e.target.closest('[data-ics-id]');
+      if (icsBtn) { downloadIcsFile(icsBtn.getAttribute('data-ics-id')); return; }
+
+      const editBtn = e.target.closest('[data-edit-contact]');
+      if (editBtn) {
+        const id = editBtn.getAttribute('data-edit-contact');
+        const c = contacts.find(item => String(item.id) === String(id));
+        if (!c) return;
+        editingContactId = c.id;
+        document.getElementById('cName').value = c.name || '';
+        document.getElementById('cPhone').value = c.phone || '';
+        document.getElementById('cType').value = c.type || 'Return Visit';
+        document.getElementById('cCity').value = c.city || '';
+        document.getElementById('cAddress').value = c.address || '';
+        document.getElementById('cNotes').value = c.notes || '';
+        syncFormLabels();
+        contactsModal.classList.remove('open');
+        switchTab('contacts');
+        return;
+      }
+
+      const deleteBtn = e.target.closest('[data-delete-contact]');
+      if (deleteBtn) {
+        if (!confirm(t('confirmDeleteContact'))) return;
+        const id = deleteBtn.getAttribute('data-delete-contact');
+        contacts = contacts.filter(item => String(item.id) !== String(id));
+        if (String(editingContactId) === String(id)) resetContactForm();
+        saveLocal(true);
+        renderCityFilterOptions();
+        renderContacts();
+        if (isTokenValid() && navigator.onLine) await saveToDrive();
+      }
+    });
+
+    // --- RENDERERS ---
+    function renderActivityMonthOptions() {
+      const select = document.getElementById('activityMonthSelect');
+      const monthSet = new Set([getCurrentMonthKey()]);
+      activities.forEach(a => {
+        if (a.date && a.date.length >= 7) monthSet.add(a.date.slice(0, 7));
+      });
+      const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+      if (!selectedActivityMonth || !months.includes(selectedActivityMonth)) {
+        selectedActivityMonth = getCurrentMonthKey();
+      }
+      select.innerHTML = months.map(key => {
+        const sel = key === selectedActivityMonth ? 'selected' : '';
+        return `<option value="${key}" ${sel}>${escapeHtml(formatMonthKeyLabel(key))}</option>`;
+      }).join('');
+    }
+
+    function renderActivities() {
+      const list = document.getElementById('activityList');
+      list.innerHTML = '';
+      const monthKey = selectedActivityMonth || getCurrentMonthKey();
+      const filtered = activities
+        .filter(a => String(a.date || '').slice(0, 7) === monthKey)
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+      let totalMins = 0;
+      filtered.forEach(a => {
+        totalMins += ((parseInt(a.hours, 10) || 0) * 60) + (parseInt(a.minutes, 10) || 0);
+      });
+      document.getElementById('selectedMonthTotal').innerText = formatMinutes(totalMins);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="status">${t('noActivitiesMonth')}</p>`;
+        return;
+      }
+
+      filtered.forEach(a => {
+        const hrs = parseInt(a.hours, 10) || 0;
+        const mins = parseInt(a.minutes, 10) || 0;
+        list.innerHTML += `
+          <div class="list-item">
+            <div class="item-header">
+              <strong>${escapeHtml(a.date)}</strong>
+              <span>${hrs} ${t('hrsLabel')} ${mins} ${t('minsLabel')}</span>
+            </div>
+            ${a.notes ? `<p class="note-text">${escapeHtml(a.notes)}</p>` : ''}
+            <div class="small-btn-row">
+              <button type="button" class="small-btn" data-edit-activity="${escapeHtml(a.id)}">${t('editBtn')}</button>
+              <button type="button" class="small-btn delete-btn" data-delete-activity="${escapeHtml(a.id)}">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function renderCityFilterOptions() {
+      const select = document.getElementById('cityFilterSelect');
+      if (!select) return;
+
+      const citySet = new Set();
+      contacts.forEach(c => {
+        citySet.add(extractCity(c) || t('otherCityLabel'));
+      });
+
+      const sortedCities = Array.from(citySet).sort((a, b) => {
+        if (a === t('otherCityLabel')) return 1;
+        if (b === t('otherCityLabel')) return -1;
+        return a.localeCompare(b);
+      });
+
+      if (selectedCityFilter !== 'all' && !sortedCities.includes(selectedCityFilter)) {
+        selectedCityFilter = 'all';
+      }
+
+      select.innerHTML =
+        `<option value="all">${escapeHtml(t('allCitiesOption'))} (${contacts.length})</option>` +
+        sortedCities.map(city => {
+          const sel = city === selectedCityFilter ? 'selected' : '';
+          return `<option value="${escapeHtml(city)}" ${sel}>${escapeHtml(city)}</option>`;
+        }).join('');
+    }
+
+    function renderContacts() {
+      const list = document.getElementById('contactList');
+      list.innerHTML = '';
+      if (contacts.length === 0) {
+        list.innerHTML = `<p class="status">${t('noContacts')}</p>`;
+        return;
+      }
+
+      const visibleContacts = selectedCityFilter === 'all'
+        ? contacts
+        : contacts.filter(c => (extractCity(c) || t('otherCityLabel')) === selectedCityFilter);
+
+      const groups = new Map();
+      visibleContacts.forEach(c => {
+        const city = extractCity(c) || t('otherCityLabel');
+        if (!groups.has(city)) groups.set(city, []);
+        groups.get(city).push(c);
+      });
+
+      const sortedCities = Array.from(groups.keys()).sort((a, b) => {
+        if (a === t('otherCityLabel')) return 1;
+        if (b === t('otherCityLabel')) return -1;
+        return a.localeCompare(b);
+      });
+
+      sortedCities.forEach(city => {
+        const items = groups.get(city).sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        list.innerHTML += `
+          <div class="city-group-header">
+            <span>🏙️ ${escapeHtml(city)}</span>
+            <span>${items.length}</span>
+          </div>
+        `;
+        items.forEach(c => {
+          const typeLabel = c.type === 'Bible Study' ? t('bsOption') : t('rvOption');
+          list.innerHTML += `
+            <div class="list-item">
+              <strong>${escapeHtml(c.name)}</strong> (${escapeHtml(typeLabel)})
+              ${c.address ? `<p class="address-text">${escapeHtml(c.address)}</p>` : ''}
+              ${c.notes ? `<p class="note-text">${escapeHtml(c.notes)}</p>` : ''}
+              <div class="item-actions">
+                ${c.phone ? `<a class="action-link" href="tel:${escapeHtml(c.phone)}">📞 ${escapeHtml(c.phone)}</a>` : ''}
+                ${buildMapLinksHtml(c.address)}
+                ${buildCalendarLinksHtml(c, typeLabel)}
+              </div>
+              <div class="small-btn-row">
+                <button type="button" class="small-btn" data-edit-contact="${escapeHtml(c.id)}">${t('editBtn')}</button>
+                <button type="button" class="small-btn delete-btn" data-delete-contact="${escapeHtml(c.id)}">${t('deleteBtn')}</button>
+              </div>
+            </div>
+          `;
+        });
+      });
+    }
+
+    // --- SEMI-CIRCULAR GAUGE RENDERER ---
+    function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly) {
+      if (targetMins <= 0) {
+        fillEl.style.strokeDashoffset = GAUGE_ARC_LEN;
+        fillEl.style.stroke = 'var(--status-neutral)';
+        pctEl.innerText = '';
+        badgeEl.innerHTML = '';
+        return;
+      }
+
+      const ratio = actualMins / targetMins;
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const offset = GAUGE_ARC_LEN * (1 - clamped);
+      fillEl.style.strokeDashoffset = offset;
+      pctEl.innerText = `${Math.round(ratio * 100)}%`;
+
+      const diffMins = actualMins - targetMins;
+      if (diffMins > 0) {
+        fillEl.style.stroke = 'var(--status-purple)';
+        badgeEl.innerHTML = `<span class="status-badge status-purple">+${formatMinutes(diffMins)} ${t('aheadLabel')}</span>`;
+      } else if (diffMins === 0) {
+        fillEl.style.stroke = 'var(--status-green)';
+        badgeEl.innerHTML = `<span class="status-badge status-green">${t('onTargetLabel')}</span>`;
+      } else if (isMonthly) {
+        fillEl.style.stroke = 'var(--status-neutral)';
+        badgeEl.innerHTML = `<span class="status-badge status-neutral">${formatMinutes(diffMins)} ${t('remainingLabel')}</span>`;
+      } else {
+        fillEl.style.stroke = 'var(--status-red)';
+        badgeEl.innerHTML = `<span class="status-badge status-red">-${formatMinutes(diffMins)} ${t('behindLabel')}</span>`;
+      }
+    }
+
+    function updateTotals() {
+      const now = new Date();
+      const currentSY = getServiceYear(now);
+      const monthsIn = getServiceYearMonthsElapsed(now);
+      const currentMonth = now.getMonth();
+      const currentYear = now.getFullYear();
+
+      document.getElementById('syLabel').innerText = currentSY;
+      document.getElementById('syMonthProgress').innerText = ` · ${t('monthsInLabel').replace('{n}', monthsIn)}`;
+
+      const monthName = now.toLocaleString(currentLang === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' });
+      document.getElementById('monthBoxLabel').innerText = `🗓️ ${monthName}`;
+
+      let ytdMins = 0;
+      let monthMins = 0;
+      let monthEntries = 0;
+
+      activities.forEach(a => {
+        const d = parseLocalDate(a.date);
+        const mins = ((parseInt(a.hours, 10) || 0) * 60) + (parseInt(a.minutes, 10) || 0);
+        if (getServiceYear(d) === currentSY) ytdMins += mins;
+        if (d.getFullYear() === currentYear && d.getMonth() === currentMonth) {
+          monthMins += mins;
+          monthEntries++;
+        }
+      });
+
+      document.getElementById('ytdActual').innerText = formatMinutes(ytdMins);
+      document.getElementById('monthActual').innerText = formatMinutes(monthMins);
+
+      const entryWord = monthEntries === 1 ? t('entrySingleLabel') : t('entriesLabel');
+      document.getElementById('monthEntriesLine').innerText = `${monthEntries} ${entryWord}`;
+
+      const cfg = ROLE_CONFIG[serviceRole] || ROLE_CONFIG.regular;
+      const ytdFill = document.getElementById('ytdGaugeFill');
+      const monthFill = document.getElementById('monthGaugeFill');
+
+      if (cfg.annualHours > 0) {
+        document.getElementById('ytdTargetLine').innerText = `${t('ytdTargetPrefix')} ${monthsIn * cfg.monthlyHours} ${t('hrsLabel')}`;
+        document.getElementById('annualQuotaLine').innerText = `${t('annualQuotaPrefix')} ${cfg.annualHours} ${t('hrsLabel')}`;
+        document.getElementById('monthTargetLine').innerText = `${t('monthlyTargetPrefix')} ${cfg.monthlyHours} ${t('hrsLabel')}`;
+
+        setGauge(ytdFill, document.getElementById('ytdPctLabel'), document.getElementById('ytdVarianceBadge'), ytdMins, monthsIn * cfg.monthlyHours * 60, false);
+        setGauge(monthFill, document.getElementById('monthPctLabel'), document.getElementById('monthVarianceBadge'), monthMins, cfg.monthlyHours * 60, true);
+      } else {
+        document.getElementById('ytdTargetLine').innerText = t('noQuotaNote');
+        document.getElementById('annualQuotaLine').innerText = '';
+        document.getElementById('monthTargetLine').innerText = t('noQuotaNote');
+        setGauge(ytdFill, document.getElementById('ytdPctLabel'), document.getElementById('ytdVarianceBadge'), 0, 0, false);
+        setGauge(monthFill, document.getElementById('monthPctLabel'), document.getElementById('monthVarianceBadge'), 0, 0, true);
+      }
+    }
+
+    // --- INITIAL LOAD ---
+    window.addEventListener('load', async () => {
+      ensureIds();
+      applyTheme(currentTheme);
+      applyRole(serviceRole);
+      applyLanguage(currentLang);
+      startTimerLoop();
+      initGoogleAuth();
+      updateSyncPill();
+
+      if (isTokenValid() && navigator.onLine) {
+        setStatus(t('statusSyncing'));
+        await loadFromDrive();
+      } else {
+        setStatus(t('statusLocal'));
+      }
+    });
+  </script>
+</body>
+</html>
