@@ -245,60 +245,71 @@
        ============================================================ */
     .app-header {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      margin-bottom: 1rem;
       gap: 0.65rem;
+      margin-bottom: 1.15rem;
     }
 
-    .brand {
-      display: flex;
+    .header-top {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
       align-items: center;
-      gap: 0.68rem;
-      min-width: 0;
+      gap: 0.6rem;
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--logo-grad);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      overflow: hidden;
+      padding: 0;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);
     }
-    [data-theme="dark"] .brand-logo {
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.26);
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .brand-text { min-width: 0; }
+    .brand-text {
+      text-align: center;
+      min-width: 0;
+    }
     .brand-title {
       margin: 0;
-      font-size: 1.08rem;
-      font-weight: 750;
-      letter-spacing: -0.02em;
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-top: 0.1rem;
+      margin-top: 0.15rem;
+    }
+
+    .header-spacer {
+      width: 48px;
+      height: 48px;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.42rem;
-      flex-shrink: 0;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    @media (max-width: 440px) {
+      .brand-title { font-size: 1.24rem; }
+      .header-top { grid-template-columns: 44px 1fr 44px; }
+      .brand-logo, .header-spacer { width: 44px; height: 44px; }
     }
 
     .sync-pill {
@@ -557,9 +568,9 @@
     .gauge-wrap {
       position: relative;
       width: 100%;
-      max-width: 230px;
-      height: 126px;
-      margin: 0 auto 0.35rem;
+      max-width: 215px;
+      height: 158px;
+      margin: 0 auto 0.1rem;
     }
     .gauge-svg {
       width: 100%;
@@ -585,25 +596,26 @@
       stroke: var(--primary);
       stroke-width: 13;
       stroke-linecap: round;
-      stroke-dasharray: 289.03;
-      stroke-dashoffset: 289.03;
+      stroke-dasharray: 351.86;
+      stroke-dashoffset: 351.86;
       filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.12));
       transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
     }
     [data-theme="dark"] .gauge-fill {
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.28));
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.25));
     }
 
     .gauge-center {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 8px;
-      text-align: center;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 0.4rem;
       pointer-events: none;
     }
     .gauge-pct {
-      font-size: 1.75rem;
+      font-size: 1.9rem;
       font-weight: 500;
       line-height: 1;
       letter-spacing: -0.02em;
@@ -617,7 +629,7 @@
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
       color: var(--text);
-      margin: 0.15rem 0 0.45rem;
+      margin: 0.15rem 0 0.5rem;
     }
 
     .gauge-meta-group {
@@ -1334,22 +1346,15 @@
 
     <!-- APP HEADER -->
     <header class="app-header">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true" style="overflow:hidden; padding:0;">
-  <img src="./FSC1.jpeg" alt="FSC logo" style="width:100%; height:100%; object-fit:cover; display:block;">
-</div>
-          <!-- Bespoke FSC Hourglass-Compass Vector Mark -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 3h12"/>
-            <path d="M6 21h12"/>
-            <path d="M7 3v4.2a5 5 0 0 0 1.46 3.54L12 14.3l3.54-3.56A5 5 0 0 0 17 7.2V3"/>
-            <path d="M7 21v-3.8a5 5 0 0 1 1.46-3.54L12 10.1l3.54 3.56A5 5 0 0 1 17 17.2V21"/>
-          </svg>
+      <div class="header-top">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="./FSC1.jpeg" alt="FSC logo">
         </div>
         <div class="brand-text">
           <h1 class="brand-title" id="appBrandTitle">Field Service Companion</h1>
           <div class="brand-sub" id="appBrandSub">FSC</div>
         </div>
+        <div class="header-spacer" aria-hidden="true"></div>
       </div>
 
       <div class="header-actions">
@@ -1395,11 +1400,12 @@
               <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
               <span data-i18n="ytdBoxLabel">Year-to-Date (YTD)</span>
             </div>
+            <!-- YTD -->
             <div class="gauge-wrap">
-              <svg class="gauge-svg" viewBox="0 0 240 132" aria-label="YTD progress meter">
-                <path class="gauge-halo" d="M 16 118 A 104 104 0 0 1 224 118" />
-                <path class="gauge-track" d="M 28 118 A 92 92 0 0 1 212 118" />
-                <path class="gauge-fill" id="ytdGaugeFill" d="M 28 118 A 92 92 0 0 1 212 118" />
+              <svg class="gauge-svg" viewBox="0 0 240 176" aria-label="YTD progress meter">
+                <path class="gauge-halo" d="M 36.86 163 A 96 96 0 1 1 203.14 163" />
+                <path class="gauge-track" d="M 47.25 157 A 84 84 0 1 1 192.75 157" />
+                <path class="gauge-fill" id="ytdGaugeFill" d="M 47.25 157 A 84 84 0 1 1 192.75 157" />
               </svg>
               <div class="gauge-center">
                 <div class="gauge-pct" id="ytdPctLabel">0%</div>
@@ -1420,11 +1426,12 @@
               <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
               <span id="monthBoxLabel">This Month</span>
             </div>
+            <!-- Monthly -->
             <div class="gauge-wrap">
-              <svg class="gauge-svg" viewBox="0 0 240 132" aria-label="Monthly progress meter">
-                <path class="gauge-halo" d="M 16 118 A 104 104 0 0 1 224 118" />
-                <path class="gauge-track" d="M 28 118 A 92 92 0 0 1 212 118" />
-                <path class="gauge-fill" id="monthGaugeFill" d="M 28 118 A 92 92 0 0 1 212 118" />
+              <svg class="gauge-svg" viewBox="0 0 240 176" aria-label="Monthly progress meter">
+                <path class="gauge-halo" d="M 36.86 163 A 96 96 0 1 1 203.14 163" />
+                <path class="gauge-track" d="M 47.25 157 A 84 84 0 1 1 192.75 157" />
+                <path class="gauge-fill" id="monthGaugeFill" d="M 47.25 157 A 84 84 0 1 1 192.75 157" />
               </svg>
               <div class="gauge-center">
                 <div class="gauge-pct" id="monthPctLabel">0%</div>
@@ -1786,18 +1793,18 @@
       <label data-i18n="previewLabel">Report Preview</label>
       <div class="report-preview" id="hgPreviewText"></div>
 
-      <button type="button" id="copyOpenHgBtn" class="primary-grad">
-        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
-        <span data-i18n="copyOpenHgBtn">Copy Report &amp; Open Hourglass</span>
+      <button type="button" id="copyOnlyHgBtn" class="primary-grad">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span data-i18n="copyReportBtn">Copy Report for Hourglass</span>
       </button>
       <div class="row-tight">
         <button type="button" id="shareHgBtn" class="outline-btn">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
           <span data-i18n="shareBtn">Share</span>
         </button>
-        <button type="button" id="copyOnlyHgBtn" class="outline-btn">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span data-i18n="copyTextBtn">Copy Text</span>
+        <button type="button" id="copyOpenHgBtn" class="outline-btn" style="display:none;">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+          <span data-i18n="openHgAppBtn">Open App</span>
         </button>
       </div>
       <p class="status" id="reportFeedback"></p>
@@ -1930,8 +1937,8 @@
         <option value="apple" data-i18n="appleCalOption">Apple Calendar</option>
       </select>
 
-      <label for="hgUrlInput" data-i18n="hgUrlLabel">Hourglass Web URL</label>
-      <input type="url" id="hgUrlInput" placeholder="https://app.hourglass-app.com">
+      <label for="hgUrlInput" data-i18n="hgUrlLabel">Hourglass App Shortcut URL (Optional)</label>
+      <input type="url" id="hgUrlInput" placeholder="e.g. shortcuts://run-shortcut?name=Open%20Hourglass">
     </div>
   </div>
 
@@ -1943,8 +1950,8 @@
     const CLIENT_ID = '617567965267-cn7if1e93pa15bsjl0e6r8fhde1qjo86.apps.googleusercontent.com';
     const SCOPES = 'https://www.googleapis.com/auth/drive.appdata openid email profile';
     const DATA_FILENAME = 'jw_service_data.json';
-    const GAUGE_ARC_LEN = 289.03;
-    const DEFAULT_HG_URL = 'https://app.hourglass-app.com';
+    const GAUGE_ARC_LEN = 351.86;
+    const DEFAULT_HG_URL = '';
 
     const ROLE_CONFIG = {
       regular: { annualHours: 600, monthlyHours: 50 },
@@ -2385,7 +2392,7 @@
     let serviceRole = localStorage.getItem('jw_service_role') || 'regular';
     let mapPref = localStorage.getItem('jw_map_pref') || 'both';
     let calPref = localStorage.getItem('jw_cal_pref') || 'both';
-    let hgUrl = localStorage.getItem('jw_hg_url') || DEFAULT_HG_URL;
+    let hgUrl = localStorage.getItem('jw_hg_url') || '';
     let userProfile = JSON.parse(localStorage.getItem('jw_user_profile') || 'null');
     let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
     let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
@@ -2687,7 +2694,13 @@
       const val = e.target.value.trim();
       hgUrl = val || DEFAULT_HG_URL;
       localStorage.setItem('jw_hg_url', hgUrl);
+      syncOpenHgButton();
     });
+
+    function syncOpenHgButton() {
+      const btn = document.getElementById('copyOpenHgBtn');
+      if (btn) btn.style.display = hgUrl.trim() ? 'inline-flex' : 'none';
+    }
 
     // --- MODALS ---
     const settingsModal = document.getElementById('settingsModal');
@@ -4069,7 +4082,7 @@
     }
 
     // --- SEMI-CIRCULAR GAUGES & HOME TOTALS ---
-function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, displayGoalMins = targetMins) {
+function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, displayGoalMins = targetMins, graceTargetMins = targetMins) {
       if (targetMins <= 0 || displayGoalMins <= 0) {
         fillEl.style.strokeDashoffset = GAUGE_ARC_LEN;
         fillEl.style.stroke = 'var(--primary)';
@@ -4078,14 +4091,12 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
         return;
       }
 
-      // Arc fill & percentage use the main goal (annual for YTD, monthly for Monthly)
       const ratio = actualMins / displayGoalMins;
       const clamped = Math.max(0, Math.min(1, ratio));
       const offset = GAUGE_ARC_LEN * (1 - clamped);
       fillEl.style.strokeDashoffset = offset;
       pctEl.innerText = `${Math.round(ratio * 100)}%`;
 
-      // Color & badge stay driven by targetMins (YTD pace for YTD, monthly goal for Monthly)
       const diffMins = actualMins - targetMins;
       if (diffMins > 0) {
         fillEl.style.stroke = '#5b21b6';
@@ -4096,7 +4107,12 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
       } else if (isMonthly) {
         fillEl.style.stroke = 'var(--primary)';
         badgeEl.innerHTML = `<span class="status-badge status-neutral">${formatMinutes(diffMins)} ${t('remainingLabel')}</span>`;
+      } else if (actualMins >= graceTargetMins) {
+        // Still inside the current month — not behind on completed months yet
+        fillEl.style.stroke = 'var(--primary)';
+        badgeEl.innerHTML = `<span class="status-badge status-neutral">-${formatMinutes(Math.abs(diffMins))} ${t('remainingLabel')}</span>`;
       } else {
+        // Actually behind completed months
         fillEl.style.stroke = 'var(--status-red)';
         badgeEl.innerHTML = `<span class="status-badge status-red">-${formatMinutes(Math.abs(diffMins))} ${t('behindLabel')}</span>`;
       }
@@ -4146,11 +4162,12 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
       const ytdFill = document.getElementById('ytdGaugeFill');
       const monthFill = document.getElementById('monthGaugeFill');
 
-      if (cfg.annualHours > 0) {
+     if (cfg.annualHours > 0) {
         document.getElementById('ytdTargetLine').innerText = `${t('ytdTargetPrefix')} ${monthsIn * cfg.monthlyHours} ${t('hrsLabel')}`;
         document.getElementById('annualQuotaLine').innerText = `${t('annualQuotaPrefix')} ${cfg.annualHours} ${t('hrsLabel')}`;
         document.getElementById('monthTargetLine').innerText = `${t('monthlyTargetPrefix')} ${cfg.monthlyHours} ${t('hrsLabel')}`;
 
+        const completedMonths = Math.max(0, monthsIn - 1);
         setGauge(
           ytdFill,
           document.getElementById('ytdPctLabel'),
@@ -4158,7 +4175,8 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
           ytdTotalMins,
           monthsIn * cfg.monthlyHours * 60,
           false,
-          cfg.annualHours * 60
+          cfg.annualHours * 60,
+          completedMonths * cfg.monthlyHours * 60
         );
         setGauge(
           monthFill,
@@ -4196,6 +4214,7 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
       applySurface(currentSurface);
       applyRole(serviceRole);
       applyLanguage(currentLang);
+      syncOpenHgButton();
       startTimerLoop();
       initGoogleAuth();
       updateSyncPill();
