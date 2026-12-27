@@ -6,11 +6,11 @@
   "background_color": "#1e3a8a",
   "theme_color": "#1e3a8a",
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  {
+    "src": "./FSC1.jpeg",
+    "sizes": "512x512",
+    "type": "image/jpeg",
+    "purpose": "any maskable"
+  }
+]
 }
