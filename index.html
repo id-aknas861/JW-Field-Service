@@ -4081,7 +4081,7 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
       // Color & badge stay driven by targetMins (YTD pace for YTD, monthly goal for Monthly)
       const diffMins = actualMins - targetMins;
       if (diffMins > 0) {
-        fillEl.style.stroke = isMonthly ? 'var(--accent-study)' : '#5b21b6';
+        fillEl.style.stroke = '#5b21b6';
         badgeEl.innerHTML = `<span class="status-badge status-purple">+${formatMinutes(diffMins)} ${t('aheadLabel')}</span>`;
       } else if (diffMins === 0) {
         fillEl.style.stroke = 'var(--status-green)';
