@@ -4062,8 +4062,8 @@
     }
 
     // --- SEMI-CIRCULAR GAUGES & HOME TOTALS ---
-    function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly) {
-      if (targetMins <= 0) {
+function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, displayGoalMins = targetMins) {
+      if (targetMins <= 0 || displayGoalMins <= 0) {
         fillEl.style.strokeDashoffset = GAUGE_ARC_LEN;
         fillEl.style.stroke = 'var(--primary)';
         pctEl.innerText = '';
@@ -4071,15 +4071,17 @@
         return;
       }
 
-      const ratio = actualMins / targetMins;
+      // Arc fill & percentage use the main goal (annual for YTD, monthly for Monthly)
+      const ratio = actualMins / displayGoalMins;
       const clamped = Math.max(0, Math.min(1, ratio));
       const offset = GAUGE_ARC_LEN * (1 - clamped);
       fillEl.style.strokeDashoffset = offset;
       pctEl.innerText = `${Math.round(ratio * 100)}%`;
 
+      // Color & badge stay driven by targetMins (YTD pace for YTD, monthly goal for Monthly)
       const diffMins = actualMins - targetMins;
       if (diffMins > 0) {
-        fillEl.style.stroke = 'var(--accent-study)';
+        fillEl.style.stroke = isMonthly ? 'var(--accent-study)' : '#5b21b6';
         badgeEl.innerHTML = `<span class="status-badge status-purple">+${formatMinutes(diffMins)} ${t('aheadLabel')}</span>`;
       } else if (diffMins === 0) {
         fillEl.style.stroke = 'var(--status-green)';
@@ -4142,8 +4144,23 @@
         document.getElementById('annualQuotaLine').innerText = `${t('annualQuotaPrefix')} ${cfg.annualHours} ${t('hrsLabel')}`;
         document.getElementById('monthTargetLine').innerText = `${t('monthlyTargetPrefix')} ${cfg.monthlyHours} ${t('hrsLabel')}`;
 
-        setGauge(ytdFill, document.getElementById('ytdPctLabel'), document.getElementById('ytdVarianceBadge'), ytdTotalMins, monthsIn * cfg.monthlyHours * 60, false);
-        setGauge(monthFill, document.getElementById('monthPctLabel'), document.getElementById('monthVarianceBadge'), monthStats.totalMins, cfg.monthlyHours * 60, true);
+        setGauge(
+          ytdFill,
+          document.getElementById('ytdPctLabel'),
+          document.getElementById('ytdVarianceBadge'),
+          ytdTotalMins,
+          monthsIn * cfg.monthlyHours * 60,
+          false,
+          cfg.annualHours * 60
+        );
+        setGauge(
+          monthFill,
+          document.getElementById('monthPctLabel'),
+          document.getElementById('monthVarianceBadge'),
+          monthStats.totalMins,
+          cfg.monthlyHours * 60,
+          true
+        );
       } else {
         document.getElementById('ytdTargetLine').innerText = t('noQuotaNote');
         document.getElementById('annualQuotaLine').innerText = '';
