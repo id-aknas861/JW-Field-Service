@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Field Service Companion (FSC)</title>
 
+  <!-- Google Fonts: Inconsolata (closest match to Consolas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- PWA Manifest, Theme Color & App Icons -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ecfdf5" id="metaThemeColor">
-  <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="icon" type="image/jpeg" href="./FSC1.jpeg">
+  <link rel="apple-touch-icon" href="./FSC1.jpeg">
   <meta name="apple-mobile-web-app-title" content="FSC">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -192,7 +197,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: "Inconsolata", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
       margin: 0;
       min-height: 100vh;
       padding: calc(0.9rem + env(safe-area-inset-top)) 0.95rem calc(6.9rem + env(safe-area-inset-bottom));
@@ -599,18 +604,18 @@
     }
     .gauge-pct {
       font-size: 1.75rem;
-      font-weight: 820;
+      font-weight: 500;
       line-height: 1;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       color: var(--text);
     }
 
     .gauge-value {
       font-size: 1.2rem;
-      font-weight: 780;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       color: var(--text);
       margin: 0.15rem 0 0.45rem;
     }
@@ -1330,7 +1335,9 @@
     <!-- APP HEADER -->
     <header class="app-header">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
+        <div class="brand-logo" aria-hidden="true" style="overflow:hidden; padding:0;">
+  <img src="./FSC1.jpeg" alt="FSC logo" style="width:100%; height:100%; object-fit:cover; display:block;">
+</div>
           <!-- Bespoke FSC Hourglass-Compass Vector Mark -->
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 3h12"/>
