@@ -518,92 +518,129 @@
     .summary-meta { font-size: 0.86rem; color: var(--muted); }
     .summary-meta strong { color: var(--text); }
 
-    .summary-grid {
+.summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+      gap: 0.95rem;
     }
 
     .gauge-card {
       background: var(--surface);
       border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 1rem 0.9rem 0.95rem;
+      border-radius: 20px;
+      padding: 1.15rem 1rem 1.05rem;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .stat-label {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.73rem;
+      font-weight: 720;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--muted);
-      margin-bottom: 0.4rem;
-      display: flex;
+      margin-bottom: 0.55rem;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
+      gap: 0.36rem;
     }
 
     .gauge-wrap {
       position: relative;
-      width: 204px;
-      height: 112px;
-      margin: 0 auto 0.2rem;
+      width: 100%;
+      max-width: 230px;
+      height: 126px;
+      margin: 0 auto 0.35rem;
     }
-    .gauge-svg { width: 100%; height: 100%; overflow: visible; }
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .gauge-halo {
+      fill: none;
+      stroke: var(--gauge-track);
+      stroke-width: 2;
+      stroke-dasharray: 2 7;
+      stroke-linecap: round;
+      opacity: 0.75;
+    }
     .gauge-track {
       fill: none;
       stroke: var(--gauge-track);
-      stroke-width: 15;
+      stroke-width: 13;
       stroke-linecap: round;
     }
     .gauge-fill {
       fill: none;
       stroke: var(--primary);
-      stroke-width: 15;
+      stroke-width: 13;
       stroke-linecap: round;
-      stroke-dasharray: 251.33;
-      stroke-dashoffset: 251.33;
-      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+      stroke-dasharray: 289.03;
+      stroke-dashoffset: 289.03;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.12));
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
     }
+    [data-theme="dark"] .gauge-fill {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.28));
+    }
+
     .gauge-center {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 4px;
+      bottom: 8px;
       text-align: center;
+      pointer-events: none;
     }
+    .gauge-pct {
+      font-size: 1.75rem;
+      font-weight: 820;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
     .gauge-value {
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 780;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
-    }
-    .gauge-pct {
-      font-size: 0.76rem;
-      font-weight: 650;
-      color: var(--muted);
-      margin-top: 0.08rem;
+      color: var(--text);
+      margin: 0.15rem 0 0.45rem;
     }
 
-    .stat-sub { font-size: 0.82rem; color: var(--muted); margin: 0.16rem 0; }
+    .gauge-meta-group {
+      width: 100%;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .stat-sub { font-size: 0.8rem; color: var(--muted); margin: 0; }
     .stat-breakdown {
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 650;
       color: var(--text-secondary);
-      margin: 0.28rem 0 0;
+      margin: 0.15rem 0 0;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.28rem;
-      margin-top: 0.5rem;
-      padding: 0.24rem 0.66rem;
+      margin-top: 0.6rem;
+      padding: 0.28rem 0.72rem;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 680;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
     .status-neutral { color: var(--status-neutral); background: var(--status-neutral-bg); }
     .status-green { color: var(--status-green); background: var(--status-green-bg); }
@@ -1352,18 +1389,21 @@
               <span data-i18n="ytdBoxLabel">Year-to-Date (YTD)</span>
             </div>
             <div class="gauge-wrap">
-              <svg class="gauge-svg" viewBox="0 0 200 115" aria-label="YTD progress meter">
-                <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" />
-                <path class="gauge-fill" id="ytdGaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" />
+              <svg class="gauge-svg" viewBox="0 0 240 132" aria-label="YTD progress meter">
+                <path class="gauge-halo" d="M 16 118 A 104 104 0 0 1 224 118" />
+                <path class="gauge-track" d="M 28 118 A 92 92 0 0 1 212 118" />
+                <path class="gauge-fill" id="ytdGaugeFill" d="M 28 118 A 92 92 0 0 1 212 118" />
               </svg>
               <div class="gauge-center">
-                <div class="gauge-value" id="ytdActual">0 hrs 0 mins</div>
                 <div class="gauge-pct" id="ytdPctLabel">0%</div>
               </div>
             </div>
-            <p class="stat-sub" id="ytdTargetLine"></p>
-            <p class="stat-sub" id="annualQuotaLine"></p>
-            <p class="stat-breakdown" id="ytdBreakdownLine"></p>
+            <div class="gauge-value" id="ytdActual">0 hrs 0 mins</div>
+            <div class="gauge-meta-group">
+              <p class="stat-sub" id="ytdTargetLine"></p>
+              <p class="stat-sub" id="annualQuotaLine"></p>
+              <p class="stat-breakdown" id="ytdBreakdownLine"></p>
+            </div>
             <div id="ytdVarianceBadge"></div>
           </div>
 
@@ -1374,18 +1414,21 @@
               <span id="monthBoxLabel">This Month</span>
             </div>
             <div class="gauge-wrap">
-              <svg class="gauge-svg" viewBox="0 0 200 115" aria-label="Monthly progress meter">
-                <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" />
-                <path class="gauge-fill" id="monthGaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" />
+              <svg class="gauge-svg" viewBox="0 0 240 132" aria-label="Monthly progress meter">
+                <path class="gauge-halo" d="M 16 118 A 104 104 0 0 1 224 118" />
+                <path class="gauge-track" d="M 28 118 A 92 92 0 0 1 212 118" />
+                <path class="gauge-fill" id="monthGaugeFill" d="M 28 118 A 92 92 0 0 1 212 118" />
               </svg>
               <div class="gauge-center">
-                <div class="gauge-value" id="monthActual">0 hrs 0 mins</div>
                 <div class="gauge-pct" id="monthPctLabel">0%</div>
               </div>
             </div>
-            <p class="stat-sub" id="monthTargetLine"></p>
-            <p class="stat-sub" id="monthEntriesLine"></p>
-            <p class="stat-breakdown" id="monthBreakdownLine"></p>
+            <div class="gauge-value" id="monthActual">0 hrs 0 mins</div>
+            <div class="gauge-meta-group">
+              <p class="stat-sub" id="monthTargetLine"></p>
+              <p class="stat-sub" id="monthEntriesLine"></p>
+              <p class="stat-breakdown" id="monthBreakdownLine"></p>
+            </div>
             <div id="monthVarianceBadge"></div>
           </div>
         </div>
@@ -1893,7 +1936,7 @@
     const CLIENT_ID = '617567965267-cn7if1e93pa15bsjl0e6r8fhde1qjo86.apps.googleusercontent.com';
     const SCOPES = 'https://www.googleapis.com/auth/drive.appdata openid email profile';
     const DATA_FILENAME = 'jw_service_data.json';
-    const GAUGE_ARC_LEN = 251.33;
+    const GAUGE_ARC_LEN = 289.03;
     const DEFAULT_HG_URL = 'https://app.hourglass-app.com';
 
     const ROLE_CONFIG = {
