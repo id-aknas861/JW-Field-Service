@@ -26,8 +26,6 @@
   <!-- Google Identity Services (OAuth 2.0) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-
-
   <style>
     /* ============================================================
        DESIGN TOKENS: SPRING LIGHT & WINTER DARK + CLEAR / FROSTED
@@ -93,7 +91,6 @@
       --overlay: rgba(15, 41, 35, 0.34);
 
       --gauge-track: rgba(15, 76, 63, 0.10);
-      --logo-grad: linear-gradient(140deg, #10b981 0%, #0d9488 55%, #0ea5e9 100%);
       --map-filter: none;
     }
 
@@ -157,7 +154,6 @@
       --overlay: rgba(2, 6, 12, 0.64);
 
       --gauge-track: rgba(186, 230, 253, 0.12);
-      --logo-grad: linear-gradient(140deg, #38bdf8 0%, #3b82f6 55%, #14b8a6 100%);
       --map-filter: brightness(0.84) invert(1) contrast(0.92) hue-rotate(195deg) saturate(0.5);
     }
 
@@ -214,12 +210,6 @@
       transition: background-color 0.28s ease, color 0.22s ease;
     }
 
-    [data-surface="clear"] body {
-      background-image:
-        radial-gradient(at 10% 0%, var(--bg-ambient-1) 0px, transparent 60%),
-        radial-gradient(at 95% 0%, var(--bg-ambient-2) 0px, transparent 55%);
-    }
-
     /* SVG Icon Sizing */
     .icon {
       width: 18px;
@@ -234,7 +224,6 @@
       vertical-align: middle;
     }
     .icon-sm { width: 15px; height: 15px; }
-    .icon-lg { width: 22px; height: 22px; }
     .icon-fill { fill: currentColor; stroke: none; }
 
     .app-container {
@@ -309,20 +298,11 @@
       font-size: 0.74rem;
     }
 
-    @media (max-width: 440px) {
-      .brand-title { font-size: 1.18rem; }
-      .header-top { grid-template-columns: 44px 1fr auto; gap: 0.5rem; }
-      .brand-logo { width: 44px; height: 44px; }
-      .header-actions .icon-btn { padding: 0.42rem; }
-    }
-
     .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
-      font-size: 0.74rem;
       font-weight: 650;
-      padding: 0.42rem 0.72rem;
       border-radius: 999px;
       border: 1px solid var(--card-border);
       background: var(--card-bg);
@@ -350,14 +330,12 @@
     .icon-btn {
       width: auto;
       margin: 0;
-      padding: 0.46rem 0.72rem;
       background: var(--card-bg);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       color: var(--text);
       border: 1px solid var(--card-border);
       border-radius: 999px;
-      font-size: 0.82rem;
       font-weight: 650;
       display: inline-flex;
       align-items: center;
@@ -369,9 +347,11 @@
     .icon-btn:hover { background: var(--surface); }
 
     @media (max-width: 440px) {
-      .brand-title { font-size: 0.96rem; }
+      .brand-title { font-size: 1.18rem; }
+      .header-top { grid-template-columns: 44px 1fr auto; gap: 0.5rem; }
+      .brand-logo { width: 44px; height: 44px; }
       #settingsBtnLabel { display: none; }
-      .icon-btn { padding: 0.48rem; }
+      .header-actions .icon-btn { padding: 0.44rem; }
     }
 
     /* ============================================================
@@ -515,8 +495,6 @@
       border: 1px solid var(--border-subtle);
     }
     button.outline-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-    button.danger { background: var(--danger); color: #fff; }
-    button.danger:hover { background: var(--danger-hover); }
     button.ghost-danger {
       background: var(--status-red-bg);
       color: var(--status-red);
@@ -525,7 +503,7 @@
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
     /* ============================================================
-       HOME: SERVICE SUMMARY & SEMI-CIRCULAR GAUGES
+       HOME: SERVICE SUMMARY & 240° OPEN-BOTTOM GAUGES
        ============================================================ */
     .summary-top-row {
       display: flex;
@@ -538,7 +516,7 @@
     .summary-meta { font-size: 0.86rem; color: var(--muted); }
     .summary-meta strong { color: var(--text); }
 
-.summary-grid {
+    .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
       gap: 0.95rem;
@@ -667,7 +645,6 @@
     }
     .status-neutral { color: var(--status-neutral); background: var(--status-neutral-bg); }
     .status-green { color: var(--status-green); background: var(--status-green-bg); }
-    .status-amber { color: var(--status-amber); background: var(--status-amber-bg); }
     .status-red { color: var(--status-red); background: var(--status-red-bg); }
     .status-purple { color: var(--status-purple); background: var(--status-purple-bg); }
 
@@ -746,28 +723,14 @@
       opacity: 0.95;
     }
     .timer-btn-row { display: flex; gap: 0.55rem; }
-    .timer-btn-start {
-      background: #ffffff;
-      color: #0f766e;
-      margin-top: 0;
-    }
+    .timer-btn-start { background: #ffffff; color: #0f766e; margin-top: 0; }
     [data-theme="dark"] .timer-btn-start { color: #0369a1; }
     .timer-btn-start:hover { background: rgba(255, 255, 255, 0.92); }
-    .timer-btn-stop {
-      background: #e11d48;
-      color: #ffffff;
-      margin-top: 0;
-    }
+    .timer-btn-stop { background: #e11d48; color: #ffffff; margin-top: 0; }
     .timer-btn-stop:hover { background: #be123c; }
-    .timer-btn-cancel {
-      background: rgba(255, 255, 255, 0.20);
-      color: #ffffff;
-      margin-top: 0;
-      max-width: 112px;
-    }
+    .timer-btn-cancel { background: rgba(255, 255, 255, 0.20); color: #ffffff; margin-top: 0; max-width: 112px; }
     .timer-btn-cancel:hover { background: rgba(255, 255, 255, 0.30); }
 
-    /* Credited Toggle / Checkbox Card */
     .toggle-row {
       display: flex;
       align-items: center;
@@ -792,13 +755,7 @@
       cursor: pointer;
       margin: 0;
     }
-    .ios-switch input {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
-      pointer-events: none;
-    }
+    .ios-switch input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
     .ios-switch-track {
       width: 44px;
       height: 26px;
@@ -819,12 +776,8 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .ios-switch input:checked + .ios-switch-track {
-      background: var(--primary);
-    }
-    .ios-switch input:checked + .ios-switch-track::after {
-      transform: translateX(18px);
-    }
+    .ios-switch input:checked + .ios-switch-track { background: var(--primary); }
+    .ios-switch input:checked + .ios-switch-track::after { transform: translateX(18px); }
     .timer-card .ios-switch-track { background: rgba(255, 255, 255, 0.32); }
     .timer-card .ios-switch input:checked + .ios-switch-track { background: #ffffff; }
     .timer-card .ios-switch input:checked + .ios-switch-track::after { background: var(--primary); }
@@ -850,11 +803,7 @@
       justify-content: space-between;
       align-items: center;
     }
-    .city-group-header-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.36rem;
-    }
+    .city-group-header-left { display: inline-flex; align-items: center; gap: 0.36rem; }
     .city-group-header:first-child { margin-top: 0.25rem; }
 
     .list-item {
@@ -888,20 +837,9 @@
     .tag-bs { background: var(--accent-study-soft); color: var(--accent-study); }
     .tag-credit { background: var(--status-purple-bg); color: var(--status-purple); }
     .tag-regular { background: var(--status-neutral-bg); color: var(--status-neutral); }
-    .tag-rollover { background: var(--status-amber-bg); color: var(--status-amber); }
 
-    /* Inline Study Status Dropdown Pill */
-    .study-status-row {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 0.48rem;
-    }
-    .study-status-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .study-status-row { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.48rem; }
+    .study-status-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
     select.status-pill-select {
       width: auto;
       margin: 0;
@@ -914,18 +852,9 @@
       background-size: 13px;
       cursor: pointer;
     }
-    select.status-pill-select.status-active {
-      background-color: var(--status-green-bg);
-      color: var(--status-green);
-    }
-    select.status-pill-select.status-pause {
-      background-color: var(--status-amber-bg);
-      color: var(--status-amber);
-    }
-    select.status-pill-select.status-inactive {
-      background-color: var(--status-neutral-bg);
-      color: var(--status-neutral);
-    }
+    select.status-pill-select.status-active { background-color: var(--status-green-bg); color: var(--status-green); }
+    select.status-pill-select.status-pause { background-color: var(--status-amber-bg); color: var(--status-amber); }
+    select.status-pill-select.status-inactive { background-color: var(--status-neutral-bg); color: var(--status-neutral); }
 
     .activity-credit-inline {
       display: inline-flex;
@@ -944,7 +873,6 @@
       margin-top: 0.52rem;
       align-items: center;
     }
-
     .action-link {
       color: var(--primary);
       text-decoration: none;
@@ -962,13 +890,7 @@
     }
     .action-link:hover { background: none; text-decoration: underline; }
 
-    .small-btn-row {
-      display: flex;
-      gap: 0.45rem;
-      margin-top: 0.58rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .small-btn-row { display: flex; gap: 0.45rem; margin-top: 0.58rem; align-items: center; flex-wrap: wrap; }
     .small-btn {
       width: auto;
       margin: 0;
@@ -1008,38 +930,14 @@
       overflow: hidden;
     }
     .leaflet-tile-pane { filter: var(--map-filter); }
-    .map-controls {
-      display: flex;
-      gap: 0.55rem;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .map-controls button {
-      margin-top: 0;
-      flex: 1;
-      min-width: 130px;
-      padding: 0.58rem 0.78rem;
-      font-size: 0.86rem;
-    }
-    .map-legend {
-      display: flex;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 0.7rem;
-    }
+    .map-controls { display: flex; gap: 0.55rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .map-controls button { margin-top: 0; flex: 1; min-width: 130px; padding: 0.58rem 0.78rem; font-size: 0.86rem; }
+    .map-legend { display: flex; gap: 0.85rem; flex-wrap: wrap; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-top: 0.7rem; }
     .legend-item { display: inline-flex; align-items: center; gap: 0.32rem; }
-    .legend-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 
     /* ============================================================
-       FLOATING BOTTOM DOCK (MODERN iOS / WHATSAPP STYLE)
+       FLOATING BOTTOM DOCK
        ============================================================ */
     .floating-dock {
       position: fixed;
@@ -1078,16 +976,12 @@
       transition: background 0.18s ease, color 0.18s ease, transform 0.1s ease;
     }
     .dock-item:hover { background: var(--dock-active-bg); color: var(--primary); }
-    .dock-item.active {
-      background: var(--dock-active-bg);
-      color: var(--primary);
-      font-weight: 740;
-    }
+    .dock-item.active { background: var(--dock-active-bg); color: var(--primary); font-weight: 740; }
     .dock-item .icon { width: 21px; height: 21px; stroke-width: 1.9; }
     .dock-item.active .icon { stroke-width: 2.25; }
 
     /* ============================================================
-       MODALS, REPORT PREVIEW & SEGMENTED CONTROLS
+       MODALS & SEGMENTED CONTROLS
        ============================================================ */
     .modal-backdrop {
       position: fixed;
@@ -1102,14 +996,8 @@
       z-index: 1000;
       overflow-y: auto;
     }
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.18s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .modal {
       background: var(--modal-bg);
@@ -1160,84 +1048,10 @@
       border-radius: 14px;
       margin: 0.75rem 0 0.9rem;
     }
-    .month-summary-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.94rem;
-    }
-    .month-summary-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-      font-weight: 600;
-    }
+    .month-summary-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.94rem; }
+    .month-summary-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; font-weight: 600; }
 
-    .report-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
-      margin: 0.65rem 0;
-    }
-    .report-stat-box {
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-radius: 15px;
-      padding: 0.72rem 0.8rem;
-    }
-    .report-stat-title {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-    .report-stat-val {
-      font-size: 1.5rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      margin-top: 0.1rem;
-    }
-    .report-stat-note {
-      font-size: 0.76rem;
-      color: var(--primary);
-      font-weight: 600;
-      margin-top: 0.15rem;
-    }
-    .report-stat-box.full-span { grid-column: 1 / -1; }
-
-    .rollover-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.65rem 0.82rem;
-      border-radius: 13px;
-      background: var(--status-green-bg);
-      color: var(--status-green);
-      font-size: 0.82rem;
-      font-weight: 650;
-      margin: 0.6rem 0;
-    }
-    .report-preview {
-      background: var(--surface);
-      border: 1px dashed var(--border-subtle);
-      border-radius: 13px;
-      padding: 0.72rem 0.85rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      white-space: pre-wrap;
-      color: var(--text-secondary);
-      margin: 0.55rem 0 0.25rem;
-    }
-
-    .sync-compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
-      margin: 0.75rem 0 0.9rem;
-    }
+    .sync-compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.75rem 0 0.9rem; }
     .sync-box {
       background: var(--surface);
       border: 1px solid var(--card-border);
@@ -1245,13 +1059,7 @@
       padding: 0.75rem;
       font-size: 0.84rem;
     }
-    .sync-box strong {
-      display: flex;
-      align-items: center;
-      gap: 0.32rem;
-      margin-bottom: 0.35rem;
-      font-size: 0.86rem;
-    }
+    .sync-box strong { display: flex; align-items: center; gap: 0.32rem; margin-bottom: 0.35rem; font-size: 0.86rem; }
 
     .profile-box {
       display: flex;
@@ -1282,13 +1090,8 @@
     .profile-name { font-weight: 720; font-size: 0.94rem; }
     .profile-email { font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .setting-divider {
-      border: none;
-      border-top: 1px solid var(--border-subtle);
-      margin: 1rem 0 0.4rem;
-    }
+    .setting-divider { border: none; border-top: 1px solid var(--border-subtle); margin: 1rem 0 0.4rem; }
 
-    /* Segmented Pill Toggle (Theme / Surface Style) */
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1340,140 +1143,113 @@
       white-space: nowrap;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
     }
-    [data-theme="dark"] .toast {
-      background: rgba(238, 246, 252, 0.95);
-      color: #07111a;
-    }
+    [data-theme="dark"] .toast { background: rgba(238, 246, 252, 0.95); color: #07111a; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* =========================================
-   CLEAR THEME — iOS Liquid Glass Contrast
-   ========================================= */
+    /* =========================================
+       CLEAR THEME — iOS Liquid Glass Contrast
+       ========================================= */
+    [data-surface="clear"][data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.26), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.20), transparent 50%),
+        linear-gradient(160deg, #0b1120 0%, #0f172a 55%, #091326 100%);
+      background-attachment: fixed;
+    }
 
-  /* Richer ambient backdrop so the clear glass actually has depth to refract */
-  [data-surface="clear"][data-theme="dark"] body {
-    background:
-      radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.28), transparent 42%),
-      radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.26), transparent 45%),
-      radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.20), transparent 50%),
-      linear-gradient(160deg, #0b1120 0%, #0f172a 55%, #091326 100%);
-    background-attachment: fixed;
-  }
+    [data-surface="clear"][data-theme="light"] body {
+      background:
+        radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.26), transparent 42%),
+        radial-gradient(circle at 90% 14%, rgba(167, 139, 250, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(45, 212, 191, 0.20), transparent 48%),
+        linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 50%, #f5f3ff 100%);
+      background-attachment: fixed;
+    }
 
-  [data-surface="clear"][data-theme="light"] body {
-    background:
-      radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.26), transparent 42%),
-      radial-gradient(circle at 90% 14%, rgba(167, 139, 250, 0.22), transparent 44%),
-      radial-gradient(circle at 50% 92%, rgba(45, 212, 191, 0.20), transparent 48%),
-      linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 50%, #f5f3ff 100%);
-    background-attachment: fixed;
-  }
+    [data-surface="clear"] .card,
+    [data-surface="clear"] .modal,
+    [data-surface="clear"] nav.floating-dock {
+      backdrop-filter: blur(10px) saturate(180%);
+      -webkit-backdrop-filter: blur(10px) saturate(180%);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(255, 255, 255, 0.14) 55%,
+        rgba(255, 255, 255, 0.22) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+        0 12px 32px rgba(15, 23, 42, 0.10);
+    }
 
-  /* Primary glass panels (cards, modals, floating dock, summary) */
-  [data-surface="clear"] .card,
-  [data-surface="clear"] .modal-content,
-  [data-surface="clear"] .dock,
-  [data-surface="clear"] .bottom-dock,
-  [data-surface="clear"] nav.floating-dock {
-    backdrop-filter: blur(10px) saturate(180%);
-    -webkit-backdrop-filter: blur(10px) saturate(180%);
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.32) 0%,
-      rgba(255, 255, 255, 0.14) 55%,
-      rgba(255, 255, 255, 0.22) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.75),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.18),
-      0 12px 32px rgba(15, 23, 42, 0.10);
-  }
+    [data-surface="clear"][data-theme="dark"] .card,
+    [data-surface="clear"][data-theme="dark"] .modal,
+    [data-surface="clear"][data-theme="dark"] nav.floating-dock {
+      backdrop-filter: blur(10px) saturate(175%);
+      -webkit-backdrop-filter: blur(10px) saturate(175%);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(255, 255, 255, 0.03) 55%,
+        rgba(255, 255, 255, 0.07) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+        0 14px 36px rgba(0, 0, 0, 0.35);
+    }
 
-  /* Dark Clear: translucent smoked glass (vs. matte opaque Dark Frosted) */
-  [data-surface="clear"][data-theme="dark"] .card,
-  [data-surface="clear"][data-theme="dark"] .modal-content,
-  [data-surface="clear"][data-theme="dark"] .dock,
-  [data-surface="clear"][data-theme="dark"] .bottom-dock,
-  [data-surface="clear"][data-theme="dark"] nav.floating-dock {
-  backdrop-filter: blur(10px) saturate(175%);
-    -webkit-backdrop-filter: blur(10px) saturate(175%);
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.10) 0%,
-      rgba(255, 255, 255, 0.03) 55%,
-      rgba(255, 255, 255, 0.07) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-      0 14px 36px rgba(0, 0, 0, 0.35);
-  }
+    [data-surface="clear"] .sync-pill,
+    [data-surface="clear"] .icon-btn,
+    [data-surface="clear"] .outline-btn,
+    [data-surface="clear"] input,
+    [data-surface="clear"] select,
+    [data-surface="clear"] textarea {
+      backdrop-filter: blur(8px) saturate(160%);
+      -webkit-backdrop-filter: blur(8px) saturate(160%);
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.50);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
 
-  /* Glassy pills, buttons, and inputs */
-  [data-surface="clear"] .sync-pill,
-  [data-surface="clear"] .icon-btn,
-  [data-surface="clear"] .outline-btn,
-  [data-surface="clear"] input,
-  [data-surface="clear"] select,
-  [data-surface="clear"] textarea {
-    backdrop-filter: blur(8px) saturate(160%);
-    -webkit-backdrop-filter: blur(8px) saturate(160%);
-    background: rgba(255, 255, 255, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.50);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  }
-
-  [data-surface="clear"][data-theme="dark"] .sync-pill,
-  [data-surface="clear"][data-theme="dark"] .icon-btn,
-  [data-surface="clear"][data-theme="dark"] .outline-btn,
-  [data-surface="clear"][data-theme="dark"] input,
-  [data-surface="clear"][data-theme="dark"] select,
-  [data-surface="clear"][data-theme="dark"] textarea {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.20);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  }
+    [data-surface="clear"][data-theme="dark"] .sync-pill,
+    [data-surface="clear"][data-theme="dark"] .icon-btn,
+    [data-surface="clear"][data-theme="dark"] .outline-btn,
+    [data-surface="clear"][data-theme="dark"] input,
+    [data-surface="clear"][data-theme="dark"] select,
+    [data-surface="clear"][data-theme="dark"] textarea {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
 
     /* =========================================
-   SAVE CONFIRMATION POP-UP
-   ========================================= */
-  #saveConfirmModal .modal {
-    max-width: 340px;
-    text-align: center;
-    padding: 1.5rem 1.25rem 1.25rem;
-  }
-
-  .save-confirm-icon {
-    width: 52px;
-    height: 52px;
-    margin: 0 auto 0.85rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(16, 185, 129, 0.16);
-    color: #10b981;
-  }
-
-  #saveConfirmTitle {
-    margin: 0 0 0.35rem;
-    font-size: 1.15rem;
-  }
-
-  #saveConfirmMessage {
-    margin: 0 0 1.25rem;
-    font-size: 0.92rem;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-
-  #saveConfirmDoneBtn {
-    width: 100%;
-    margin-top: 0;
-  }
-    
+       SAVE CONFIRMATION POP-UP
+       ========================================= */
+    #saveConfirmModal { align-items: center; }
+    #saveConfirmModal .modal {
+      max-width: 340px;
+      text-align: center;
+      padding: 1.5rem 1.25rem 1.25rem;
+    }
+    .save-confirm-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 0.85rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 185, 129, 0.16);
+      color: #10b981;
+    }
+    #saveConfirmTitle { margin: 0 0 0.35rem; font-size: 1.15rem; }
+    #saveConfirmMessage { margin: 0 0 1.25rem; font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
+    #saveConfirmDoneBtn { width: 100%; margin-top: 0; }
   </style>
 </head>
 <body>
@@ -1527,13 +1303,12 @@
         </div>
 
         <div class="summary-grid">
-          <!-- YTD Semi-Circular Gauge -->
+          <!-- YTD Gauge -->
           <div class="gauge-card">
             <div class="stat-label">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
               <span data-i18n="ytdBoxLabel">Year-to-Date (YTD)</span>
             </div>
-            <!-- YTD -->
             <div class="gauge-wrap">
               <svg class="gauge-svg" viewBox="0 0 240 176" aria-label="YTD progress meter">
                 <path class="gauge-halo" d="M 36.86 163 A 96 96 0 1 1 203.14 163" />
@@ -1553,13 +1328,12 @@
             <div id="ytdVarianceBadge"></div>
           </div>
 
-          <!-- Monthly Semi-Circular Gauge -->
+          <!-- Monthly Gauge -->
           <div class="gauge-card">
             <div class="stat-label">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
               <span id="monthBoxLabel">This Month</span>
             </div>
-            <!-- Monthly -->
             <div class="gauge-wrap">
               <svg class="gauge-svg" viewBox="0 0 240 176" aria-label="Monthly progress meter">
                 <path class="gauge-halo" d="M 36.86 163 A 96 96 0 1 1 203.14 163" />
@@ -1608,9 +1382,9 @@
 
         <p class="helper-inline" id="homeExtraMinsNote"></p>
 
-        <button type="button" id="openReportModalBtn" class="primary-grad" style="margin-top:0.55rem;">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          <span data-i18n="prepareHgReportBtn">Prepare &amp; Send to Hourglass</span>
+        <button type="button" id="openHourglassBtn" class="primary-grad" style="margin-top:0.55rem;">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+          <span data-i18n="openHourglassBtn">Open Hourglass</span>
         </button>
       </section>
     </main>
@@ -1840,9 +1614,9 @@
         <div class="month-summary-sub" id="selectedMonthBreakdown"></div>
       </div>
 
-      <button type="button" id="openReportFromLogBtn" class="outline-btn" style="margin:0 0 0.9rem;">
-        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-        <span data-i18n="prepareHgReportBtn">Prepare &amp; Send to Hourglass</span>
+      <button type="button" id="openHourglassFromLogBtn" class="outline-btn" style="margin:0 0 0.9rem;">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+        <span data-i18n="openHourglassBtn">Open Hourglass</span>
       </button>
 
       <div id="activityList"></div>
@@ -1868,79 +1642,6 @@
       <select id="cityFilterSelect" style="margin-bottom:0.85rem;"></select>
 
       <div id="contactList"></div>
-    </div>
-  </div>
-
-  <!-- HOURGLASS MONTH-END REPORT MODAL -->
-  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportHeading">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>
-          <span class="title-icon-badge study">
-            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 2h14"/><path d="M5 22h14"/><path d="M6 2v4.5A4.5 4.5 0 0 0 7.32 9.68L12 14.36l4.68-4.68A4.5 4.5 0 0 0 18 6.5V2"/><path d="M6 22v-4.5a4.5 4.5 0 0 1 1.32-3.18L12 9.64l4.68 4.68A4.5 4.5 0 0 1 18 17.5V22"/></svg>
-          </span>
-          <span id="reportHeading" data-i18n="hgModalTitle">Send Report to Hourglass</span>
-        </h2>
-        <button type="button" class="close-btn" id="closeReportModalBtn" aria-label="Close">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <label for="reportMonthSelect" data-i18n="reportMonthLabel" style="margin-top:0;">Report Month</label>
-      <select id="reportMonthSelect"></select>
-
-      <div class="report-grid-2">
-        <div class="report-stat-box">
-          <div class="report-stat-title" data-i18n="repWholeHoursTitle">Hours (Whole)</div>
-          <div class="report-stat-val" id="repWholeHours">0</div>
-          <div class="report-stat-note" id="repExtraReg"></div>
-        </div>
-        <div class="report-stat-box">
-          <div class="report-stat-title" data-i18n="repCreditHoursTitle">Credit Hours</div>
-          <div class="report-stat-val" id="repCreditHours">0</div>
-          <div class="report-stat-note" id="repExtraCred"></div>
-        </div>
-        <div class="report-stat-box full-span">
-          <div class="report-stat-title" data-i18n="repActiveStudiesTitle">Active Bible Studies</div>
-          <div style="display:flex;align-items:baseline;gap:0.6rem;flex-wrap:wrap;">
-            <span class="report-stat-val" id="repActiveStudies">0</span>
-            <span class="status" id="repStudyMeta" style="margin:0;"></span>
-          </div>
-          <div class="status" id="repActiveStudyList" style="margin-top:0.25rem;"></div>
-        </div>
-      </div>
-
-      <div id="rolloverBanner" class="rollover-banner" style="display:none;">
-        <span id="rolloverBannerText"></span>
-        <button type="button" class="small-btn delete-btn" id="undoRolloverBtn" data-i18n="undoRolloverBtn">Undo</button>
-      </div>
-
-      <button type="button" id="rolloverBtn" class="outline-btn" style="display:none;margin-top:0.35rem;">
-        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-        <span id="rolloverBtnLabel">Move Extra Minutes to Next Month</span>
-      </button>
-
-      <label for="hgComments" data-i18n="commentsLabel" style="margin-top:0.85rem;">Comments</label>
-      <textarea id="hgComments" rows="3" data-i18n-placeholder="commentsPlaceholder" placeholder="Optional comments to send to Hourglass..."></textarea>
-
-      <label data-i18n="previewLabel">Report Preview</label>
-      <div class="report-preview" id="hgPreviewText"></div>
-
-      <button type="button" id="copyOnlyHgBtn" class="primary-grad">
-        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span data-i18n="copyReportBtn">Copy Report for Hourglass</span>
-      </button>
-      <div class="row-tight">
-        <button type="button" id="shareHgBtn" class="outline-btn">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
-          <span data-i18n="shareBtn">Share</span>
-        </button>
-        <button type="button" id="copyOpenHgBtn" class="outline-btn" style="display:none;">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
-          <span data-i18n="openHgAppBtn">Open App</span>
-        </button>
-      </div>
-      <p class="status" id="reportFeedback"></p>
     </div>
   </div>
 
@@ -2070,8 +1771,22 @@
         <option value="apple" data-i18n="appleCalOption">Apple Calendar</option>
       </select>
 
-      <label for="hgUrlInput" data-i18n="hgUrlLabel">Hourglass App Shortcut URL (Optional)</label>
-      <input type="url" id="hgUrlInput" placeholder="e.g. shortcuts://run-shortcut?name=Open%20Hourglass">
+      <label for="hgUrlInput" data-i18n="hgUrlLabel">Hourglass Web URL (Optional override)</label>
+      <input type="url" id="hgUrlInput" placeholder="https://app.hourglass-app.com">
+    </div>
+  </div>
+
+  <!-- SAVE CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="saveConfirmModal" role="dialog" aria-modal="true" aria-labelledby="saveConfirmTitle">
+    <div class="modal">
+      <div class="save-confirm-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 id="saveConfirmTitle">Saved</h2>
+      <p id="saveConfirmMessage">Your information has been saved.</p>
+      <button type="button" id="saveConfirmDoneBtn" class="primary-grad" data-i18n="doneBtn">Done</button>
     </div>
   </div>
 
@@ -2079,12 +1794,12 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // --- CONFIG (Keep existing storage keys & Drive filename to preserve user data) ---
+    // --- CONFIG ---
     const CLIENT_ID = '617567965267-cn7if1e93pa15bsjl0e6r8fhde1qjo86.apps.googleusercontent.com';
     const SCOPES = 'https://www.googleapis.com/auth/drive.appdata openid email profile';
     const DATA_FILENAME = 'jw_service_data.json';
     const GAUGE_ARC_LEN = 351.86;
-    const DEFAULT_HG_URL = '';
+    const DEFAULT_HG_URL = 'https://app.hourglass-app.com';
 
     const ROLE_CONFIG = {
       regular: { annualHours: 600, monthlyHours: 50 },
@@ -2092,7 +1807,7 @@
       publisher: { annualHours: 0, monthlyHours: 0 }
     };
 
-    // --- CRISP INLINE VECTOR ICONS (Zero Emojis) ---
+    // --- INLINE VECTOR ICONS ---
     const SVG = {
       phone: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
       pin: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
@@ -2100,9 +1815,7 @@
       calendar: '<svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
       edit: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
       trash: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>',
-      city: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4v18"/><path d="M19 21V11l-7-4"/></svg>',
-      check: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>',
-      arrowRight: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'
+      city: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4v18"/><path d="M19 21V11l-7-4"/></svg>'
     };
 
     const TRANSLATIONS = {
@@ -2134,41 +1847,18 @@
         roleAuxiliary: 'Auxiliary Pioneer (360 hrs/yr)',
         rolePublisher: 'Publisher (No Quota)',
         hgCardTitle: 'Hourglass Monthly Report',
-        hgModalTitle: 'Send Report to Hourglass',
-        prepareHgReportBtn: 'Prepare & Send to Hourglass',
+        openHourglassBtn: 'Open Hourglass',
         wholeHoursShort: 'Whole Hrs',
         creditHoursShort: 'Credit Hrs',
         activeStudiesShort: 'Active Studies',
-        reportMonthLabel: 'Report Month',
-        repWholeHoursTitle: 'Hours (Whole)',
-        repCreditHoursTitle: 'Credit Hours',
-        repActiveStudiesTitle: 'Active Bible Studies',
-        extraMinsNoteHome: 'Extra minutes ready to carry over: {reg} regular, {cred} credit.',
-        noExtraMinsNoteHome: 'No extra minutes waiting to roll over this month.',
-        extraMinsNone: '0 extra mins',
-        extraMinsCarry: '{n} min to move to {m}',
-        moveExtraBtn: 'Move Extra Minutes to {m}',
-        rolloverDoneBanner: 'Extra minutes moved to {m}.',
-        undoRolloverBtn: 'Undo',
-        rolloverSuccessToast: 'Extra minutes moved to {m}',
-        rolloverUndoneToast: 'Rollover undone',
-        rolloverOutNote: 'Moved to {m}',
-        rolloverInNote: 'Carried over from {m}',
-        rolloverBadgeOut: 'Moved Out',
-        rolloverBadgeIn: 'Carried In',
-        confirmDeleteRollover: 'Deleting this rollover entry will also remove its paired entry in the other month. Continue?',
-        excludedStudiesMeta: '({p} In Pause, {i} Inactive excluded)',
-        noActiveStudies: 'No active Bible studies.',
-        commentsLabel: 'Comments',
-        commentsPlaceholder: 'Optional comments to send to Hourglass...',
-        previewLabel: 'Report Preview',
-        copyOpenHgBtn: 'Copy Report & Open Hourglass',
-        shareBtn: 'Share',
-        copyTextBtn: 'Copy Text',
-        reportCopied: 'Report copied to clipboard.',
-        reportCopiedOpen: 'Report copied. Paste it into Hourglass.',
-        shareUnavailable: 'Share sheet unavailable here; report copied instead.',
-        hgUrlLabel: 'Hourglass Web URL',
+        extraMinsNoteHome: 'Extra minutes this month: {reg} regular, {cred} credit.',
+        noExtraMinsNoteHome: 'No extra minutes this month.',
+        hgUrlLabel: 'Hourglass Web URL (Optional override)',
+        doneBtn: 'Done',
+        activitySavedTitle: 'Activity Saved',
+        activitySavedMsg: 'Your field service activity has been saved.',
+        contactSavedTitle: 'Contact Saved',
+        contactSavedMsg: 'The contact information has been saved.',
         timerTitle: 'Service Timer',
         timerReady: 'Tap Start when you begin. Keeps running closed or offline.',
         timerRunningPrefix: 'Started at',
@@ -2291,12 +1981,7 @@
         statusSignedOut: 'Signed out. Local data stays on this device.',
         noContacts: 'No contacts saved yet.',
         hrsLabel: 'hrs',
-        minsLabel: 'mins',
-        repWordMonth: 'Field Service Report',
-        repWordHours: 'Hours',
-        repWordCredit: 'Credit Hours',
-        repWordStudies: 'Bible Studies',
-        repWordComments: 'Comments'
+        minsLabel: 'mins'
       },
       es: {
         appTitle: 'Field Service Companion',
@@ -2326,41 +2011,18 @@
         roleAuxiliary: 'Precursor Auxiliar (360 h/ano)',
         rolePublisher: 'Publicador (Sin meta)',
         hgCardTitle: 'Informe Mensual Hourglass',
-        hgModalTitle: 'Enviar Informe a Hourglass',
-        prepareHgReportBtn: 'Preparar y Enviar a Hourglass',
+        openHourglassBtn: 'Abrir Hourglass',
         wholeHoursShort: 'Horas Ent.',
         creditHoursShort: 'Acreditadas',
         activeStudiesShort: 'Cursos Act.',
-        reportMonthLabel: 'Mes del Informe',
-        repWholeHoursTitle: 'Horas (Enteras)',
-        repCreditHoursTitle: 'Horas Acreditadas',
-        repActiveStudiesTitle: 'Cursos Biblicos Activos',
-        extraMinsNoteHome: 'Minutos extra para pasar: {reg} regular, {cred} acreditados.',
-        noExtraMinsNoteHome: 'No hay minutos extra pendientes este mes.',
-        extraMinsNone: '0 min extra',
-        extraMinsCarry: '{n} min para pasar a {m}',
-        moveExtraBtn: 'Pasar minutos extra a {m}',
-        rolloverDoneBanner: 'Minutos extra pasados a {m}.',
-        undoRolloverBtn: 'Deshacer',
-        rolloverSuccessToast: 'Minutos extra pasados a {m}',
-        rolloverUndoneToast: 'Traslado deshecho',
-        rolloverOutNote: 'Movido a {m}',
-        rolloverInNote: 'Trasladado desde {m}',
-        rolloverBadgeOut: 'Movido',
-        rolloverBadgeIn: 'Traslado',
-        confirmDeleteRollover: 'Al eliminar este traslado tambien se eliminara su par en el otro mes. Continuar?',
-        excludedStudiesMeta: '({p} En pausa, {i} Inactivos excluidos)',
-        noActiveStudies: 'No hay cursos biblicos activos.',
-        commentsLabel: 'Comentarios',
-        commentsPlaceholder: 'Comentarios opcionales para enviar a Hourglass...',
-        previewLabel: 'Vista Previa del Informe',
-        copyOpenHgBtn: 'Copiar Informe y Abrir Hourglass',
-        shareBtn: 'Compartir',
-        copyTextBtn: 'Copiar Texto',
-        reportCopied: 'Informe copiado al portapapeles.',
-        reportCopiedOpen: 'Informe copiado. Pegalo en Hourglass.',
-        shareUnavailable: 'Compartir no disponible aqui; informe copiado.',
-        hgUrlLabel: 'Enlace web de Hourglass',
+        extraMinsNoteHome: 'Minutos extra este mes: {reg} regular, {cred} acreditados.',
+        noExtraMinsNoteHome: 'No hay minutos extra este mes.',
+        hgUrlLabel: 'URL web de Hourglass (Opcional)',
+        doneBtn: 'Listo',
+        activitySavedTitle: 'Actividad Guardada',
+        activitySavedMsg: 'Tu actividad de servicio ha sido guardada.',
+        contactSavedTitle: 'Contacto Guardado',
+        contactSavedMsg: 'La informacion del contacto ha sido guardada.',
         timerTitle: 'Temporizador de Servicio',
         timerReady: 'Toca Iniciar al comenzar. Sigue corriendo sin conexion o cerrado.',
         timerRunningPrefix: 'Iniciado a las',
@@ -2483,12 +2145,7 @@
         statusSignedOut: 'Sesion cerrada. Los datos locales siguen en este dispositivo.',
         noContacts: 'Aun no hay contactos guardados.',
         hrsLabel: 'h',
-        minsLabel: 'min',
-        repWordMonth: 'Informe de Servicio',
-        repWordHours: 'Horas',
-        repWordCredit: 'Horas Acreditadas',
-        repWordStudies: 'Cursos Biblicos',
-        repWordComments: 'Comentarios'
+        minsLabel: 'min'
       }
     };
 
@@ -2515,7 +2172,6 @@
     let editingActivityId = null;
     let editingContactId = null;
     let selectedActivityMonth = null;
-    let selectedReportMonth = null;
     let selectedCityFilter = 'all';
     let toastTimer = null;
 
@@ -2525,7 +2181,7 @@
     let serviceRole = localStorage.getItem('jw_service_role') || 'regular';
     let mapPref = localStorage.getItem('jw_map_pref') || 'both';
     let calPref = localStorage.getItem('jw_cal_pref') || 'both';
-    let hgUrl = localStorage.getItem('jw_hg_url') || '';
+    let hgUrl = (localStorage.getItem('jw_hg_url') || '').trim();
     let userProfile = JSON.parse(localStorage.getItem('jw_user_profile') || 'null');
     let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
     let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
@@ -2548,6 +2204,24 @@
       el.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    const saveConfirmModal = document.getElementById('saveConfirmModal');
+    function showSaveConfirm(title, message) {
+      const titleEl = document.getElementById('saveConfirmTitle');
+      const msgEl = document.getElementById('saveConfirmMessage');
+      if (titleEl) titleEl.textContent = title;
+      if (msgEl) msgEl.textContent = message;
+      if (saveConfirmModal) saveConfirmModal.classList.add('open');
+    }
+    document.getElementById('saveConfirmDoneBtn')?.addEventListener('click', () => {
+      saveConfirmModal.classList.remove('open');
+    });
+
+    function openHourglassWebsite() {
+      const customUrl = (localStorage.getItem('jw_hg_url') || '').trim();
+      const targetUrl = customUrl || DEFAULT_HG_URL;
+      window.open(targetUrl, '_blank', 'noopener');
     }
 
     function entryTotalMins(a) {
@@ -2586,22 +2260,6 @@
     function getCurrentMonthKey() {
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    function getNextMonthKey(monthKey) {
-      const [y, m] = monthKey.split('-').map(Number);
-      if (m === 12) return `${y + 1}-01`;
-      return `${y}-${String(m + 1).padStart(2, '0')}`;
-    }
-
-    function getLastDayIso(monthKey) {
-      const [y, m] = monthKey.split('-').map(Number);
-      const d = new Date(y, m, 0);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function getFirstDayIso(monthKey) {
-      return `${monthKey}-01`;
     }
 
     function getLocalDateIso(dateObj) {
@@ -2780,8 +2438,6 @@
       renderActivities();
       renderCityFilterOptions();
       renderContacts();
-      renderReportMonthOptions();
-      renderReportModal();
       updateSyncPill();
     }
 
@@ -2824,18 +2480,15 @@
       renderContacts();
     });
     hgUrlInput.addEventListener('change', (e) => {
-      const val = e.target.value.trim();
-      hgUrl = val || DEFAULT_HG_URL;
-      localStorage.setItem('jw_hg_url', hgUrl);
-      syncOpenHgButton();
+      hgUrl = e.target.value.trim();
+      if (hgUrl) {
+        localStorage.setItem('jw_hg_url', hgUrl);
+      } else {
+        localStorage.removeItem('jw_hg_url');
+      }
     });
 
-    function syncOpenHgButton() {
-      const btn = document.getElementById('copyOpenHgBtn');
-      if (btn) btn.style.display = hgUrl.trim() ? 'inline-flex' : 'none';
-    }
-
-    // --- MODALS ---
+    // --- MODALS & HOURGLASS BUTTONS ---
     const settingsModal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
     document.getElementById('syncStatusPill').addEventListener('click', () => settingsModal.classList.add('open'));
@@ -2869,30 +2522,14 @@
     document.getElementById('closeContactsModalBtn').addEventListener('click', () => contactsModal.classList.remove('open'));
     contactsModal.addEventListener('click', (e) => { if (e.target === contactsModal) contactsModal.classList.remove('open'); });
 
-    const reportModal = document.getElementById('reportModal');
-    function openReportForMonth(monthKey) {
-      selectedReportMonth = monthKey || getCurrentMonthKey();
-      // Always start Comments blank when opening the report modal
-      document.getElementById('hgComments').value = '';
-      document.getElementById('reportFeedback').innerText = '';
-      renderReportMonthOptions();
-      renderReportModal();
-      reportModal.classList.add('open');
-    }
-    document.getElementById('openReportModalBtn').addEventListener('click', () => openReportForMonth(getCurrentMonthKey()));
-    document.getElementById('openReportFromLogBtn').addEventListener('click', () => {
-      activityLogModal.classList.remove('open');
-      openReportForMonth(selectedActivityMonth || getCurrentMonthKey());
+    document.getElementById('openHourglassBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      openHourglassWebsite();
     });
-    document.getElementById('closeReportModalBtn').addEventListener('click', () => reportModal.classList.remove('open'));
-    reportModal.addEventListener('click', (e) => { if (e.target === reportModal) reportModal.classList.remove('open'); });
-    document.getElementById('reportMonthSelect').addEventListener('change', (e) => {
-      selectedReportMonth = e.target.value;
-      document.getElementById('hgComments').value = '';
-      document.getElementById('reportFeedback').innerText = '';
-      renderReportModal();
+    document.getElementById('openHourglassFromLogBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      openHourglassWebsite();
     });
-    document.getElementById('hgComments').addEventListener('input', updateReportPreviewText);
 
     const syncChoiceModal = document.getElementById('syncChoiceModal');
     document.getElementById('closeSyncChoiceBtn').addEventListener('click', () => syncChoiceModal.classList.remove('open'));
@@ -2987,16 +2624,15 @@
       renderActivities();
       const savedText = t('timerSavedMsg').replace('{time}', formatMinutes(totalMins));
       document.getElementById('timerSubText').innerText = savedText;
-      showToast(savedText);
+      showSaveConfirm(t('activitySavedTitle'), savedText);
       if (isTokenValid() && navigator.onLine) await saveToDrive();
     });
 
-    // --- MONTH REPORT & HOURGLASS ENGINE ---
+    // --- MONTH STATS ---
     function getMonthReportStats(monthKey) {
       let regularMins = 0;
       let creditMins = 0;
       let monthEntries = 0;
-      let hasRolloverOut = false;
 
       activities.forEach(a => {
         if (String(a.date || '').slice(0, 7) !== monthKey) return;
@@ -3004,273 +2640,26 @@
         if (a.credited) creditMins += mins;
         else regularMins += mins;
         if (!a.isRollover) monthEntries++;
-        if (a.rolloverPair === monthKey && a.rolloverDir === 'out') hasRolloverOut = true;
       });
 
       const safeReg = Math.max(0, regularMins);
       const safeCred = Math.max(0, creditMins);
-
-      const wholeRegHours = Math.floor(safeReg / 60);
-      const extraRegMins = safeReg % 60;
-      const wholeCredHours = Math.floor(safeCred / 60);
-      const extraCredMins = safeCred % 60;
-
       const bibleStudies = contacts.filter(c => c.type === 'Bible Study');
       const activeStudies = bibleStudies.filter(c => getStudyStatus(c) === 'Active');
-      const pausedCount = bibleStudies.filter(c => getStudyStatus(c) === 'In Pause').length;
-      const inactiveCount = bibleStudies.filter(c => getStudyStatus(c) === 'Inactive').length;
 
       return {
         monthKey,
-        nextMonthKey: getNextMonthKey(monthKey),
         regularMins,
         creditMins,
         totalMins: regularMins + creditMins,
         monthEntries,
-        wholeRegHours,
-        extraRegMins,
-        wholeCredHours,
-        extraCredMins,
-        hasRolloverOut,
-        activeStudies,
-        activeStudiesCount: activeStudies.length,
-        pausedCount,
-        inactiveCount
+        wholeRegHours: Math.floor(safeReg / 60),
+        extraRegMins: safeReg % 60,
+        wholeCredHours: Math.floor(safeCred / 60),
+        extraCredMins: safeCred % 60,
+        activeStudiesCount: activeStudies.length
       };
     }
-
-    function renderReportMonthOptions() {
-      const select = document.getElementById('reportMonthSelect');
-      if (!select) return;
-      const monthSet = new Set([getCurrentMonthKey()]);
-      activities.forEach(a => {
-        if (a.date && a.date.length >= 7) monthSet.add(a.date.slice(0, 7));
-      });
-      const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
-      if (!selectedReportMonth || !months.includes(selectedReportMonth)) {
-        selectedReportMonth = getCurrentMonthKey();
-      }
-      select.innerHTML = months.map(key => {
-        const sel = key === selectedReportMonth ? 'selected' : '';
-        return `<option value="${key}" ${sel}>${escapeHtml(formatMonthKeyLabel(key))}</option>`;
-      }).join('');
-    }
-
-    function buildHourglassReportText(stats, commentsRaw) {
-      const monthLabel = formatMonthKeyLabel(stats.monthKey);
-      const lines = [
-        `${t('repWordMonth')} - ${monthLabel}`,
-        `${t('repWordHours')}: ${stats.wholeRegHours}`,
-        `${t('repWordCredit')}: ${stats.wholeCredHours}`,
-        `${t('repWordStudies')}: ${stats.activeStudiesCount}`
-      ];
-      const comments = String(commentsRaw || '').trim();
-      if (comments) {
-        lines.push(`${t('repWordComments')}: ${comments}`);
-      }
-      return lines.join('\n');
-    }
-
-    function updateReportPreviewText() {
-      const monthKey = selectedReportMonth || getCurrentMonthKey();
-      const stats = getMonthReportStats(monthKey);
-      const comments = document.getElementById('hgComments').value;
-      document.getElementById('hgPreviewText').innerText = buildHourglassReportText(stats, comments);
-    }
-
-    function renderReportModal() {
-      const monthKey = selectedReportMonth || getCurrentMonthKey();
-      const stats = getMonthReportStats(monthKey);
-      const nextLabel = formatMonthKeyLabel(stats.nextMonthKey);
-
-      document.getElementById('repWholeHours').innerText = stats.wholeRegHours;
-      document.getElementById('repCreditHours').innerText = stats.wholeCredHours;
-      document.getElementById('repExtraReg').innerText = stats.extraRegMins > 0
-        ? t('extraMinsCarry').replace('{n}', stats.extraRegMins).replace('{m}', nextLabel)
-        : t('extraMinsNone');
-      document.getElementById('repExtraCred').innerText = stats.extraCredMins > 0
-        ? t('extraMinsCarry').replace('{n}', stats.extraCredMins).replace('{m}', nextLabel)
-        : t('extraMinsNone');
-
-      document.getElementById('repActiveStudies').innerText = stats.activeStudiesCount;
-      document.getElementById('repStudyMeta').innerText =
-        (stats.pausedCount > 0 || stats.inactiveCount > 0)
-          ? t('excludedStudiesMeta').replace('{p}', stats.pausedCount).replace('{i}', stats.inactiveCount)
-          : '';
-      document.getElementById('repActiveStudyList').innerText = stats.activeStudiesCount > 0
-        ? stats.activeStudies.map(s => s.name).join(', ')
-        : t('noActiveStudies');
-
-      const banner = document.getElementById('rolloverBanner');
-      const rolloverBtn = document.getElementById('rolloverBtn');
-      const hasExtra = stats.extraRegMins > 0 || stats.extraCredMins > 0;
-
-      if (stats.hasRolloverOut) {
-        banner.style.display = 'flex';
-        document.getElementById('rolloverBannerText').innerText =
-          t('rolloverDoneBanner').replace('{m}', nextLabel);
-      } else {
-        banner.style.display = 'none';
-      }
-
-      if (hasExtra) {
-        rolloverBtn.style.display = 'inline-flex';
-        document.getElementById('rolloverBtnLabel').innerText =
-          t('moveExtraBtn').replace('{m}', nextLabel);
-      } else {
-        rolloverBtn.style.display = 'none';
-      }
-
-      updateReportPreviewText();
-    }
-
-    document.getElementById('rolloverBtn').addEventListener('click', async () => {
-      const monthKey = selectedReportMonth || getCurrentMonthKey();
-      const stats = getMonthReportStats(monthKey);
-      if (stats.extraRegMins <= 0 && stats.extraCredMins <= 0) return;
-
-      // Remove any previous rollover pair for this exact month before recomputing cleanly
-      activities = activities.filter(a => a.rolloverPair !== monthKey);
-      const fresh = getMonthReportStats(monthKey);
-      const nextKey = fresh.nextMonthKey;
-      const monthLabel = formatMonthKeyLabel(monthKey);
-      const nextLabel = formatMonthKeyLabel(nextKey);
-      const outDate = getLastDayIso(monthKey);
-      const inDate = getFirstDayIso(nextKey);
-
-      if (fresh.extraRegMins > 0) {
-        activities.push({
-          id: `rollover-out-reg-${monthKey}`,
-          date: outDate,
-          hours: 0,
-          minutes: -fresh.extraRegMins,
-          totalMinutes: -fresh.extraRegMins,
-          credited: false,
-          isRollover: true,
-          rolloverPair: monthKey,
-          rolloverDir: 'out',
-          notes: t('rolloverOutNote').replace('{m}', nextLabel)
-        });
-        activities.push({
-          id: `rollover-in-reg-${monthKey}`,
-          date: inDate,
-          hours: 0,
-          minutes: fresh.extraRegMins,
-          totalMinutes: fresh.extraRegMins,
-          credited: false,
-          isRollover: true,
-          rolloverPair: monthKey,
-          rolloverDir: 'in',
-          notes: t('rolloverInNote').replace('{m}', monthLabel)
-        });
-      }
-
-      if (fresh.extraCredMins > 0) {
-        activities.push({
-          id: `rollover-out-cred-${monthKey}`,
-          date: outDate,
-          hours: 0,
-          minutes: -fresh.extraCredMins,
-          totalMinutes: -fresh.extraCredMins,
-          credited: true,
-          isRollover: true,
-          rolloverPair: monthKey,
-          rolloverDir: 'out',
-          notes: t('rolloverOutNote').replace('{m}', nextLabel)
-        });
-        activities.push({
-          id: `rollover-in-cred-${monthKey}`,
-          date: inDate,
-          hours: 0,
-          minutes: fresh.extraCredMins,
-          totalMinutes: fresh.extraCredMins,
-          credited: true,
-          isRollover: true,
-          rolloverPair: monthKey,
-          rolloverDir: 'in',
-          notes: t('rolloverInNote').replace('{m}', monthLabel)
-        });
-      }
-
-      saveLocal(true);
-      updateTotals();
-      renderActivityMonthOptions();
-      renderActivities();
-      renderReportMonthOptions();
-      renderReportModal();
-      showToast(t('rolloverSuccessToast').replace('{m}', nextLabel));
-      if (isTokenValid() && navigator.onLine) await saveToDrive();
-    });
-
-    document.getElementById('undoRolloverBtn').addEventListener('click', async () => {
-      const monthKey = selectedReportMonth || getCurrentMonthKey();
-      activities = activities.filter(a => a.rolloverPair !== monthKey);
-      saveLocal(true);
-      updateTotals();
-      renderActivityMonthOptions();
-      renderActivities();
-      renderReportMonthOptions();
-      renderReportModal();
-      showToast(t('rolloverUndoneToast'));
-      if (isTokenValid() && navigator.onLine) await saveToDrive();
-    });
-
-    async function copyReportToClipboard(text) {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch (e) {}
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        const ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        return ok;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    document.getElementById('copyOpenHgBtn').addEventListener('click', async () => {
-      const stats = getMonthReportStats(selectedReportMonth || getCurrentMonthKey());
-      const text = buildHourglassReportText(stats, document.getElementById('hgComments').value);
-      await copyReportToClipboard(text);
-      document.getElementById('reportFeedback').innerText = t('reportCopiedOpen');
-      showToast(t('reportCopiedOpen'));
-      window.open(hgUrl || DEFAULT_HG_URL, '_blank', 'noopener');
-    });
-
-    document.getElementById('copyOnlyHgBtn').addEventListener('click', async () => {
-      const stats = getMonthReportStats(selectedReportMonth || getCurrentMonthKey());
-      const text = buildHourglassReportText(stats, document.getElementById('hgComments').value);
-      await copyReportToClipboard(text);
-      document.getElementById('reportFeedback').innerText = t('reportCopied');
-      showToast(t('reportCopied'));
-    });
-
-    document.getElementById('shareHgBtn').addEventListener('click', async () => {
-      const stats = getMonthReportStats(selectedReportMonth || getCurrentMonthKey());
-      const text = buildHourglassReportText(stats, document.getElementById('hgComments').value);
-      const title = `${t('repWordMonth')} - ${formatMonthKeyLabel(stats.monthKey)}`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title, text });
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-      await copyReportToClipboard(text);
-      document.getElementById('reportFeedback').innerText = t('shareUnavailable');
-      showToast(t('shareUnavailable'));
-    });
 
     // --- PROFILE & GOOGLE DRIVE SYNC ---
     function renderProfile() {
@@ -3404,8 +2793,6 @@
       renderActivities();
       renderCityFilterOptions();
       renderContacts();
-      renderReportMonthOptions();
-      renderReportModal();
     }
 
     document.getElementById('syncMergeBtn').addEventListener('click', async () => {
@@ -3640,7 +3027,7 @@
       return links.join('');
     }
 
-    // --- INTERACTIVE MAP (LEAFLET + OPENSTREETMAP + COORDINATES FALLBACK) ---
+    // --- INTERACTIVE MAP ---
     function initServiceMap() {
       if (!window.L) {
         document.getElementById('mapStatus').innerText = t('mapOffline');
@@ -3667,12 +3054,7 @@
         const latlng = [pos.coords.latitude, pos.coords.longitude];
         if (userMarker) mapInstance.removeLayer(userMarker);
         userMarker = L.circleMarker(latlng, {
-          radius: 9,
-          fillColor: '#0ea5e9',
-          color: '#ffffff',
-          weight: 3,
-          opacity: 1,
-          fillOpacity: 1
+          radius: 9, fillColor: '#0ea5e9', color: '#ffffff', weight: 3, opacity: 1, fillOpacity: 1
         }).addTo(mapInstance).bindPopup(`<strong>${t('mapYouAreHere')}</strong>`).openPopup();
         mapInstance.setView(latlng, 13);
         statusEl.innerText = '';
@@ -3688,9 +3070,7 @@
         (err) => {
           if (err.code === 2 || err.code === 3) {
             navigator.geolocation.getCurrentPosition(onSuccess, onFallbackError, {
-              enableHighAccuracy: false,
-              timeout: 15000,
-              maximumAge: 60000
+              enableHighAccuracy: false, timeout: 15000, maximumAge: 60000
             });
           } else {
             onFallbackError(err);
@@ -3705,37 +3085,23 @@
       const rawCity = String(city || '').trim();
       if (!rawAddr) return null;
 
-      // Allow GPS coordinates pasted directly inside the address field too
       const coordMatch = rawAddr.match(/^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/);
-      if (coordMatch) {
-        return { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[3]) };
-      }
+      if (coordMatch) return { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[3]) };
 
       const fullQuery = (rawCity && !rawAddr.toLowerCase().includes(rawCity.toLowerCase()))
-        ? `${rawAddr}, ${rawCity}`
-        : rawAddr;
-
+        ? `${rawAddr}, ${rawCity}` : rawAddr;
       const key = fullQuery.toLowerCase();
       if (geocodeCache[key]) return geocodeCache[key];
       if (!navigator.onLine) return null;
 
       const cleaned = fullQuery
         .replace(/\b(apt|apartment|unit|ste|suite|lot|#)\s*[\w-]+/gi, '')
-        .replace(/\./g, '')
-        .replace(/,\s*,/g, ',')
-        .replace(/\s+/g, ' ')
-        .trim();
-
+        .replace(/\./g, '').replace(/,\s*,/g, ',').replace(/\s+/g, ' ').trim();
       const expanded = cleaned
-        .replace(/\bHwy\b/gi, 'Highway')
-        .replace(/\bRd\b/gi, 'Road')
-        .replace(/\bSt\b/gi, 'Street')
-        .replace(/\bAve\b/gi, 'Avenue')
-        .replace(/\bDr\b/gi, 'Drive')
-        .replace(/\bLn\b/gi, 'Lane');
+        .replace(/\bHwy\b/gi, 'Highway').replace(/\bRd\b/gi, 'Road').replace(/\bSt\b/gi, 'Street')
+        .replace(/\bAve\b/gi, 'Avenue').replace(/\bDr\b/gi, 'Drive').replace(/\bLn\b/gi, 'Lane');
 
       const attempts = [...new Set([fullQuery, cleaned, expanded].filter(Boolean))];
-
       for (const q of attempts) {
         try {
           const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
@@ -3759,10 +3125,7 @@
       contactLayer.clearLayers();
 
       const withLocation = contacts.filter(c => (c.coords && c.coords.trim()) || (c.address && c.address.trim()));
-      if (withLocation.length === 0) {
-        statusEl.innerText = t('mapNoAddresses');
-        return;
-      }
+      if (withLocation.length === 0) { statusEl.innerText = t('mapNoAddresses'); return; }
 
       statusEl.innerText = t('mapLoading');
       const bounds = [];
@@ -3774,16 +3137,10 @@
         const rawCoords = String(c.coords || '').trim();
         const coordMatch = rawCoords.match(/^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/);
 
-        if (coordMatch) {
-          coords = { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[3]) };
-        } else if (c.address && c.address.trim()) {
-          coords = await geocodeAddress(c.address, c.city);
-        }
+        if (coordMatch) coords = { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[3]) };
+        else if (c.address && c.address.trim()) coords = await geocodeAddress(c.address, c.city);
 
-        if (!coords) {
-          notFound.push(c.name || 'Unnamed');
-          continue;
-        }
+        if (!coords) { notFound.push(c.name || 'Unnamed'); continue; }
 
         const isStudy = c.type === 'Bible Study';
         const status = isStudy ? getStudyStatus(c) : null;
@@ -3804,21 +3161,14 @@
           : `https://www.google.com/maps/search/?api=1&query=${q}`;
 
         L.circleMarker([coords.lat, coords.lon], {
-          radius: 9,
-          fillColor: color,
-          color: '#ffffff',
-          weight: 2.5,
-          opacity: 1,
-          fillOpacity: 0.95
-        })
-          .addTo(contactLayer)
-          .bindPopup(
-            `<strong>${escapeHtml(c.name)}</strong><br>` +
-            `<small>${escapeHtml(typeLabel)}</small><br>` +
-            `${escapeHtml(c.address || `${coords.lat}, ${coords.lon}`)}${c.address && c.city ? `, ${escapeHtml(c.city)}` : ''}<br>` +
-            (c.notes ? `<em>${escapeHtml(c.notes)}</em><br>` : '') +
-            `<a href="${dirUrl}" target="_blank" rel="noopener">${t('mapDirections')}</a>`
-          );
+          radius: 9, fillColor: color, color: '#ffffff', weight: 2.5, opacity: 1, fillOpacity: 0.95
+        }).addTo(contactLayer).bindPopup(
+          `<strong>${escapeHtml(c.name)}</strong><br>` +
+          `<small>${escapeHtml(typeLabel)}</small><br>` +
+          `${escapeHtml(c.address || `${coords.lat}, ${coords.lon}`)}${c.address && c.city ? `, ${escapeHtml(c.city)}` : ''}<br>` +
+          (c.notes ? `<em>${escapeHtml(c.notes)}</em><br>` : '') +
+          `<a href="${dirUrl}" target="_blank" rel="noopener">${t('mapDirections')}</a>`
+        );
 
         bounds.push([coords.lat, coords.lon]);
         plotted++;
@@ -3829,9 +3179,7 @@
       }
 
       let msg = t('mapReady').replace('{n}', plotted);
-      if (notFound.length > 0) {
-        msg += ` (${t('mapNotFoundSuffix')} ${notFound.join(', ')})`;
-      }
+      if (notFound.length > 0) msg += ` (${t('mapNotFoundSuffix')} ${notFound.join(', ')})`;
       statusEl.innerText = msg;
     }
 
@@ -3862,8 +3210,7 @@
       if (editingActivityId !== null) {
         const idx = activities.findIndex(a => String(a.id) === String(editingActivityId));
         if (idx !== -1) {
-          const prev = activities[idx];
-          activities[idx] = { ...prev, ...entryData, totalMinutes: undefined };
+          activities[idx] = { ...activities[idx], ...entryData, totalMinutes: undefined };
         }
       } else {
         activities.push({ id: Date.now(), ...entryData });
@@ -3874,11 +3221,10 @@
       updateTotals();
       renderActivityMonthOptions();
       renderActivities();
-      showToast(t('saveActivityBtn'));
+      showSaveConfirm(t('activitySavedTitle'), t('activitySavedMsg'));
       if (isTokenValid() && navigator.onLine) await saveToDrive();
     });
 
-    // Inline toggle of Credited Activity directly inside Activity Log Modal
     document.getElementById('activityList').addEventListener('change', async (e) => {
       const toggle = e.target.closest('[data-toggle-credited]');
       if (!toggle) return;
@@ -3898,7 +3244,7 @@
       if (editBtn) {
         const id = editBtn.getAttribute('data-edit-activity');
         const entry = activities.find(a => String(a.id) === String(id));
-        if (!entry || entry.isRollover) return;
+        if (!entry) return;
         editingActivityId = entry.id;
         document.getElementById('date').value = entry.date || '';
         document.getElementById('hours').value = entry.hours || 0;
@@ -3913,18 +3259,9 @@
 
       const deleteBtn = e.target.closest('[data-delete-activity]');
       if (deleteBtn) {
+        if (!confirm(t('confirmDeleteActivity'))) return;
         const id = deleteBtn.getAttribute('data-delete-activity');
-        const entry = activities.find(a => String(a.id) === String(id));
-        if (!entry) return;
-
-        if (entry.isRollover && entry.rolloverPair) {
-          if (!confirm(t('confirmDeleteRollover'))) return;
-          activities = activities.filter(a => !(a.rolloverPair === entry.rolloverPair && Boolean(a.credited) === Boolean(entry.credited)));
-        } else {
-          if (!confirm(t('confirmDeleteActivity'))) return;
-          activities = activities.filter(a => String(a.id) !== String(id));
-        }
-
+        activities = activities.filter(a => String(a.id) !== String(id));
         if (String(editingActivityId) === String(id)) resetActivityForm();
         saveLocal(true);
         updateTotals();
@@ -3970,11 +3307,10 @@
       updateTotals();
       renderCityFilterOptions();
       renderContacts();
-      showToast(t('addContactBtn'));
+      showSaveConfirm(t('contactSavedTitle'), t('contactSavedMsg'));
       if (isTokenValid() && navigator.onLine) await saveToDrive();
     });
 
-    // Inline dropdown update of Bible Study Status directly inside Contacts Modal
     document.getElementById('contactList').addEventListener('change', async (e) => {
       const sel = e.target.closest('[data-study-status-id]');
       if (!sel) return;
@@ -4064,9 +3400,8 @@
         if (a.credited) credMins += m;
         else regMins += m;
       });
-      const totalMins = regMins + credMins;
 
-      document.getElementById('selectedMonthTotal').innerText = formatMinutes(totalMins);
+      document.getElementById('selectedMonthTotal').innerText = formatMinutes(regMins + credMins);
       document.getElementById('selectedMonthBreakdown').innerText =
         t('breakdownFmt').replace('{r}', formatMinutes(regMins)).replace('{c}', formatMinutes(credMins));
 
@@ -4078,25 +3413,7 @@
       filtered.forEach(a => {
         const mins = entryTotalMins(a);
         const isCred = Boolean(a.credited);
-        const badgeHtml = a.isRollover
-          ? `<span class="tag-pill tag-rollover">${a.rolloverDir === 'out' ? t('rolloverBadgeOut') : t('rolloverBadgeIn')}</span>`
-          : `<span class="tag-pill ${isCred ? 'tag-credit' : 'tag-regular'}">${isCred ? t('creditBadge') : t('regularBadge')}</span>`;
-
-        const controlsHtml = a.isRollover
-          ? `<div class="small-btn-row">
-               <button type="button" class="small-btn delete-btn" data-delete-activity="${escapeHtml(a.id)}">${SVG.trash}<span>${t('deleteBtn')}</span></button>
-             </div>`
-          : `<div class="activity-credit-inline">
-               <label class="ios-switch ios-switch-sm" aria-label="${escapeHtml(t('creditedToggleInline'))}">
-                 <input type="checkbox" data-toggle-credited="${escapeHtml(a.id)}" ${isCred ? 'checked' : ''}>
-                 <span class="ios-switch-track"></span>
-               </label>
-               <span>${t('creditedToggleInline')}</span>
-             </div>
-             <div class="small-btn-row">
-               <button type="button" class="small-btn" data-edit-activity="${escapeHtml(a.id)}">${SVG.edit}<span>${t('editBtn')}</span></button>
-               <button type="button" class="small-btn delete-btn" data-delete-activity="${escapeHtml(a.id)}">${SVG.trash}<span>${t('deleteBtn')}</span></button>
-             </div>`;
+        const badgeHtml = `<span class="tag-pill ${isCred ? 'tag-credit' : 'tag-regular'}">${isCred ? t('creditBadge') : t('regularBadge')}</span>`;
 
         list.innerHTML += `
           <div class="list-item">
@@ -4108,7 +3425,17 @@
               <strong style="font-variant-numeric:tabular-nums;">${formatMinutes(mins)}</strong>
             </div>
             ${a.notes ? `<p class="note-text">${escapeHtml(a.notes)}</p>` : ''}
-            ${controlsHtml}
+            <div class="activity-credit-inline">
+              <label class="ios-switch ios-switch-sm" aria-label="${escapeHtml(t('creditedToggleInline'))}">
+                <input type="checkbox" data-toggle-credited="${escapeHtml(a.id)}" ${isCred ? 'checked' : ''}>
+                <span class="ios-switch-track"></span>
+              </label>
+              <span>${t('creditedToggleInline')}</span>
+            </div>
+            <div class="small-btn-row">
+              <button type="button" class="small-btn" data-edit-activity="${escapeHtml(a.id)}">${SVG.edit}<span>${t('editBtn')}</span></button>
+              <button type="button" class="small-btn delete-btn" data-delete-activity="${escapeHtml(a.id)}">${SVG.trash}<span>${t('deleteBtn')}</span></button>
+            </div>
           </div>
         `;
       });
@@ -4119,9 +3446,7 @@
       if (!select) return;
 
       const citySet = new Set();
-      contacts.forEach(c => {
-        citySet.add(extractCity(c) || t('otherCityLabel'));
-      });
+      contacts.forEach(c => citySet.add(extractCity(c) || t('otherCityLabel')));
 
       const sortedCities = Array.from(citySet).sort((a, b) => {
         if (a === t('otherCityLabel')) return 1;
@@ -4214,8 +3539,8 @@
       });
     }
 
-    // --- SEMI-CIRCULAR GAUGES & HOME TOTALS ---
-function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, displayGoalMins = targetMins, graceTargetMins = targetMins) {
+    // --- 240° OPEN-BOTTOM GAUGES & HOME TOTALS ---
+    function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, displayGoalMins = targetMins, graceTargetMins = targetMins) {
       if (targetMins <= 0 || displayGoalMins <= 0) {
         fillEl.style.strokeDashoffset = GAUGE_ARC_LEN;
         fillEl.style.stroke = 'var(--primary)';
@@ -4226,8 +3551,7 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
 
       const ratio = actualMins / displayGoalMins;
       const clamped = Math.max(0, Math.min(1, ratio));
-      const offset = GAUGE_ARC_LEN * (1 - clamped);
-      fillEl.style.strokeDashoffset = offset;
+      fillEl.style.strokeDashoffset = GAUGE_ARC_LEN * (1 - clamped);
       pctEl.innerText = `${Math.round(ratio * 100)}%`;
 
       const diffMins = actualMins - targetMins;
@@ -4241,11 +3565,9 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
         fillEl.style.stroke = 'var(--primary)';
         badgeEl.innerHTML = `<span class="status-badge status-neutral">${formatMinutes(diffMins)} ${t('remainingLabel')}</span>`;
       } else if (actualMins >= graceTargetMins) {
-        // Still inside the current month — not behind on completed months yet
         fillEl.style.stroke = 'var(--primary)';
         badgeEl.innerHTML = `<span class="status-badge status-neutral">-${formatMinutes(Math.abs(diffMins))} ${t('remainingLabel')}</span>`;
       } else {
-        // Actually behind completed months
         fillEl.style.stroke = 'var(--status-red)';
         badgeEl.innerHTML = `<span class="status-badge status-red">-${formatMinutes(Math.abs(diffMins))} ${t('behindLabel')}</span>`;
       }
@@ -4295,7 +3617,7 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
       const ytdFill = document.getElementById('ytdGaugeFill');
       const monthFill = document.getElementById('monthGaugeFill');
 
-     if (cfg.annualHours > 0) {
+      if (cfg.annualHours > 0) {
         document.getElementById('ytdTargetLine').innerText = `${t('ytdTargetPrefix')} ${monthsIn * cfg.monthlyHours} ${t('hrsLabel')}`;
         document.getElementById('annualQuotaLine').innerText = `${t('annualQuotaPrefix')} ${cfg.annualHours} ${t('hrsLabel')}`;
         document.getElementById('monthTargetLine').innerText = `${t('monthlyTargetPrefix')} ${cfg.monthlyHours} ${t('hrsLabel')}`;
@@ -4327,7 +3649,6 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
         setGauge(monthFill, document.getElementById('monthPctLabel'), document.getElementById('monthVarianceBadge'), 0, 0, true);
       }
 
-      // Home Hourglass Quick Snapshot
       document.getElementById('homeReportMonthLabel').innerText = monthName;
       document.getElementById('homeWholeHoursVal').innerText = monthStats.wholeRegHours;
       document.getElementById('homeCreditHoursVal').innerText = monthStats.wholeCredHours;
@@ -4347,7 +3668,6 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
       applySurface(currentSurface);
       applyRole(serviceRole);
       applyLanguage(currentLang);
-      syncOpenHgButton();
       startTimerLoop();
       initGoogleAuth();
       updateSyncPill();
@@ -4360,9 +3680,10 @@ function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, dis
       }
     });
   </script>
+
   <footer style="text-align:center; font-size:0.78rem; color:var(--muted); padding:1rem 0 2rem;">
-  <a href="./privacy.html" style="color:var(--muted);">Privacy Policy</a> &middot;
-  <a href="./terms.html" style="color:var(--muted);">Terms of Service</a>
-</footer>
+    <a href="./privacy.html" style="color:var(--muted);">Privacy Policy</a> &middot;
+    <a href="./terms.html" style="color:var(--muted);">Terms of Service</a>
+  </footer>
 </body>
 </html>
