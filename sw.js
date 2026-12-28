@@ -1,5 +1,5 @@
-const CACHE_NAME = 'service-tracker-v39';
-const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'service-tracker-v40';
+const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json', './FSC1.jpeg'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
