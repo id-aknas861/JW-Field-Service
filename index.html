@@ -2491,7 +2491,16 @@
     // --- MODALS & HOURGLASS BUTTONS ---
     const settingsModal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
-    document.getElementById('syncStatusPill').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('syncStatusPill').addEventListener('click', () => {
+      if (!isTokenValid() && userProfile?.email && navigator.onLine && tokenClient) {
+        tokenClient.requestAccessToken({
+          prompt: '',
+          hint: userProfile.email
+        });
+      } else {
+        settingsModal.classList.add('open');
+      }
+    });
     document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
     settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
 
@@ -2715,18 +2724,21 @@
         client_id: CLIENT_ID,
         scope: SCOPES,
         callback: async (resp) => {
-          if (resp.error) {
-            setStatus('Sign-in failed: ' + resp.error);
-            updateSyncPill();
-            return;
-          }
-          saveToken(resp.access_token, resp.expires_in);
-          setStatus(t('statusSyncing'));
-          await fetchUserProfile();
-          renderProfile();
-          await loadFromDrive();
+        if (resp.error) {
+          setStatus('Sign-in failed: ' + resp.error);
+          updateSyncPill();
+          return;
         }
-      });
+        saveToken(resp.access_token, resp.expires_in);
+        setStatus(t('statusSyncing'));
+        await fetchUserProfile();
+        renderProfile();
+        await loadFromDrive();
+      },
+      error_callback: () => {
+        updateSyncPill();
+      }
+    });
     }
 
     async function fetchUserProfile() {
@@ -3675,6 +3687,11 @@
       if (isTokenValid() && navigator.onLine) {
         setStatus(t('statusSyncing'));
         await loadFromDrive();
+      } else if (userProfile?.email && navigator.onLine && tokenClient) {
+        tokenClient.requestAccessToken({
+          prompt: '',
+          hint: userProfile.email
+        });
       } else {
         setStatus(t('statusLocal'));
       }
