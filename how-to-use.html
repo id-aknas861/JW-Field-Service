@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Use — Field Service Companion</title>
+  <link rel="icon" type="image/jpeg" href="./FSC1.jpeg">
+  <link rel="apple-touch-icon" href="./FSC1.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: rgba(255, 255, 255, 0.88);
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: linear-gradient(160deg, #ecfdf5 0%, #eff6ff 50%, #f5f3ff 100%);
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin: 0;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0.25rem 0 0;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .category {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(10px);
+    }
+    .category h2 {
+      font-size: 1.1rem;
+      margin: 0 0 0.75rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      padding: 0.6rem 0;
+    }
+    details:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    details[open] summary::after { content: "−"; }
+    details p, details ul {
+      margin: 0.5rem 0 0.25rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    details ul { padding-left: 1.25rem; }
+    details li { margin-bottom: 0.25rem; }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 0.35rem;
+      font-weight: 500;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="pageTitle">How to Use FSC</h1>
+      <p class="subtitle" id="pageSubtitle">Field Service Companion quick guide by category</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="pill-btn" id="langToggleBtn">ES</button>
+      <a href="./index.html" class="pill-btn" id="backBtn">← Back to App</a>
+    </div>
+  </header>
+
+  <main id="guideContent"></main>
+
+  <footer>
+    <a href="./index.html" id="footApp">App</a> ·
+    <a href="./privacy.html" id="footPrivacy">Privacy Policy</a> ·
+    <a href="./terms.html" id="footTerms">Terms of Service</a> ·
+    <a href="./how-to-use.html" id="footHowTo">How to Use</a>
+  </footer>
+
+  <script>
+    const GUIDE_DATA = {
+      en: {
+        docTitle: 'How to Use — Field Service Companion',
+        title: 'How to Use FSC',
+        subtitle: 'Field Service Companion quick guide by category',
+        backBtn: '← Back to App',
+        toggleBtn: 'Español',
+        footApp: 'App',
+        footPrivacy: 'Privacy Policy',
+        footTerms: 'Terms of Service',
+        footHowTo: 'How to Use',
+        sections: [
+          {
+            heading: '📊 Home & Service Summary',
+            items: [
+              {
+                open: true,
+                q: 'Reading your YTD & Monthly gauges',
+                a: '<p>The Home screen shows two progress gauges tracking your service year (September–August) and current month. Switch your service role from the dropdown (such as Regular Pioneer or Auxiliary Pioneer) to update your annual quota and monthly goal automatically.</p>'
+              },
+              {
+                q: 'Hourglass Monthly Report',
+                a: '<p>The Hourglass Monthly Report card totals your whole hours, credit hours, active Bible studies, and any extra minutes for the selected month. Tap <strong>Open Hourglass</strong> to launch your configured Hourglass shortcut directly.</p>'
+              }
+            ]
+          },
+          {
+            heading: '⏱️ Activity & Time Tracking',
+            items: [
+              {
+                q: 'Logging service hours manually',
+                a: '<p>Open the <strong>Activity</strong> tab to add a new service entry with the date, hours, minutes, and notes. Entries save immediately to your device—even when you are offline.</p>'
+              },
+              {
+                q: 'Using the built-in timer',
+                a: '<p>Start the timer when you begin ministry and stop it when finished to log your elapsed time directly into your activity history. You can review or filter past entries by month from the Activity tab.</p>'
+              }
+            ]
+          },
+          {
+            heading: '👥 Contacts & Bible Studies',
+            items: [
+              {
+                q: 'Adding return visits & studies',
+                a: '<p>Use the <strong>Contacts</strong> tab to save return visits and active Bible studies with names, notes, and visit details. Active Bible studies are counted automatically in your monthly summary.</p>'
+              },
+              {
+                q: 'Calendar export',
+                a: '<p>When scheduling follow-ups, you can save or export visit reminders to your device calendar so you never miss a return visit.</p>'
+              }
+            ]
+          },
+          {
+            heading: '🗺️ Maps',
+            items: [
+              {
+                q: 'Viewing saved locations',
+                a: '<p>Open the <strong>Maps</strong> tab to keep track of visit locations and navigate quickly when out in service.</p>'
+              }
+            ]
+          },
+          {
+            heading: '☁️ Google Sign-In & Sync',
+            items: [
+              {
+                q: 'Using the app without signing in',
+                a: '<p>You can use every feature without logging in. All records are stored locally on your device inside browser storage.</p>'
+              },
+              {
+                q: 'Backing up to Google Drive',
+                a: '<p>Open <strong>Settings</strong> and tap <strong>Sign in with Google</strong> to back up and sync your data inside a private, hidden folder in your own Google Drive. No one else can see your records.</p>'
+              },
+              {
+                q: 'Understanding the Sync Status Pill',
+                a: '<ul><li><strong>Synced:</strong> Your device and Google Drive match.</li><li><strong>Unsynced Changes:</strong> You have local edits waiting to upload.</li><li><strong>Reconnect Google:</strong> Your 1-hour Google session expired—tap the pill to reconnect quickly.</li><li><strong>Offline:</strong> No internet connection; changes stay safely on your device until you reconnect.</li></ul>'
+              },
+              {
+                q: 'Handling sync conflicts',
+                a: '<p>If your device and Google Drive have different records, a prompt lets you choose to <strong>Merge Both</strong> (recommended), <strong>Use Google Drive Backup</strong>, or <strong>Keep This Device &amp; Overwrite Drive</strong>.</p>'
+              }
+            ]
+          },
+          {
+            heading: '⚙️ Settings & Installing the App',
+            items: [
+              {
+                q: 'Language & Theme',
+                a: '<p>In <strong>Settings</strong>, switch between <strong>English</strong> and <strong>Español</strong>, and toggle your preferred Light or Dark theme. Your choices are saved automatically on that device.</p>'
+              },
+              {
+                q: 'Add to Home Screen (PWA)',
+                a: '<p>On iPhone Safari, tap <strong>Share → Add to Home Screen</strong>. On Android Chrome, tap the menu (⋮) → <strong>Add to Home screen</strong> or <strong>Install app</strong> so Field Service Companion runs like a native app and works offline.</p>'
+              }
+            ]
+          }
+        ]
+      },
+      es: {
+        docTitle: 'Cómo Usar — Field Service Companion',
+        title: 'Cómo Usar FSC',
+        subtitle: 'Guía rápida de Field Service Companion por categoría',
+        backBtn: '← Volver a la App',
+        toggleBtn: 'English',
+        footApp: 'App',
+        footPrivacy: 'Política de Privacidad',
+        footTerms: 'Términos de Servicio',
+        footHowTo: 'Cómo Usar',
+        sections: [
+          {
+            heading: '📊 Inicio y Resumen de Servicio',
+            items: [
+              {
+                open: true,
+                q: 'Cómo leer los medidores anual y mensual',
+                a: '<p>La pantalla de Inicio muestra dos medidores de progreso para tu año de servicio (septiembre–agosto) y el mes actual. Cambia tu rol en el menú desplegable (como Precursor Regular o Precursor Auxiliar) para actualizar automáticamente tu cuota anual y meta mensual.</p>'
+              },
+              {
+                q: 'Informe Mensual de Hourglass',
+                a: '<p>La tarjeta de Informe Mensual suma tus horas enteras, horas de crédito, estudios bíblicos activos y minutos adicionales del mes seleccionado. Toca <strong>Open Hourglass</strong> para abrir directamente tu acceso directo de Hourglass.</p>'
+              }
+            ]
+          },
+          {
+            heading: '⏱️ Actividad y Registro de Tiempo',
+            items: [
+              {
+                q: 'Registrar horas manualmente',
+                a: '<p>Abre la pestaña <strong>Actividad</strong> para agregar una nueva entrada con fecha, horas, minutos y notas. Los datos se guardan de inmediato en tu dispositivo, incluso sin conexión a internet.</p>'
+              },
+              {
+                q: 'Usar el temporizador integrado',
+                a: '<p>Inicia el temporizador al comenzar el ministerio y deténlo al terminar para guardar el tiempo transcurrido en tu historial. Puedes revisar o filtrar entradas anteriores por mes desde la pestaña Actividad.</p>'
+              }
+            ]
+          },
+          {
+            heading: '👥 Contactos y Estudios Bíblicos',
+            items: [
+              {
+                q: 'Agregar revisitas y estudios',
+                a: '<p>Usa la pestaña <strong>Contactos</strong> para guardar revisitas y estudios bíblicos activos con nombre, notas y detalles. Los estudios activos se cuentan automáticamente en tu resumen mensual.</p>'
+              },
+              {
+                q: 'Exportar al calendario',
+                a: '<p>Al programar seguimientos, puedes guardar o exportar recordatorios de visita al calendario de tu dispositivo para no olvidar ninguna revisita.</p>'
+              }
+            ]
+          },
+          {
+            heading: '🗺️ Mapas',
+            items: [
+              {
+                q: 'Ver ubicaciones guardadas',
+                a: '<p>Abre la pestaña <strong>Mapas</strong> para llevar el control de las ubicaciones de tus visitas y navegar rápidamente cuando estás en el ministerio.</p>'
+              }
+            ]
+          },
+          {
+            heading: '☁️ Inicio de Sesión con Google y Sincronización',
+            items: [
+              {
+                q: 'Usar la app sin iniciar sesión',
+                a: '<p>Puedes usar todas las funciones sin iniciar sesión. Todos los registros se guardan localmente en el almacenamiento del navegador de tu dispositivo.</p>'
+              },
+              {
+                q: 'Respaldar en Google Drive',
+                a: '<p>Abre <strong>Ajustes</strong> y toca <strong>Iniciar sesión con Google</strong> para respaldar y sincronizar tus datos en una carpeta privada y oculta dentro de tu propio Google Drive. Nadie más puede ver tus registros.</p>'
+              },
+              {
+                q: 'Entender el indicador de sincronización',
+                a: '<ul><li><strong>Sincronizado:</strong> Tu dispositivo y Google Drive coinciden.</li><li><strong>Sin sincronizar:</strong> Tienes cambios locales pendientes de subir.</li><li><strong>Reconectar Google:</strong> Tu sesión de 1 hora expiró; toca el indicador para reconectarte rápido.</li><li><strong>Sin conexión:</strong> No hay internet; tus cambios quedan seguros en tu dispositivo hasta que te reconectes.</li></ul>'
+              },
+              {
+                q: 'Resolver conflictos de sincronización',
+                a: '<p>Si tu dispositivo y Google Drive tienen datos distintos, aparecerá una ventana para elegir entre <strong>Combinar Ambos</strong> (recomendado), <strong>Usar Respaldo de Google Drive</strong> o <strong>Mantener Este Dispositivo</strong>.</p>'
+              }
+            ]
+          },
+          {
+            heading: '⚙️ Ajustes e Instalación de la App',
+            items: [
+              {
+                q: 'Idioma y Tema',
+                a: '<p>En <strong>Ajustes</strong>, cambia entre <strong>English</strong> y <strong>Español</strong>, y alterna entre el tema claro y oscuro. Tus preferencias se guardan automáticamente en ese dispositivo.</p>'
+              },
+              {
+                q: 'Agregar a la pantalla de inicio (PWA)',
+                a: '<p>En Safari (iPhone), toca <strong>Compartir → Agregar a inicio</strong>. En Chrome (Android), toca el menú (⋮) → <strong>Agregar a la pantalla principal</strong> o <strong>Instalar app</strong> para usarla como aplicación nativa y sin conexión.</p>'
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    let currentLang = localStorage.getItem('jw_lang') === 'es' ? 'es' : 'en';
+
+    function renderGuide(lang) {
+      const data = GUIDE_DATA[lang] || GUIDE_DATA.en;
+      document.documentElement.lang = lang;
+      document.title = data.docTitle;
+      document.getElementById('pageTitle').textContent = data.title;
+      document.getElementById('pageSubtitle').textContent = data.subtitle;
+      document.getElementById('backBtn').textContent = data.backBtn;
+      document.getElementById('langToggleBtn').textContent = data.toggleBtn;
+      document.getElementById('footApp').textContent = data.footApp;
+      document.getElementById('footPrivacy').textContent = data.footPrivacy;
+      document.getElementById('footTerms').textContent = data.footTerms;
+      document.getElementById('footHowTo').textContent = data.footHowTo;
+
+      const container = document.getElementById('guideContent');
+      container.innerHTML = data.sections.map(sec => `
+        <section class="category">
+          <h2>${sec.heading}</h2>
+          ${sec.items.map(item => `
+            <details${item.open ? ' open' : ''}>
+              <summary>${item.q}</summary>
+              ${item.a}
+            </details>
+          `).join('')}
+        </section>
+      `).join('');
+    }
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'es' : 'en';
+      localStorage.setItem('jw_lang', currentLang);
+      renderGuide(currentLang);
+    });
+
+    renderGuide(currentLang);
+  </script>
+</body>
+</html>
