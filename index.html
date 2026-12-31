@@ -28,7 +28,7 @@
 
   <style>
     /* ============================================================
-       DESIGN TOKENS: SPRING LIGHT & WINTER DARK + CLEAR / FROSTED
+       1. DESIGN TOKENS: SPRING LIGHT & WINTER DARK + CLEAR / FROSTED
        ============================================================ */
     :root,
     [data-theme="light"] {
@@ -185,7 +185,7 @@
     }
 
     /* ============================================================
-       BASE & AMBIENT BACKGROUND
+       2. BASE & AMBIENT BACKGROUND
        ============================================================ */
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -195,7 +195,7 @@
     }
 
     body {
-    font-family: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
       min-height: 100vh;
       padding: calc(0.9rem + env(safe-area-inset-top)) 0.95rem calc(6.9rem + env(safe-area-inset-bottom));
@@ -210,7 +210,6 @@
       transition: background-color 0.28s ease, color 0.22s ease;
     }
 
-    /* SVG Icon Sizing */
     .icon {
       width: 18px;
       height: 18px;
@@ -226,13 +225,18 @@
     .icon-sm { width: 15px; height: 15px; }
     .icon-fill { fill: currentColor; stroke: none; }
 
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spin { animation: spin 0.9s linear infinite; }
+
     .app-container {
       max-width: 720px;
       margin: 0 auto;
     }
 
     /* ============================================================
-       HEADER
+       3. HEADER
        ============================================================ */
     .app-header {
       display: flex;
@@ -258,17 +262,9 @@
       padding: 0;
       box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);
     }
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .brand-text {
-      text-align: center;
-      min-width: 0;
-    }
+    .brand-text { text-align: center; min-width: 0; }
     .brand-title {
       margin: 0;
       font-size: 1.48rem;
@@ -316,13 +312,7 @@
       white-space: nowrap;
       transition: transform 0.12s ease, background 0.2s ease;
     }
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      flex-shrink: 0;
-    }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
     .sync-pill.synced { color: var(--status-green); background: var(--status-green-bg); border-color: transparent; box-shadow: none; }
     .sync-pill.pending { color: var(--status-purple); background: var(--status-purple-bg); border-color: transparent; box-shadow: none; }
     .sync-pill.offline { color: var(--status-red); background: var(--status-red-bg); border-color: transparent; box-shadow: none; }
@@ -355,7 +345,7 @@
     }
 
     /* ============================================================
-       TAB PANELS & GLASS CARDS
+       4. TAB PANELS, GLASS CARDS & FORMS
        ============================================================ */
     .tab-panel { display: none; }
     .tab-panel.active {
@@ -400,10 +390,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .title-icon-badge.study {
-      background: var(--accent-study-soft);
-      color: var(--accent-study);
-    }
+    .title-icon-badge.study { background: var(--accent-study-soft); color: var(--accent-study); }
 
     label {
       display: block;
@@ -414,10 +401,7 @@
       color: var(--text-secondary);
     }
 
-    input, textarea, select, button {
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
+    input, textarea, select, button { font-family: inherit; font-size: 0.95rem; }
 
     input[type="text"],
     input[type="tel"],
@@ -443,11 +427,11 @@
     select {
       appearance: none;
       -webkit-appearance: none;
-      padding-right: 2.1rem;
+      padding-right: 2.25rem;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2358756e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 0.7rem center;
-      background-size: 16px;
+      background-position: right 0.75rem center;
+      background-size: 14px 14px;
     }
     [data-theme="dark"] select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238ea9bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -455,7 +439,6 @@
 
     #date { max-width: 215px; }
 
-    /* Buttons */
     button {
       width: 100%;
       padding: 0.72rem 1rem;
@@ -478,32 +461,20 @@
       background: var(--primary-grad);
       box-shadow: 0 6px 18px rgba(13, 148, 136, 0.24);
     }
-    [data-theme="dark"] button.primary-grad {
-      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.28);
-    }
-    button.secondary {
-      background: var(--text-secondary);
-      color: #ffffff;
-    }
-    [data-theme="dark"] button.secondary {
-      background: #2b445b;
-      color: var(--text);
-    }
+    [data-theme="dark"] button.primary-grad { box-shadow: 0 6px 20px rgba(14, 165, 233, 0.28); }
+    button.secondary { background: var(--text-secondary); color: #ffffff; }
+    [data-theme="dark"] button.secondary { background: #2b445b; color: var(--text); }
     button.outline-btn {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border-subtle);
     }
     button.outline-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-    button.ghost-danger {
-      background: var(--status-red-bg);
-      color: var(--status-red);
-      border: 1px solid transparent;
-    }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.ghost-danger { background: var(--status-red-bg); color: var(--status-red); border: 1px solid transparent; }
+    button:disabled { opacity: 0.58; cursor: not-allowed; transform: none; }
 
     /* ============================================================
-       HOME: SERVICE SUMMARY & 240° OPEN-BOTTOM GAUGES
+       5. HOME: SERVICE SUMMARY & GAUGES
        ============================================================ */
     .summary-top-row {
       display: flex;
@@ -554,11 +525,7 @@
       height: 158px;
       margin: 0 auto 0.1rem;
     }
-    .gauge-svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
+    .gauge-svg { width: 100%; height: 100%; overflow: visible; }
     .gauge-halo {
       fill: none;
       stroke: var(--gauge-track);
@@ -567,12 +534,7 @@
       stroke-linecap: round;
       opacity: 0.75;
     }
-    .gauge-track {
-      fill: none;
-      stroke: var(--gauge-track);
-      stroke-width: 13;
-      stroke-linecap: round;
-    }
+    .gauge-track { fill: none; stroke: var(--gauge-track); stroke-width: 13; stroke-linecap: round; }
     .gauge-fill {
       fill: none;
       stroke: var(--primary);
@@ -583,9 +545,7 @@
       filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.12));
       transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
     }
-    [data-theme="dark"] .gauge-fill {
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.25));
-    }
+    [data-theme="dark"] .gauge-fill { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.25)); }
 
     .gauge-center {
       position: absolute;
@@ -625,12 +585,7 @@
       gap: 0.18rem;
     }
     .stat-sub { font-size: 0.8rem; color: var(--muted); margin: 0; }
-    .stat-breakdown {
-      font-size: 0.74rem;
-      font-weight: 650;
-      color: var(--text-secondary);
-      margin: 0.15rem 0 0;
-    }
+    .stat-breakdown { font-size: 0.74rem; font-weight: 650; color: var(--text-secondary); margin: 0.15rem 0 0; }
 
     .status-badge {
       display: inline-flex;
@@ -648,13 +603,7 @@
     .status-red { color: var(--status-red); background: var(--status-red-bg); }
     .status-purple { color: var(--status-purple); background: var(--status-purple-bg); }
 
-    /* Home: Month-End Hourglass Quick Card */
-    .report-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.55rem;
-      margin: 0.5rem 0 0.75rem;
-    }
+    .report-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; margin: 0.5rem 0 0.75rem; }
     .kpi-tile {
       background: var(--surface);
       border: 1px solid var(--card-border);
@@ -662,27 +611,12 @@
       padding: 0.68rem 0.5rem;
       text-align: center;
     }
-    .kpi-num {
-      font-size: 1.32rem;
-      font-weight: 780;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      line-height: 1.15;
-    }
-    .kpi-label {
-      font-size: 0.71rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 0.18rem;
-    }
-    .helper-inline {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin: 0 0 0.25rem;
-    }
+    .kpi-num { font-size: 1.32rem; font-weight: 780; font-variant-numeric: tabular-nums; color: var(--text); line-height: 1.15; }
+    .kpi-label { font-size: 0.71rem; font-weight: 600; color: var(--muted); margin-top: 0.18rem; }
+    .helper-inline { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.25rem; }
 
     /* ============================================================
-       ACTIVITY TIMER CARD & IOS TOGGLE SWITCH
+       6. TIMER CARD & IOS TOGGLE SWITCH
        ============================================================ */
     .timer-card {
       background: var(--primary-grad);
@@ -690,14 +624,9 @@
       border: none;
       box-shadow: 0 12px 30px rgba(13, 148, 136, 0.26);
     }
-    [data-theme="dark"] .timer-card {
-      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.30);
-    }
+    [data-theme="dark"] .timer-card { box-shadow: 0 12px 32px rgba(2, 132, 199, 0.30); }
     .timer-card h2 { color: #ffffff; margin-bottom: 0.25rem; }
-    .timer-card .title-icon-badge {
-      background: rgba(255, 255, 255, 0.20);
-      color: #ffffff;
-    }
+    .timer-card .title-icon-badge { background: rgba(255, 255, 255, 0.20); color: #ffffff; }
     .timer-display {
       font-size: 2.7rem;
       font-weight: 800;
@@ -706,12 +635,7 @@
       text-align: center;
       margin: 0.4rem 0 0.15rem;
     }
-    .timer-sub {
-      text-align: center;
-      font-size: 0.83rem;
-      opacity: 0.92;
-      margin: 0 0 0.8rem;
-    }
+    .timer-sub { text-align: center; font-size: 0.83rem; opacity: 0.92; margin: 0 0 0.8rem; }
     .timer-credit-row {
       display: flex;
       align-items: center;
@@ -781,13 +705,12 @@
     .timer-card .ios-switch-track { background: rgba(255, 255, 255, 0.32); }
     .timer-card .ios-switch input:checked + .ios-switch-track { background: #ffffff; }
     .timer-card .ios-switch input:checked + .ios-switch-track::after { background: var(--primary); }
-
     .ios-switch-sm .ios-switch-track { width: 36px; height: 21px; }
     .ios-switch-sm .ios-switch-track::after { width: 15px; height: 15px; top: 3px; left: 3px; }
     .ios-switch-sm input:checked + .ios-switch-track::after { transform: translateX(15px); }
 
     /* ============================================================
-       LISTS, STUDY STATUS DROPDOWNS & CONTACTS
+       7. LISTS, STUDY STATUS DROPDOWNS & CONTACTS
        ============================================================ */
     .city-group-header {
       font-size: 0.76rem;
@@ -815,13 +738,7 @@
     }
     .list-item:last-child { margin-bottom: 0; }
 
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
+    .item-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 
     .tag-pill {
       display: inline-flex;
@@ -866,13 +783,7 @@
       margin-top: 0.45rem;
     }
 
-    .item-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.85rem;
-      margin-top: 0.52rem;
-      align-items: center;
-    }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 0.45rem 0.85rem; margin-top: 0.52rem; align-items: center; }
     .action-link {
       color: var(--primary);
       text-decoration: none;
@@ -918,7 +829,7 @@
     .row-tight > button { margin-top: 0.5rem; }
 
     /* ============================================================
-       MAP TAB
+       8. MAP TAB
        ============================================================ */
     #serviceMap {
       width: 100%;
@@ -937,7 +848,7 @@
     .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 
     /* ============================================================
-       FLOATING BOTTOM DOCK
+       9. FLOATING BOTTOM DOCK & THEME-MATCHED FOOTER
        ============================================================ */
     .floating-dock {
       position: fixed;
@@ -980,8 +891,51 @@
     .dock-item .icon { width: 21px; height: 21px; stroke-width: 1.9; }
     .dock-item.active .icon { stroke-width: 2.25; }
 
+    .app-footer {
+      max-width: 720px;
+      margin: 0.5rem auto 0;
+      display: flex;
+      justify-content: center;
+    }
+    .footer-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem 0.55rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow-eff);
+      font-size: 0.76rem;
+      font-weight: 550;
+      color: var(--muted);
+    }
+    .footer-link {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.15rem 0.3rem;
+      border-radius: 999px;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+    .footer-link:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .footer-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+
     /* ============================================================
-       MODALS & SEGMENTED CONTROLS
+       10. MODALS, SEGMENTED CONTROLS & CSV SECTION
        ============================================================ */
     .modal-backdrop {
       position: fixed;
@@ -1092,6 +1046,16 @@
 
     .setting-divider { border: none; border-top: 1px solid var(--border-subtle); margin: 1rem 0 0.4rem; }
 
+    .csv-controls-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .csv-controls-row select { flex: 1; min-width: 130px; }
+    .csv-controls-row button { margin-top: 0; flex: 1; min-width: 130px; padding: 0.62rem 0.8rem; font-size: 0.86rem; }
+
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1124,31 +1088,56 @@
       box-shadow: 0 3px 12px rgba(56, 189, 248, 0.26);
     }
 
-    /* Toast */
+    /* Toast Notification (default, success, error) */
     .toast {
       position: fixed;
       left: 50%;
       bottom: calc(5.8rem + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(16px);
-      background: rgba(15, 41, 35, 0.92);
+      background: rgba(15, 41, 35, 0.94);
       color: #ffffff;
-      padding: 0.56rem 1rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: 16px;
+      font-size: 0.83rem;
       font-weight: 600;
+      line-height: 1.35;
+      max-width: min(92vw, 420px);
+      text-align: center;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
       z-index: 1200;
-      white-space: nowrap;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
-    [data-theme="dark"] .toast { background: rgba(238, 246, 252, 0.95); color: #07111a; }
+    [data-theme="dark"] .toast { background: rgba(238, 246, 252, 0.96); color: #07111a; }
+    .toast.toast-success { background: #15803d; color: #ffffff; }
+    .toast.toast-error { background: #be123c; color: #ffffff; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* =========================================
-       CLEAR THEME — iOS Liquid Glass Contrast
-       ========================================= */
+    /* Save Confirmation Pop-Up */
+    #saveConfirmModal { align-items: center; }
+    #saveConfirmModal .modal { max-width: 340px; text-align: center; padding: 1.5rem 1.25rem 1.25rem; }
+    .save-confirm-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 0.85rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 185, 129, 0.16);
+      color: #10b981;
+    }
+    #saveConfirmTitle { margin: 0 0 0.35rem; font-size: 1.15rem; }
+    #saveConfirmMessage { margin: 0 0 1.25rem; font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
+    #saveConfirmDoneBtn { width: 100%; margin-top: 0; }
+
+    /* ============================================================
+       11. CLEAR THEME — iOS Liquid Glass Contrast
+       ============================================================ */
     [data-surface="clear"][data-theme="dark"] body {
       background:
         radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.28), transparent 42%),
@@ -1169,7 +1158,8 @@
 
     [data-surface="clear"] .card,
     [data-surface="clear"] .modal,
-    [data-surface="clear"] nav.floating-dock {
+    [data-surface="clear"] nav.floating-dock,
+    [data-surface="clear"] .footer-pill {
       backdrop-filter: blur(10px) saturate(180%);
       -webkit-backdrop-filter: blur(10px) saturate(180%);
       background: linear-gradient(
@@ -1187,7 +1177,8 @@
 
     [data-surface="clear"][data-theme="dark"] .card,
     [data-surface="clear"][data-theme="dark"] .modal,
-    [data-surface="clear"][data-theme="dark"] nav.floating-dock {
+    [data-surface="clear"][data-theme="dark"] nav.floating-dock,
+    [data-surface="clear"][data-theme="dark"] .footer-pill {
       backdrop-filter: blur(10px) saturate(175%);
       -webkit-backdrop-filter: blur(10px) saturate(175%);
       background: linear-gradient(
@@ -1226,36 +1217,6 @@
       border: 1px solid rgba(255, 255, 255, 0.20);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
-
-    /* =========================================
-       SAVE CONFIRMATION POP-UP
-       ========================================= */
-    #saveConfirmModal { align-items: center; }
-    #saveConfirmModal .modal {
-      max-width: 340px;
-      text-align: center;
-      padding: 1.5rem 1.25rem 1.25rem;
-    }
-    .save-confirm-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 0.85rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(16, 185, 129, 0.16);
-      color: #10b981;
-    }
-    #saveConfirmTitle { margin: 0 0 0.35rem; font-size: 1.15rem; }
-    #saveConfirmMessage { margin: 0 0 1.25rem; font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
-    #saveConfirmDoneBtn { width: 100%; margin-top: 0; }
-    select {
-    background-repeat: no-repeat !important;
-    background-position: right 0.75rem center !important;
-    background-size: 14px 14px !important;
-    padding-right: 2.25rem !important;
-}
   </style>
 </head>
 <body>
@@ -1572,6 +1533,17 @@
       </section>
     </main>
 
+    <!-- THEME-MATCHED FOOTER -->
+    <footer class="app-footer" aria-label="Legal and Help Links">
+      <div class="footer-pill">
+        <a href="./privacy.html" class="footer-link">Privacy Policy</a>
+        <span class="footer-sep" aria-hidden="true"></span>
+        <a href="./terms.html" class="footer-link">Terms of Service</a>
+        <span class="footer-sep" aria-hidden="true"></span>
+        <a href="./how-to-use.html" class="footer-link">How to Use</a>
+      </div>
+    </footer>
+
   </div>
 
   <!-- FLOATING BOTTOM DOCK -->
@@ -1717,7 +1689,10 @@
 
       <div class="row-tight">
         <button id="signInBtn" type="button" class="primary-grad" data-i18n="signInBtn">Sign in with Google</button>
-        <button id="syncNowBtn" type="button" class="secondary" style="display:none;" data-i18n="syncNowBtn">Sync Now</button>
+        <button id="syncNowBtn" type="button" class="secondary" style="display:none;">
+          <svg class="icon icon-sm" id="syncNowIcon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span id="syncNowLabel" data-i18n="syncNowBtn">Sync Now</span>
+        </button>
       </div>
       <button id="signOutBtn" type="button" class="ghost-danger" style="display:none;margin-top:0.5rem;" data-i18n="signOutBtn">Sign Out</button>
       <p id="syncStatus" class="status"></p>
@@ -1780,24 +1755,30 @@
       <label for="hgUrlInput" data-i18n="hgUrlLabel">Hourglass Web URL (Optional override)</label>
       <input type="url" id="hgUrlInput" placeholder="https://app.hourglass-app.com">
 
-      <div class="settings-section" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
-      <h3 style="margin:0 0 0.5rem; font-size:0.95rem;">Yearly CSV Backup</h3>
+      <hr class="setting-divider">
 
-      <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; cursor:pointer;">
-        <input type="checkbox" id="autoCsvBackupToggle">
-        <span>Auto-update Activity &amp; Contacts CSVs in Google Drive (<code>FSC Backups</code>)</span>
+      <h3 style="margin:0.6rem 0 0.35rem; font-size:0.95rem;" data-i18n="csvBackupTitle">Yearly CSV Backup</h3>
+
+      <label class="toggle-row" for="autoCsvBackupToggle" style="margin-top:0.4rem;">
+        <span class="toggle-row-text">
+          <span class="toggle-row-title" data-i18n="autoCsvTitle">Auto-update Drive CSVs</span>
+          <span class="toggle-row-sub" data-i18n="autoCsvSub">Keeps Activity &amp; Contacts CSVs updated in FSC Backups</span>
+        </span>
+        <span class="ios-switch ios-switch-sm">
+          <input type="checkbox" id="autoCsvBackupToggle">
+          <span class="ios-switch-track"></span>
+        </span>
       </label>
 
-      <div style="display:flex; gap:0.5rem; margin-top:0.75rem; align-items:center; flex-wrap:wrap;">
-        <select id="csvServiceYearSelect" style="flex:1; min-width:130px;"></select>
-        <button type="button" id="exportCsvDeviceBtn" class="secondary">Export CSVs</button>
-        <button type="button" id="backupCsvDriveBtn" class="outline-btn">Save CSVs to Drive</button>
+      <div class="csv-controls-row">
+        <select id="csvServiceYearSelect" aria-label="Service Year for CSV export"></select>
+        <button type="button" id="exportCsvDeviceBtn" class="secondary" data-i18n="exportCsvBtn">Export CSVs</button>
+        <button type="button" id="backupCsvDriveBtn" class="outline-btn" data-i18n="saveCsvDriveBtn">Save CSVs to Drive</button>
       </div>
 
-      <p id="csvBackupStatus" class="status" style="margin:0.4rem 0 0; font-size:0.8rem;"></p>
+      <p id="csvBackupStatus" class="status" style="margin:0.45rem 0 0; font-size:0.8rem;"></p>
     </div>
-        </div>
-      </div>
+  </div>
 
   <!-- SAVE CONFIRMATION MODAL -->
   <div class="modal-backdrop" id="saveConfirmModal" role="dialog" aria-modal="true" aria-labelledby="saveConfirmTitle">
@@ -1813,14 +1794,17 @@
     </div>
   </div>
 
-  <!-- TOAST -->
+  <!-- TOAST NOTIFICATION -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // --- CONFIG ---
+    // ============================================================
+    // 1. CONFIGURATION & CONSTANTS
+    // ============================================================
     const CLIENT_ID = '617567965267-cn7if1e93pa15bsjl0e6r8fhde1qjo86.apps.googleusercontent.com';
     const SCOPES = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file openid email profile';
     const DATA_FILENAME = 'jw_service_data.json';
+    const CSV_BACKUP_FOLDER_NAME = 'FSC Backups';
     const GAUGE_ARC_LEN = 351.86;
     const DEFAULT_HG_URL = 'https://app.hourglass-app.com';
 
@@ -1830,7 +1814,6 @@
       publisher: { annualHours: 0, monthlyHours: 0 }
     };
 
-    // --- INLINE VECTOR ICONS ---
     const SVG = {
       phone: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
       pin: '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
@@ -1877,6 +1860,11 @@
         extraMinsNoteHome: 'Extra minutes this month: {reg} regular, {cred} credit.',
         noExtraMinsNoteHome: 'No extra minutes this month.',
         hgUrlLabel: 'Hourglass Web URL (Optional override)',
+        csvBackupTitle: 'Yearly CSV Backup',
+        autoCsvTitle: 'Auto-update Drive CSVs',
+        autoCsvSub: 'Keeps Activity & Contacts CSVs updated in FSC Backups',
+        exportCsvBtn: 'Export CSVs',
+        saveCsvDriveBtn: 'Save CSVs to Drive',
         doneBtn: 'Done',
         activitySavedTitle: 'Activity Saved',
         activitySavedMsg: 'Your field service activity has been saved.',
@@ -1971,6 +1959,12 @@
         signInBtn: 'Sign in with Google',
         reconnectBtn: 'Reconnect Google',
         syncNowBtn: 'Sync Now',
+        syncingBtn: 'Syncing...',
+        syncSuccessToast: 'Sync successful!',
+        syncChoiceToast: 'Conflict found — choose how to sync.',
+        syncFailOffline: 'Sync failed: You are offline.',
+        syncFailAuth: 'Sync failed: Session expired. Please sign in again.',
+        syncFailPrefix: 'Sync failed:',
         signOutBtn: 'Sign Out',
         languageLabel: 'Language',
         themeLabel: 'Theme',
@@ -2041,6 +2035,11 @@
         extraMinsNoteHome: 'Minutos extra este mes: {reg} regular, {cred} acreditados.',
         noExtraMinsNoteHome: 'No hay minutos extra este mes.',
         hgUrlLabel: 'URL web de Hourglass (Opcional)',
+        csvBackupTitle: 'Respaldo Anual CSV',
+        autoCsvTitle: 'Actualizar CSVs en Drive',
+        autoCsvSub: 'Mantiene Actividad y Contactos actualizados en FSC Backups',
+        exportCsvBtn: 'Exportar CSVs',
+        saveCsvDriveBtn: 'Guardar en Drive',
         doneBtn: 'Listo',
         activitySavedTitle: 'Actividad Guardada',
         activitySavedMsg: 'Tu actividad de servicio ha sido guardada.',
@@ -2135,6 +2134,12 @@
         signInBtn: 'Iniciar sesion con Google',
         reconnectBtn: 'Reconectar Google',
         syncNowBtn: 'Sincronizar',
+        syncingBtn: 'Sincronizando...',
+        syncSuccessToast: 'Sincronizacion exitosa!',
+        syncChoiceToast: 'Conflicto encontrado — elige como sincronizar.',
+        syncFailOffline: 'Error al sincronizar: Sin conexion a internet.',
+        syncFailAuth: 'Error al sincronizar: Sesion expirada. Inicia sesion nuevamente.',
+        syncFailPrefix: 'Error al sincronizar:',
         signOutBtn: 'Cerrar sesion',
         languageLabel: 'Idioma',
         themeLabel: 'Tema',
@@ -2172,7 +2177,9 @@
       }
     };
 
-    // --- AUTH & SYNC STATE ---
+    // ============================================================
+    // 2. APPLICATION STATE
+    // ============================================================
     let tokenClient = null;
     let accessToken = localStorage.getItem('jw_access_token') || null;
     let tokenExpiresAt = parseInt(localStorage.getItem('jw_token_expires_at') || '0', 10);
@@ -2181,17 +2188,14 @@
     let localUpdatedAt = localStorage.getItem('jw_local_updated_at') || null;
     let pendingRemoteData = null;
 
-    // --- TIMER STATE ---
     let timerStartMs = parseInt(localStorage.getItem('jw_timer_start_ms') || '0', 10) || null;
     let timerInterval = null;
 
-    // --- MAP STATE ---
     let mapInstance = null;
     let userMarker = null;
     let contactLayer = null;
     let geocodeCache = JSON.parse(localStorage.getItem('jw_geocode_cache') || '{}');
 
-    // --- UI & DATA STATE ---
     let editingActivityId = null;
     let editingContactId = null;
     let selectedActivityMonth = null;
@@ -2205,11 +2209,14 @@
     let mapPref = localStorage.getItem('jw_map_pref') || 'both';
     let calPref = localStorage.getItem('jw_cal_pref') || 'both';
     let hgUrl = (localStorage.getItem('jw_hg_url') || '').trim();
+    let autoCsvBackup = localStorage.getItem('jw_auto_csv_backup') === 'true';
     let userProfile = JSON.parse(localStorage.getItem('jw_user_profile') || 'null');
     let activities = JSON.parse(localStorage.getItem('jw_activities') || '[]');
     let contacts = JSON.parse(localStorage.getItem('jw_contacts') || '[]');
 
-    // --- HELPERS ---
+    // ============================================================
+    // 3. CORE HELPERS & NOTIFICATIONS
+    // ============================================================
     function t(key) {
       return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
     }
@@ -2220,37 +2227,73 @@
       }[ch]));
     }
 
-    function showToast(msg) {
+    /** Displays a toast notification. type: 'default' | 'success' | 'error' */
+    function showToast(msg, type = 'default', duration = 3000) {
       const el = document.getElementById('toast');
       if (!el) return;
+      el.classList.remove('toast-success', 'toast-error');
+      if (type === 'success') el.classList.add('toast-success');
+      if (type === 'error') el.classList.add('toast-error');
       el.innerText = msg;
       el.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), duration);
     }
 
-    const saveConfirmModal = document.getElementById('saveConfirmModal');
-    function showSaveConfirm(title, message) {
-      const titleEl = document.getElementById('saveConfirmTitle');
-      const msgEl = document.getElementById('saveConfirmMessage');
-      if (titleEl) titleEl.textContent = title;
-      if (msgEl) msgEl.textContent = message;
-      if (saveConfirmModal) saveConfirmModal.classList.add('open');
+    /** Extracts a brief, readable message from a Google API error response */
+    function extractApiError(status, rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        if (parsed?.error?.message) return `${status}: ${parsed.error.message}`;
+      } catch (_) {}
+      const clean = String(rawText || '').replace(/\s+/g, ' ').trim();
+      if (status === 401) return 'Session expired (401). Sign in again.';
+      if (status === 403) return 'Access denied (403). Check Drive permissions.';
+      if (status === 404) return 'Backup file not found (404).';
+      return clean ? `HTTP ${status}: ${clean.slice(0, 90)}` : `HTTP ${status}`;
     }
-    document.getElementById('saveConfirmDoneBtn')?.addEventListener('click', () => {
-      saveConfirmModal.classList.remove('open');
-    });
 
-    function openHourglassWebsite() {
-      const customUrl = (localStorage.getItem('jw_hg_url') || '').trim();
-      const targetUrl = customUrl || DEFAULT_HG_URL;
-      window.open(targetUrl, '_blank', 'noopener');
+    function parseLocalDate(dateStr) {
+      const parts = String(dateStr || '').split('-');
+      if (parts.length !== 3) return new Date(dateStr);
+      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    }
+
+    /** Unified Service Year helper — accepts Date, 'YYYY-MM-DD' string, or empty */
+    function getServiceYear(dateInput) {
+      let d;
+      if (dateInput instanceof Date) d = dateInput;
+      else if (typeof dateInput === 'string' && dateInput.trim()) d = parseLocalDate(dateInput);
+      else d = new Date();
+      if (Number.isNaN(d.getTime())) d = new Date();
+      const year = d.getFullYear();
+      const startYear = d.getMonth() >= 8 ? year : year - 1;
+      return `${startYear}-${startYear + 1}`;
+    }
+
+    function getServiceYearMonthsElapsed(dateObj) {
+      const month = dateObj.getMonth();
+      return month >= 8 ? (month - 8 + 1) : (month + 5);
+    }
+
+    function getCurrentMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getLocalDateIso(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatMonthKeyLabel(monthKey) {
+      const [y, m] = monthKey.split('-');
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      const label = d.toLocaleString(currentLang === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
     }
 
     function entryTotalMins(a) {
-      if (typeof a.totalMinutes === 'number' && !Number.isNaN(a.totalMinutes)) {
-        return a.totalMinutes;
-      }
+      if (typeof a.totalMinutes === 'number' && !Number.isNaN(a.totalMinutes)) return a.totalMinutes;
       return ((parseInt(a.hours, 10) || 0) * 60) + (parseInt(a.minutes, 10) || 0);
     }
 
@@ -2258,14 +2301,12 @@
       const abs = Math.abs(Math.round(totalMins));
       const h = Math.floor(abs / 60);
       const m = abs % 60;
-      const prefix = totalMins < 0 ? '-' : '';
-      return `${prefix}${h} ${t('hrsLabel')} ${m} ${t('minsLabel')}`;
+      return `${totalMins < 0 ? '-' : ''}${h} ${t('hrsLabel')} ${m} ${t('minsLabel')}`;
     }
 
     function getStudyStatus(c) {
       const s = c && c.studyStatus;
-      if (s === 'Active' || s === 'In Pause' || s === 'Inactive') return s;
-      return 'Active';
+      return (s === 'Active' || s === 'In Pause' || s === 'Inactive') ? s : 'Active';
     }
 
     function getStudyStatusClass(status) {
@@ -2280,25 +2321,6 @@
       return t('statusActive');
     }
 
-    function getCurrentMonthKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    function getLocalDateIso(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function formatMonthKeyLabel(monthKey) {
-      const [y, m] = monthKey.split('-');
-      const d = new Date(Number(y), Number(m) - 1, 1);
-      const label = d.toLocaleString(currentLang === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' });
-      return label.charAt(0).toUpperCase() + label.slice(1);
-    }
-
     function extractCity(contact) {
       if (contact.city && contact.city.trim()) return contact.city.trim();
       const addr = String(contact.address || '').trim();
@@ -2307,6 +2329,30 @@
         if (parts.length >= 2) return parts[1].replace(/\b[A-Z]{2}\b|\d{5}(-\d{4})?/g, '').trim() || parts[1];
       }
       return '';
+    }
+
+    function ensureIds() {
+      let changed = false;
+      activities.forEach((a, i) => {
+        if (a.id == null) { a.id = Date.now() + i; changed = true; }
+      });
+      contacts.forEach((c, i) => {
+        if (c.id == null) { c.id = Date.now() + 10000 + i; changed = true; }
+        if (c.type === 'Bible Study' && !c.studyStatus) { c.studyStatus = 'Active'; changed = true; }
+      });
+      if (changed) saveLocal(false);
+    }
+
+    function saveLocal(markDirty = true) {
+      localStorage.setItem('jw_activities', JSON.stringify(activities));
+      localStorage.setItem('jw_contacts', JSON.stringify(contacts));
+      if (markDirty) {
+        localUpdatedAt = new Date().toISOString();
+        pendingSync = true;
+        localStorage.setItem('jw_local_updated_at', localUpdatedAt);
+        localStorage.setItem('jw_pending_sync', 'true');
+      }
+      updateSyncPill();
     }
 
     function isTokenValid() {
@@ -2329,30 +2375,29 @@
       updateSyncPill();
     }
 
-    function ensureIds() {
-      let changed = false;
-      activities.forEach((a, i) => {
-        if (a.id == null) { a.id = Date.now() + i; changed = true; }
-      });
-      contacts.forEach((c, i) => {
-        if (c.id == null) { c.id = Date.now() + 10000 + i; changed = true; }
-        if (c.type === 'Bible Study' && !c.studyStatus) {
-          c.studyStatus = 'Active';
-          changed = true;
-        }
-      });
-      if (changed) saveLocal(false);
+    function openHourglassWebsite() {
+      const targetUrl = (localStorage.getItem('jw_hg_url') || '').trim() || DEFAULT_HG_URL;
+      window.open(targetUrl, '_blank', 'noopener');
     }
 
-    // --- DOCK TAB NAVIGATION ---
+    // ============================================================
+    // 4. UI NAVIGATION, MODALS, THEME, ROLE & LANGUAGE
+    // ============================================================
+    const saveConfirmModal = document.getElementById('saveConfirmModal');
+    function showSaveConfirm(title, message) {
+      document.getElementById('saveConfirmTitle').textContent = title;
+      document.getElementById('saveConfirmMessage').textContent = message;
+      saveConfirmModal.classList.add('open');
+    }
+    document.getElementById('saveConfirmDoneBtn')?.addEventListener('click', () => {
+      saveConfirmModal.classList.remove('open');
+    });
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
-
-      const panel = document.getElementById(`tab-${tabName}`);
-      const btn = document.querySelector(`.dock-item[data-tab="${tabName}"]`);
-      if (panel) panel.classList.add('active');
-      if (btn) btn.classList.add('active');
+      document.getElementById(`tab-${tabName}`)?.classList.add('active');
+      document.querySelector(`.dock-item[data-tab="${tabName}"]`)?.classList.add('active');
 
       if (tabName === 'maps') {
         setTimeout(() => {
@@ -2368,7 +2413,6 @@
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
 
-    // --- SYNC PILL ---
     function updateSyncPill() {
       const pill = document.getElementById('syncStatusPill');
       const txt = document.getElementById('syncStatusText');
@@ -2392,17 +2436,6 @@
       }
     }
 
-    window.addEventListener('online', updateSyncPill);
-    window.addEventListener('offline', updateSyncPill);
-
-    // --- SERVICE WORKER ---
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    // --- THEME & SURFACE STYLE ---
     function applyTheme(theme) {
       currentTheme = theme === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', currentTheme);
@@ -2420,12 +2453,6 @@
       document.getElementById('surfaceFrostedBtn').classList.toggle('active', currentSurface === 'frosted');
     }
 
-    document.getElementById('themeLightBtn').addEventListener('click', () => applyTheme('light'));
-    document.getElementById('themeDarkBtn').addEventListener('click', () => applyTheme('dark'));
-    document.getElementById('surfaceClearBtn').addEventListener('click', () => applySurface('clear'));
-    document.getElementById('surfaceFrostedBtn').addEventListener('click', () => applySurface('frosted'));
-
-    // --- ROLE ---
     function applyRole(role) {
       serviceRole = ROLE_CONFIG[role] ? role : 'regular';
       localStorage.setItem('jw_service_role', serviceRole);
@@ -2434,10 +2461,6 @@
       updateTotals();
     }
 
-    document.getElementById('inlineRoleSelect').addEventListener('change', (e) => applyRole(e.target.value));
-    document.getElementById('rolePrefSelect').addEventListener('change', (e) => applyRole(e.target.value));
-
-    // --- LANGUAGE ---
     function applyLanguage(lang) {
       currentLang = TRANSLATIONS[lang] ? lang : 'en';
       localStorage.setItem('jw_lang', currentLang);
@@ -2473,18 +2496,21 @@
       document.getElementById('saveContactBtn').innerText = editingContactId ? t('updateContactBtn') : t('addContactBtn');
       document.getElementById('cancelContactEditBtn').style.display = editingContactId ? 'inline-flex' : 'none';
 
-      syncStudyStatusFieldVisibility();
+      document.getElementById('cStatusWrap').style.display = document.getElementById('cType').value === 'Bible Study' ? 'block' : 'none';
     }
 
-    function syncStudyStatusFieldVisibility() {
-      const isBs = document.getElementById('cType').value === 'Bible Study';
-      document.getElementById('cStatusWrap').style.display = isBs ? 'block' : 'none';
-    }
-
-    document.getElementById('cType').addEventListener('change', syncStudyStatusFieldVisibility);
+    // Event bindings for preferences & modals
+    window.addEventListener('online', updateSyncPill);
+    window.addEventListener('offline', updateSyncPill);
+    document.getElementById('themeLightBtn').addEventListener('click', () => applyTheme('light'));
+    document.getElementById('themeDarkBtn').addEventListener('click', () => applyTheme('dark'));
+    document.getElementById('surfaceClearBtn').addEventListener('click', () => applySurface('clear'));
+    document.getElementById('surfaceFrostedBtn').addEventListener('click', () => applySurface('frosted'));
+    document.getElementById('inlineRoleSelect').addEventListener('change', (e) => applyRole(e.target.value));
+    document.getElementById('rolePrefSelect').addEventListener('change', (e) => applyRole(e.target.value));
+    document.getElementById('cType').addEventListener('change', syncFormLabels);
     document.getElementById('langSelect').addEventListener('change', (e) => applyLanguage(e.target.value));
 
-    // --- MAP, CALENDAR & HOURGLASS URL PREFS ---
     const mapPrefSelect = document.getElementById('mapPrefSelect');
     const calPrefSelect = document.getElementById('calPrefSelect');
     const hgUrlInput = document.getElementById('hgUrlInput');
@@ -2492,43 +2518,27 @@
     calPrefSelect.value = calPref;
     hgUrlInput.value = hgUrl;
 
-    mapPrefSelect.addEventListener('change', (e) => {
-      mapPref = e.target.value;
-      localStorage.setItem('jw_map_pref', mapPref);
-      renderContacts();
-    });
-    calPrefSelect.addEventListener('change', (e) => {
-      calPref = e.target.value;
-      localStorage.setItem('jw_cal_pref', calPref);
-      renderContacts();
-    });
+    mapPrefSelect.addEventListener('change', (e) => { mapPref = e.target.value; localStorage.setItem('jw_map_pref', mapPref); renderContacts(); });
+    calPrefSelect.addEventListener('change', (e) => { calPref = e.target.value; localStorage.setItem('jw_cal_pref', calPref); renderContacts(); });
     hgUrlInput.addEventListener('change', (e) => {
       hgUrl = e.target.value.trim();
-      if (hgUrl) {
-        localStorage.setItem('jw_hg_url', hgUrl);
-      } else {
-        localStorage.removeItem('jw_hg_url');
-      }
+      if (hgUrl) localStorage.setItem('jw_hg_url', hgUrl);
+      else localStorage.removeItem('jw_hg_url');
     });
 
-    // --- MODALS & HOURGLASS BUTTONS ---
     const settingsModal = document.getElementById('settingsModal');
-    document.getElementById('openSettingsBtn').addEventListener('click', () => {
-  populateCsvYearSelect();
-  settingsModal.classList.add('open');
-});
+    document.getElementById('openSettingsBtn').addEventListener('click', () => { populateCsvYearSelect(); settingsModal.classList.add('open'); });
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
+
     document.getElementById('syncStatusPill').addEventListener('click', () => {
       if (!isTokenValid() && userProfile?.email && navigator.onLine && tokenClient) {
-        tokenClient.requestAccessToken({
-          prompt: '',
-          hint: userProfile.email
-        });
+        tokenClient.requestAccessToken({ prompt: '', hint: userProfile.email });
       } else {
+        populateCsvYearSelect();
         settingsModal.classList.add('open');
       }
     });
-    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
-    settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
 
     const activityLogModal = document.getElementById('activityLogModal');
     document.getElementById('openActivityLogBtn').addEventListener('click', () => {
@@ -2538,11 +2548,7 @@
     });
     document.getElementById('closeActivityLogBtn').addEventListener('click', () => activityLogModal.classList.remove('open'));
     activityLogModal.addEventListener('click', (e) => { if (e.target === activityLogModal) activityLogModal.classList.remove('open'); });
-
-    document.getElementById('activityMonthSelect').addEventListener('change', (e) => {
-      selectedActivityMonth = e.target.value;
-      renderActivities();
-    });
+    document.getElementById('activityMonthSelect').addEventListener('change', (e) => { selectedActivityMonth = e.target.value; renderActivities(); });
 
     const contactsModal = document.getElementById('contactsModal');
     document.getElementById('openContactsModalBtn').addEventListener('click', () => {
@@ -2550,27 +2556,17 @@
       renderContacts();
       contactsModal.classList.add('open');
     });
-    document.getElementById('cityFilterSelect').addEventListener('change', (e) => {
-      selectedCityFilter = e.target.value;
-      renderContacts();
-    });
     document.getElementById('closeContactsModalBtn').addEventListener('click', () => contactsModal.classList.remove('open'));
     contactsModal.addEventListener('click', (e) => { if (e.target === contactsModal) contactsModal.classList.remove('open'); });
+    document.getElementById('cityFilterSelect').addEventListener('change', (e) => { selectedCityFilter = e.target.value; renderContacts(); });
 
-    document.getElementById('openHourglassBtn').addEventListener('click', (e) => {
-      e.preventDefault();
-      openHourglassWebsite();
-    });
-    document.getElementById('openHourglassFromLogBtn').addEventListener('click', (e) => {
-      e.preventDefault();
-      openHourglassWebsite();
-    });
+    document.getElementById('openHourglassBtn').addEventListener('click', (e) => { e.preventDefault(); openHourglassWebsite(); });
+    document.getElementById('openHourglassFromLogBtn').addEventListener('click', (e) => { e.preventDefault(); openHourglassWebsite(); });
 
     const syncChoiceModal = document.getElementById('syncChoiceModal');
     document.getElementById('closeSyncChoiceBtn').addEventListener('click', () => syncChoiceModal.classList.remove('open'));
     syncChoiceModal.addEventListener('click', (e) => { if (e.target === syncChoiceModal) syncChoiceModal.classList.remove('open'); });
 
-    // --- AUTO-FILL CITY FROM ADDRESS ---
     document.getElementById('cAddress').addEventListener('blur', (e) => {
       const cityInput = document.getElementById('cCity');
       if (!cityInput.value.trim()) {
@@ -2579,13 +2575,13 @@
       }
     });
 
-    // --- PERSISTENT TIMER ---
+    // ============================================================
+    // 5. PERSISTENT SERVICE TIMER
+    // ============================================================
     function formatElapsed(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const h = Math.floor(totalSec / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-      return [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
+      return [Math.floor(totalSec / 3600), Math.floor((totalSec % 3600) / 60), totalSec % 60]
+        .map(n => String(n).padStart(2, '0')).join(':');
     }
 
     function updateTimerUI() {
@@ -2597,8 +2593,7 @@
 
       if (timerStartMs) {
         display.innerText = formatElapsed(Date.now() - timerStartMs);
-        const startStr = new Date(timerStartMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        sub.innerText = `${t('timerRunningPrefix')} ${startStr}`;
+        sub.innerText = `${t('timerRunningPrefix')} ${new Date(timerStartMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
         startBtn.style.display = 'none';
         stopBtn.style.display = 'inline-flex';
         cancelBtn.style.display = 'inline-flex';
@@ -2632,13 +2627,8 @@
 
     document.getElementById('timerStopBtn').addEventListener('click', async () => {
       if (!timerStartMs) return;
-      const elapsedMs = Date.now() - timerStartMs;
-      const totalMins = Math.max(1, Math.round(elapsedMs / 60000));
-      const hrs = Math.floor(totalMins / 60);
-      const mins = totalMins % 60;
+      const totalMins = Math.max(1, Math.round((Date.now() - timerStartMs) / 60000));
       const isCred = document.getElementById('timerCreditedToggle').checked;
-      const todayIso = getLocalDateIso(new Date());
-
       timerStartMs = null;
       localStorage.removeItem('jw_timer_start_ms');
       document.getElementById('timerCreditedToggle').checked = false;
@@ -2646,9 +2636,9 @@
 
       activities.push({
         id: Date.now(),
-        date: todayIso,
-        hours: hrs,
-        minutes: mins,
+        date: getLocalDateIso(new Date()),
+        hours: Math.floor(totalMins / 60),
+        minutes: totalMins % 60,
         credited: isCred,
         notes: t('timerAutoNote')
       });
@@ -2663,40 +2653,24 @@
       if (isTokenValid() && navigator.onLine) await saveToDrive();
     });
 
-    // --- MONTH STATS ---
-    function getMonthReportStats(monthKey) {
-      let regularMins = 0;
-      let creditMins = 0;
-      let monthEntries = 0;
-
-      activities.forEach(a => {
-        if (String(a.date || '').slice(0, 7) !== monthKey) return;
-        const mins = entryTotalMins(a);
-        if (a.credited) creditMins += mins;
-        else regularMins += mins;
-        if (!a.isRollover) monthEntries++;
-      });
-
-      const safeReg = Math.max(0, regularMins);
-      const safeCred = Math.max(0, creditMins);
-      const bibleStudies = contacts.filter(c => c.type === 'Bible Study');
-      const activeStudies = bibleStudies.filter(c => getStudyStatus(c) === 'Active');
-
-      return {
-        monthKey,
-        regularMins,
-        creditMins,
-        totalMins: regularMins + creditMins,
-        monthEntries,
-        wholeRegHours: Math.floor(safeReg / 60),
-        extraRegMins: safeReg % 60,
-        wholeCredHours: Math.floor(safeCred / 60),
-        extraCredMins: safeCred % 60,
-        activeStudiesCount: activeStudies.length
-      };
+    // ============================================================
+    // 6. GOOGLE AUTH & DRIVE SYNC (with UI feedback & notifications)
+    // ============================================================
+    function setStatus(msg) {
+      const el = document.getElementById('syncStatus');
+      if (el) el.innerText = msg;
     }
 
-    // --- PROFILE & GOOGLE DRIVE SYNC ---
+    function setSyncButtonLoading(isLoading) {
+      const btn = document.getElementById('syncNowBtn');
+      const icon = document.getElementById('syncNowIcon');
+      const label = document.getElementById('syncNowLabel');
+      if (!btn || !icon || !label) return;
+      btn.disabled = isLoading;
+      icon.classList.toggle('spin', isLoading);
+      label.innerText = isLoading ? t('syncingBtn') : t('syncNowBtn');
+    }
+
     function renderProfile() {
       const avatar = document.getElementById('profileAvatar');
       const nameEl = document.getElementById('profileName');
@@ -2724,22 +2698,6 @@
       }
     }
 
-    function setStatus(msg) {
-      document.getElementById('syncStatus').innerText = msg;
-    }
-
-    function saveLocal(markDirty = true) {
-      localStorage.setItem('jw_activities', JSON.stringify(activities));
-      localStorage.setItem('jw_contacts', JSON.stringify(contacts));
-      if (markDirty) {
-        localUpdatedAt = new Date().toISOString();
-        pendingSync = true;
-        localStorage.setItem('jw_local_updated_at', localUpdatedAt);
-        localStorage.setItem('jw_pending_sync', 'true');
-      }
-      updateSyncPill();
-    }
-
     function initGoogleAuth() {
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
         setStatus(t('statusOfflineAuth'));
@@ -2750,21 +2708,21 @@
         client_id: CLIENT_ID,
         scope: SCOPES,
         callback: async (resp) => {
-        if (resp.error) {
-          setStatus('Sign-in failed: ' + resp.error);
-          updateSyncPill();
-          return;
-        }
-        saveToken(resp.access_token, resp.expires_in);
-        setStatus(t('statusSyncing'));
-        await fetchUserProfile();
-        renderProfile();
-        await loadFromDrive();
-      },
-      error_callback: () => {
-        updateSyncPill();
-      }
-    });
+          if (resp.error) {
+            const msg = `Sign-in failed: ${resp.error}`;
+            setStatus(msg);
+            showToast(msg, 'error', 4000);
+            updateSyncPill();
+            return;
+          }
+          saveToken(resp.access_token, resp.expires_in);
+          setStatus(t('statusSyncing'));
+          await fetchUserProfile();
+          renderProfile();
+          await loadFromDrive(true);
+        },
+        error_callback: () => updateSyncPill()
+      });
     }
 
     async function fetchUserProfile() {
@@ -2776,20 +2734,38 @@
         const info = await res.json();
         userProfile = { name: info.name || '', email: info.email || '', picture: info.picture || '' };
         localStorage.setItem('jw_user_profile', JSON.stringify(userProfile));
-      } catch (err) {}
+      } catch (_) {}
     }
 
     document.getElementById('signInBtn').addEventListener('click', () => {
       if (!tokenClient) initGoogleAuth();
       if (tokenClient) tokenClient.requestAccessToken({ prompt: '' });
+      else showToast(t('statusOfflineAuth'), 'error', 3500);
     });
 
     document.getElementById('syncNowBtn').addEventListener('click', async () => {
-      await loadFromDrive();
+      if (!navigator.onLine) {
+        setStatus(t('syncFailOffline'));
+        showToast(t('syncFailOffline'), 'error', 4000);
+        return;
+      }
+      if (!isTokenValid()) {
+        setStatus(t('syncFailAuth'));
+        showToast(t('syncFailAuth'), 'error', 4000);
+        renderProfile();
+        return;
+      }
+      setSyncButtonLoading(true);
+      setStatus(t('statusSyncing'));
+      try {
+        await loadFromDrive(true);
+      } finally {
+        setSyncButtonLoading(false);
+      }
     });
 
     document.getElementById('signOutBtn').addEventListener('click', () => {
-      if (accessToken && window.google && google.accounts && google.accounts.oauth2) {
+      if (accessToken && window.google?.accounts?.oauth2) {
         google.accounts.oauth2.revoke(accessToken, () => {});
       }
       clearToken();
@@ -2798,6 +2774,7 @@
       localStorage.removeItem('jw_user_profile');
       renderProfile();
       setStatus(t('statusSignedOut'));
+      showToast(t('statusSignedOut'));
       updateSyncPill();
     });
 
@@ -2839,7 +2816,7 @@
       const mergedC = mergeById(contacts, pendingRemoteData.contacts);
       syncChoiceModal.classList.remove('open');
       applySyncedData(mergedA, mergedC, false);
-      await saveToDrive();
+      await saveToDrive(true);
       pendingRemoteData = null;
     });
 
@@ -2854,13 +2831,14 @@
         localStorage.setItem('jw_local_updated_at', localUpdatedAt);
       }
       setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
+      showToast(t('syncSuccessToast'), 'success');
       updateSyncPill();
       pendingRemoteData = null;
     });
 
     document.getElementById('syncUseLocalBtn').addEventListener('click', async () => {
       syncChoiceModal.classList.remove('open');
-      await saveToDrive();
+      await saveToDrive(true);
       pendingRemoteData = null;
     });
 
@@ -2870,24 +2848,33 @@
       if (!res.ok) {
         if (res.status === 401) { clearToken(); renderProfile(); }
         const errBody = await res.text();
-        throw new Error(`Could not search Drive (${res.status}): ${errBody}`);
+        throw new Error(extractApiError(res.status, errBody));
       }
       const data = await res.json();
       return data.files && data.files.length > 0 ? data.files[0].id : null;
     }
 
-    async function loadFromDrive() {
-      if (!isTokenValid()) { updateSyncPill(); return; }
+    async function loadFromDrive(notify = false) {
+      if (!navigator.onLine) {
+        if (notify) { setStatus(t('syncFailOffline')); showToast(t('syncFailOffline'), 'error', 4000); }
+        updateSyncPill();
+        return;
+      }
+      if (!isTokenValid()) {
+        if (notify) { setStatus(t('syncFailAuth')); showToast(t('syncFailAuth'), 'error', 4000); }
+        updateSyncPill();
+        return;
+      }
       try {
         driveFileId = await findDriveFile();
-        if (!driveFileId) { await saveToDrive(); return; }
+        if (!driveFileId) { await saveToDrive(notify); return; }
 
         const res = await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`, {
           headers: { Authorization: `Bearer ${accessToken}` }
         });
         if (!res.ok) {
           if (res.status === 401) { clearToken(); renderProfile(); }
-          throw new Error(`Could not download backup (${res.status}).`);
+          throw new Error(extractApiError(res.status, await res.text()));
         }
 
         const remote = await res.json();
@@ -2905,14 +2892,16 @@
             localStorage.setItem('jw_local_updated_at', localUpdatedAt);
           }
           setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
+          if (notify) showToast(t('syncSuccessToast'), 'success');
           updateSyncPill();
           return;
         }
-        if (hasLocal && !hasRemote) { await saveToDrive(); return; }
+        if (hasLocal && !hasRemote) { await saveToDrive(notify); return; }
         if (dataSignature(activities, contacts) === dataSignature(remoteActivities, remoteContacts)) {
           pendingSync = false;
           localStorage.setItem('jw_pending_sync', 'false');
           setStatus(`${t('statusSynced')} (${new Date().toLocaleTimeString()}).`);
+          if (notify) showToast(t('syncSuccessToast'), 'success');
           updateSyncPill();
           return;
         }
@@ -2921,14 +2910,26 @@
         document.getElementById('localCompareSummary').innerHTML = formatShortSummary(activities, contacts, localUpdatedAt);
         document.getElementById('remoteCompareSummary').innerHTML = formatShortSummary(remoteActivities, remoteContacts, remote.updatedAt);
         syncChoiceModal.classList.add('open');
+        if (notify) showToast(t('syncChoiceToast'), 'default', 3500);
       } catch (err) {
-        setStatus('Sync error: ' + err.message);
+        const msg = `${t('syncFailPrefix')} ${err.message}`;
+        setStatus(msg);
+        if (notify) showToast(msg, 'error', 4500);
         updateSyncPill();
       }
     }
 
-    async function saveToDrive() {
-      if (!isTokenValid()) { updateSyncPill(); return; }
+    async function saveToDrive(notify = false) {
+      if (!navigator.onLine) {
+        if (notify) showToast(t('syncFailOffline'), 'error', 4000);
+        updateSyncPill();
+        return;
+      }
+      if (!isTokenValid()) {
+        if (notify) showToast(t('syncFailAuth'), 'error', 4000);
+        updateSyncPill();
+        return;
+      }
       try {
         setStatus(t('statusSaving'));
         if (!driveFileId) driveFileId = await findDriveFile();
@@ -2952,7 +2953,7 @@
         });
         if (!res.ok) {
           if (res.status === 401) { clearToken(); renderProfile(); }
-          throw new Error(`Upload failed (${res.status}).`);
+          throw new Error(extractApiError(res.status, await res.text()));
         }
         const saved = await res.json();
         driveFileId = saved.id;
@@ -2961,35 +2962,20 @@
         localStorage.setItem('jw_pending_sync', 'false');
         localStorage.setItem('jw_local_updated_at', localUpdatedAt);
         setStatus(`${t('statusBackedUp')} (${new Date().toLocaleTimeString()}).`);
+        if (notify) showToast(t('syncSuccessToast'), 'success');
         updateSyncPill();
         await syncYearlyCSVsIfEnabled();
       } catch (err) {
-        setStatus('Backup error: ' + err.message);
+        const msg = `${t('syncFailPrefix')} ${err.message}`;
+        setStatus(msg);
+        if (notify) showToast(msg, 'error', 4500);
         updateSyncPill();
       }
     }
 
-    // --- SERVICE YEAR & DATE HELPERS ---
-    document.getElementById('date').valueAsDate = new Date();
-
-    function getServiceYear(dateObj) {
-      const year = dateObj.getFullYear();
-      const month = dateObj.getMonth();
-      return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
-    }
-
-    function getServiceYearMonthsElapsed(dateObj) {
-      const month = dateObj.getMonth();
-      return month >= 8 ? (month - 8 + 1) : (month + 5);
-    }
-
-    function parseLocalDate(dateStr) {
-      const parts = String(dateStr || '').split('-');
-      if (parts.length !== 3) return new Date(dateStr);
-      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    }
-
-    // --- MAP & CALENDAR LINK HELPERS ---
+    // ============================================================
+    // 7. MAP & CALENDAR LINKS + INTERACTIVE MAP
+    // ============================================================
     function getGoogleCalendarUrl(title, details, location) {
       let url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details || '')}`;
       if (location) url += `&location=${encodeURIComponent(location)}`;
@@ -3066,17 +3052,11 @@
       return links.join('');
     }
 
-    // --- INTERACTIVE MAP ---
     function initServiceMap() {
-      if (!window.L) {
-        document.getElementById('mapStatus').innerText = t('mapOffline');
-        return;
-      }
+      if (!window.L) { document.getElementById('mapStatus').innerText = t('mapOffline'); return; }
       if (!mapInstance) {
         mapInstance = L.map('serviceMap').setView([36.5214, -86.0267], 11);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap'
-        }).addTo(mapInstance);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(mapInstance);
         contactLayer = L.layerGroup().addTo(mapInstance);
       }
     }
@@ -3084,10 +3064,7 @@
     function locateUserOnMap() {
       initServiceMap();
       const statusEl = document.getElementById('mapStatus');
-      if (!mapInstance || !navigator.geolocation) {
-        statusEl.innerText = t('mapGeoDenied');
-        return;
-      }
+      if (!mapInstance || !navigator.geolocation) { statusEl.innerText = t('mapGeoDenied'); return; }
 
       const onSuccess = (pos) => {
         const latlng = [pos.coords.latitude, pos.coords.longitude];
@@ -3099,9 +3076,7 @@
         statusEl.innerText = '';
       };
 
-      const onFallbackError = (err) => {
-        statusEl.innerText = `${t('mapGeoDenied')} (${err.code}: ${err.message})`;
-      };
+      const onFallbackError = (err) => { statusEl.innerText = `${t('mapGeoDenied')} (${err.code}: ${err.message})`; };
 
       statusEl.innerText = t('mapLocating');
       navigator.geolocation.getCurrentPosition(
@@ -3127,8 +3102,7 @@
       const coordMatch = rawAddr.match(/^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/);
       if (coordMatch) return { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[3]) };
 
-      const fullQuery = (rawCity && !rawAddr.toLowerCase().includes(rawCity.toLowerCase()))
-        ? `${rawAddr}, ${rawCity}` : rawAddr;
+      const fullQuery = (rawCity && !rawAddr.toLowerCase().includes(rawCity.toLowerCase())) ? `${rawAddr}, ${rawCity}` : rawAddr;
       const key = fullQuery.toLowerCase();
       if (geocodeCache[key]) return geocodeCache[key];
       if (!navigator.onLine) return null;
@@ -3152,7 +3126,7 @@
             localStorage.setItem('jw_geocode_cache', JSON.stringify(geocodeCache));
             return coords;
           }
-        } catch (e) {}
+        } catch (_) {}
         await new Promise(r => setTimeout(r, 1100));
       }
       return null;
@@ -3173,9 +3147,7 @@
 
       for (const c of withLocation) {
         let coords = null;
-        const rawCoords = String(c.coords || '').trim();
-        const coordMatch = rawCoords.match(/^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/);
-
+        const coordMatch = String(c.coords || '').trim().match(/^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/);
         if (coordMatch) coords = { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[3]) };
         else if (c.address && c.address.trim()) coords = await geocodeAddress(c.address, c.city);
 
@@ -3191,13 +3163,9 @@
         }
 
         const typeLabel = isStudy ? `${t('bsOption')} - ${getStudyStatusLabel(status)}` : t('rvOption');
-        const dirTarget = (c.address && c.address.trim())
-          ? (c.city ? `${c.address}, ${c.city}` : c.address)
-          : `${coords.lat}, ${coords.lon}`;
+        const dirTarget = (c.address && c.address.trim()) ? (c.city ? `${c.address}, ${c.city}` : c.address) : `${coords.lat}, ${coords.lon}`;
         const q = encodeURIComponent(dirTarget);
-        const dirUrl = mapPref === 'apple'
-          ? `https://maps.apple.com/?q=${q}`
-          : `https://www.google.com/maps/search/?api=1&query=${q}`;
+        const dirUrl = mapPref === 'apple' ? `https://maps.apple.com/?q=${q}` : `https://www.google.com/maps/search/?api=1&query=${q}`;
 
         L.circleMarker([coords.lat, coords.lon], {
           radius: 9, fillColor: color, color: '#ffffff', weight: 2.5, opacity: 1, fillOpacity: 0.95
@@ -3225,7 +3193,11 @@
     document.getElementById('locateMeBtn').addEventListener('click', locateUserOnMap);
     document.getElementById('refreshPinsBtn').addEventListener('click', () => plotContactsOnMap(true));
 
-    // --- ACTIVITY FORM ---
+    // ============================================================
+    // 8. ACTIVITY & CONTACT FORMS
+    // ============================================================
+    document.getElementById('date').valueAsDate = new Date();
+
     function resetActivityForm() {
       editingActivityId = null;
       document.getElementById('activityForm').reset();
@@ -3248,9 +3220,7 @@
 
       if (editingActivityId !== null) {
         const idx = activities.findIndex(a => String(a.id) === String(editingActivityId));
-        if (idx !== -1) {
-          activities[idx] = { ...activities[idx], ...entryData, totalMinutes: undefined };
-        }
+        if (idx !== -1) activities[idx] = { ...activities[idx], ...entryData, totalMinutes: undefined };
       } else {
         activities.push({ id: Date.now(), ...entryData });
       }
@@ -3267,8 +3237,7 @@
     document.getElementById('activityList').addEventListener('change', async (e) => {
       const toggle = e.target.closest('[data-toggle-credited]');
       if (!toggle) return;
-      const id = toggle.getAttribute('data-toggle-credited');
-      const idx = activities.findIndex(a => String(a.id) === String(id));
+      const idx = activities.findIndex(a => String(a.id) === String(toggle.getAttribute('data-toggle-credited')));
       if (idx === -1) return;
       activities[idx].credited = toggle.checked;
       saveLocal(true);
@@ -3281,8 +3250,7 @@
     document.getElementById('activityList').addEventListener('click', async (e) => {
       const editBtn = e.target.closest('[data-edit-activity]');
       if (editBtn) {
-        const id = editBtn.getAttribute('data-edit-activity');
-        const entry = activities.find(a => String(a.id) === String(id));
+        const entry = activities.find(a => String(a.id) === String(editBtn.getAttribute('data-edit-activity')));
         if (!entry) return;
         editingActivityId = entry.id;
         document.getElementById('date').value = entry.date || '';
@@ -3310,7 +3278,6 @@
       }
     });
 
-    // --- CONTACT FORM ---
     function resetContactForm() {
       editingContactId = null;
       document.getElementById('contactForm').reset();
@@ -3353,8 +3320,7 @@
     document.getElementById('contactList').addEventListener('change', async (e) => {
       const sel = e.target.closest('[data-study-status-id]');
       if (!sel) return;
-      const id = sel.getAttribute('data-study-status-id');
-      const idx = contacts.findIndex(item => String(item.id) === String(id));
+      const idx = contacts.findIndex(item => String(item.id) === String(sel.getAttribute('data-study-status-id')));
       if (idx === -1) return;
 
       const newStatus = sel.value;
@@ -3375,8 +3341,7 @@
 
       const editBtn = e.target.closest('[data-edit-contact]');
       if (editBtn) {
-        const id = editBtn.getAttribute('data-edit-contact');
-        const c = contacts.find(item => String(item.id) === String(id));
+        const c = contacts.find(item => String(item.id) === String(editBtn.getAttribute('data-edit-contact')));
         if (!c) return;
         editingContactId = c.id;
         document.getElementById('cName').value = c.name || '';
@@ -3407,21 +3372,47 @@
       }
     });
 
-    // --- RENDERERS ---
+    // ============================================================
+    // 9. RENDERERS & GAUGE CALCULATIONS
+    // ============================================================
+    function getMonthReportStats(monthKey) {
+      let regularMins = 0, creditMins = 0, monthEntries = 0;
+      activities.forEach(a => {
+        if (String(a.date || '').slice(0, 7) !== monthKey) return;
+        const mins = entryTotalMins(a);
+        if (a.credited) creditMins += mins;
+        else regularMins += mins;
+        if (!a.isRollover) monthEntries++;
+      });
+
+      const safeReg = Math.max(0, regularMins);
+      const safeCred = Math.max(0, creditMins);
+      const activeStudiesCount = contacts.filter(c => c.type === 'Bible Study' && getStudyStatus(c) === 'Active').length;
+
+      return {
+        monthKey,
+        regularMins,
+        creditMins,
+        totalMins: regularMins + creditMins,
+        monthEntries,
+        wholeRegHours: Math.floor(safeReg / 60),
+        extraRegMins: safeReg % 60,
+        wholeCredHours: Math.floor(safeCred / 60),
+        extraCredMins: safeCred % 60,
+        activeStudiesCount
+      };
+    }
+
     function renderActivityMonthOptions() {
       const select = document.getElementById('activityMonthSelect');
       const monthSet = new Set([getCurrentMonthKey()]);
-      activities.forEach(a => {
-        if (a.date && a.date.length >= 7) monthSet.add(a.date.slice(0, 7));
-      });
+      activities.forEach(a => { if (a.date && a.date.length >= 7) monthSet.add(a.date.slice(0, 7)); });
       const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
-      if (!selectedActivityMonth || !months.includes(selectedActivityMonth)) {
-        selectedActivityMonth = getCurrentMonthKey();
-      }
-      select.innerHTML = months.map(key => {
-        const sel = key === selectedActivityMonth ? 'selected' : '';
-        return `<option value="${key}" ${sel}>${escapeHtml(formatMonthKeyLabel(key))}</option>`;
-      }).join('');
+      if (!selectedActivityMonth || !months.includes(selectedActivityMonth)) selectedActivityMonth = getCurrentMonthKey();
+
+      select.innerHTML = months.map(key =>
+        `<option value="${key}" ${key === selectedActivityMonth ? 'selected' : ''}>${escapeHtml(formatMonthKeyLabel(key))}</option>`
+      ).join('');
     }
 
     function renderActivities() {
@@ -3432,8 +3423,7 @@
         .filter(a => String(a.date || '').slice(0, 7) === monthKey)
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
-      let regMins = 0;
-      let credMins = 0;
+      let regMins = 0, credMins = 0;
       filtered.forEach(a => {
         const m = entryTotalMins(a);
         if (a.credited) credMins += m;
@@ -3450,7 +3440,6 @@
       }
 
       filtered.forEach(a => {
-        const mins = entryTotalMins(a);
         const isCred = Boolean(a.credited);
         const badgeHtml = `<span class="tag-pill ${isCred ? 'tag-credit' : 'tag-regular'}">${isCred ? t('creditBadge') : t('regularBadge')}</span>`;
 
@@ -3461,7 +3450,7 @@
                 <strong>${escapeHtml(a.date)}</strong>
                 ${badgeHtml}
               </div>
-              <strong style="font-variant-numeric:tabular-nums;">${formatMinutes(mins)}</strong>
+              <strong style="font-variant-numeric:tabular-nums;">${formatMinutes(entryTotalMins(a))}</strong>
             </div>
             ${a.notes ? `<p class="note-text">${escapeHtml(a.notes)}</p>` : ''}
             <div class="activity-credit-inline">
@@ -3493,16 +3482,13 @@
         return a.localeCompare(b);
       });
 
-      if (selectedCityFilter !== 'all' && !sortedCities.includes(selectedCityFilter)) {
-        selectedCityFilter = 'all';
-      }
+      if (selectedCityFilter !== 'all' && !sortedCities.includes(selectedCityFilter)) selectedCityFilter = 'all';
 
       select.innerHTML =
         `<option value="all">${escapeHtml(t('allCitiesOption'))} (${contacts.length})</option>` +
-        sortedCities.map(city => {
-          const sel = city === selectedCityFilter ? 'selected' : '';
-          return `<option value="${escapeHtml(city)}" ${sel}>${escapeHtml(city)}</option>`;
-        }).join('');
+        sortedCities.map(city =>
+          `<option value="${escapeHtml(city)}" ${city === selectedCityFilter ? 'selected' : ''}>${escapeHtml(city)}</option>`
+        ).join('');
     }
 
     function renderContacts() {
@@ -3578,7 +3564,6 @@
       });
     }
 
-    // --- 240° OPEN-BOTTOM GAUGES & HOME TOTALS ---
     function setGauge(fillEl, pctEl, badgeEl, actualMins, targetMins, isMonthly, displayGoalMins = targetMins, graceTargetMins = targetMins) {
       if (targetMins <= 0 || displayGoalMins <= 0) {
         fillEl.style.strokeDashoffset = GAUGE_ARC_LEN;
@@ -3589,8 +3574,7 @@
       }
 
       const ratio = actualMins / displayGoalMins;
-      const clamped = Math.max(0, Math.min(1, ratio));
-      fillEl.style.strokeDashoffset = GAUGE_ARC_LEN * (1 - clamped);
+      fillEl.style.strokeDashoffset = GAUGE_ARC_LEN * (1 - Math.max(0, Math.min(1, ratio)));
       pctEl.innerText = `${Math.round(ratio * 100)}%`;
 
       const diffMins = actualMins - targetMins;
@@ -3624,13 +3608,10 @@
       const monthName = formatMonthKeyLabel(currentMonthKey);
       document.getElementById('monthBoxLabel').innerText = monthName;
 
-      let ytdRegMins = 0;
-      let ytdCredMins = 0;
-
+      let ytdRegMins = 0, ytdCredMins = 0;
       activities.forEach(a => {
-        const d = parseLocalDate(a.date);
-        const mins = entryTotalMins(a);
-        if (getServiceYear(d) === currentSY) {
+        if (getServiceYear(a.date) === currentSY) {
+          const mins = entryTotalMins(a);
           if (a.credited) ytdCredMins += mins;
           else ytdRegMins += mins;
         }
@@ -3643,11 +3624,9 @@
       document.getElementById('monthActual').innerText = formatMinutes(monthStats.totalMins);
 
       document.getElementById('ytdBreakdownLine').innerText = ytdCredMins > 0
-        ? t('breakdownFmt').replace('{r}', formatMinutes(ytdRegMins)).replace('{c}', formatMinutes(ytdCredMins))
-        : '';
+        ? t('breakdownFmt').replace('{r}', formatMinutes(ytdRegMins)).replace('{c}', formatMinutes(ytdCredMins)) : '';
       document.getElementById('monthBreakdownLine').innerText = monthStats.creditMins > 0
-        ? t('breakdownFmt').replace('{r}', formatMinutes(monthStats.regularMins)).replace('{c}', formatMinutes(monthStats.creditMins))
-        : '';
+        ? t('breakdownFmt').replace('{r}', formatMinutes(monthStats.regularMins)).replace('{c}', formatMinutes(monthStats.creditMins)) : '';
 
       const entryWord = monthStats.monthEntries === 1 ? t('entrySingleLabel') : t('entriesLabel');
       document.getElementById('monthEntriesLine').innerText = `${monthStats.monthEntries} ${entryWord}`;
@@ -3661,24 +3640,14 @@
         document.getElementById('annualQuotaLine').innerText = `${t('annualQuotaPrefix')} ${cfg.annualHours} ${t('hrsLabel')}`;
         document.getElementById('monthTargetLine').innerText = `${t('monthlyTargetPrefix')} ${cfg.monthlyHours} ${t('hrsLabel')}`;
 
-        const completedMonths = Math.max(0, monthsIn - 1);
         setGauge(
-          ytdFill,
-          document.getElementById('ytdPctLabel'),
-          document.getElementById('ytdVarianceBadge'),
-          ytdTotalMins,
-          monthsIn * cfg.monthlyHours * 60,
-          false,
-          cfg.annualHours * 60,
-          completedMonths * cfg.monthlyHours * 60
+          ytdFill, document.getElementById('ytdPctLabel'), document.getElementById('ytdVarianceBadge'),
+          ytdTotalMins, monthsIn * cfg.monthlyHours * 60, false,
+          cfg.annualHours * 60, Math.max(0, monthsIn - 1) * cfg.monthlyHours * 60
         );
         setGauge(
-          monthFill,
-          document.getElementById('monthPctLabel'),
-          document.getElementById('monthVarianceBadge'),
-          monthStats.totalMins,
-          cfg.monthlyHours * 60,
-          true
+          monthFill, document.getElementById('monthPctLabel'), document.getElementById('monthVarianceBadge'),
+          monthStats.totalMins, cfg.monthlyHours * 60, true
         );
       } else {
         document.getElementById('ytdTargetLine').innerText = t('noQuotaNote');
@@ -3700,254 +3669,195 @@
           : t('noExtraMinsNoteHome');
     }
 
-      const CSV_BACKUP_FOLDER_NAME = 'FSC Backups';
-let autoCsvBackup = localStorage.getItem('jw_auto_csv_backup') === 'true';
-
-function getServiceYear(dateStr) {
-  const d = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
-  const year = d.getFullYear();
-  const month = d.getMonth(); // 0 = Jan, 8 = Sep
-  const startYear = month >= 8 ? year : year - 1;
-  return `${startYear}-${startYear + 1}`;
-}
-
-function getAvailableServiceYears() {
-  const years = new Set([getServiceYear()]);
-  (activities || []).forEach(a => {
-    if (a && a.date) years.add(getServiceYear(a.date));
-  });
-  return Array.from(years).sort().reverse();
-}
-
-function populateCsvYearSelect() {
-  const sel = document.getElementById('csvServiceYearSelect');
-  if (!sel) return;
-  const current = sel.value || getServiceYear();
-  const years = getAvailableServiceYears();
-  sel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
-  if (years.includes(current)) sel.value = current;
-}
-
-function csvEscape(val) {
-  const s = String(val ?? '');
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
-
-// Build Activity CSV for a specific service year
-function buildServiceYearActivityCSV(serviceYear) {
-  const rows = (activities || [])
-    .filter(a => a && a.date && getServiceYear(a.date) === serviceYear)
-    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
-
-  const header = ['Date', 'Hours', 'Minutes', 'Credited', 'Credit Hours', 'Credit Minutes', 'Notes', 'Service Year'];
-  const lines = [header.join(',')];
-
-  rows.forEach(a => {
-    const isCredited = Boolean(a.credited || a.isCredit || a.credit);
-    lines.push([
-      csvEscape(a.date),
-      csvEscape(a.hours ?? 0),
-      csvEscape(a.minutes ?? 0),
-      csvEscape(isCredited ? 'Yes' : 'No'),
-      csvEscape(a.creditHours ?? (isCredited ? (a.hours ?? 0) : 0)),
-      csvEscape(a.creditMinutes ?? (isCredited ? (a.minutes ?? 0) : 0)),
-      csvEscape(a.notes || a.note || ''),
-      csvEscape(serviceYear)
-    ].join(','));
-  });
-
-  return lines.join('\r\n');
-}
-
-// Build Contacts & Bible Studies CSV (current snapshot for the service year)
-function buildContactsCSV(serviceYear) {
-  const rows = [...(contacts || [])].sort((a, b) =>
-    String(a.name || '').localeCompare(String(b.name || ''))
-  );
-
-  const header = ['Name', 'Type', 'Status', 'City', 'Address', 'Coordinates', 'Notes', 'Service Year'];
-  const lines = [header.join(',')];
-
-  rows.forEach(c => {
-    const type = c.type || 'Return Visit';
-    const status = type === 'Bible Study' ? (c.status || 'Active') : '';
-    lines.push([
-      csvEscape(c.name || ''),
-      csvEscape(type),
-      csvEscape(status),
-      csvEscape(c.city || ''),
-      csvEscape(c.address || ''),
-      csvEscape(c.coords || ''),
-      csvEscape(c.notes || c.note || ''),
-      csvEscape(serviceYear)
-    ].join(','));
-  });
-
-  return lines.join('\r\n');
-}
-
-function triggerCsvDownload(fileName, csvContent) {
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = fileName;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
-
-function downloadServiceYearCSVsToDevice(serviceYear) {
-  triggerCsvDownload(`FSC-Activity-${serviceYear}.csv`, buildServiceYearActivityCSV(serviceYear));
-  setTimeout(() => {
-    triggerCsvDownload(`FSC-Contacts-${serviceYear}.csv`, buildContactsCSV(serviceYear));
-  }, 300);
-}
-
-async function getOrCreateCsvFolder() {
-  const q = encodeURIComponent(
-    `name = '${CSV_BACKUP_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`
-  );
-  const searchRes = await fetch(
-    `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&spaces=drive`,
-    { headers: { Authorization: `Bearer ${accessToken}` } }
-  );
-  if (!searchRes.ok) throw new Error(`Folder search failed (${searchRes.status})`);
-  const searchData = await searchRes.json();
-  if (searchData.files && searchData.files.length > 0) {
-    return searchData.files[0].id;
-  }
-
-  const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      name: CSV_BACKUP_FOLDER_NAME,
-      mimeType: 'application/vnd.google-apps.folder'
-    })
-  });
-  if (!createRes.ok) throw new Error(`Folder create failed (${createRes.status})`);
-  const folder = await createRes.json();
-  return folder.id;
-}
-
-// Updates the existing CSV in place if it exists; creates a new one ONLY if missing (e.g., new service year)
-async function upsertCsvFileInDrive(folderId, fileName, csvContent) {
-  const q = encodeURIComponent(
-    `name = '${fileName}' and '${folderId}' in parents and trashed = false`
-  );
-  const findRes = await fetch(
-    `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&spaces=drive`,
-    { headers: { Authorization: `Bearer ${accessToken}` } }
-  );
-  if (!findRes.ok) throw new Error(`CSV lookup failed (${findRes.status})`);
-  const findData = await findRes.json();
-  const existingId = findData.files && findData.files.length > 0 ? findData.files[0].id : null;
-
-  if (existingId) {
-    const patchRes = await fetch(
-      `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=media`,
-      {
-        method: 'PATCH',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'text/csv;charset=utf-8'
-        },
-        body: csvContent
-      }
-    );
-    if (!patchRes.ok) throw new Error(`CSV update failed (${patchRes.status})`);
-  } else {
-    const metadata = {
-      name: fileName,
-      mimeType: 'text/csv',
-      parents: [folderId]
-    };
-    const boundary = 'fsc_csv_boundary_' + Date.now();
-    const body =
-      `--${boundary}\r\n` +
-      'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
-      `${JSON.stringify(metadata)}\r\n` +
-      `--${boundary}\r\n` +
-      'Content-Type: text/csv; charset=utf-8\r\n\r\n' +
-      `${csvContent}\r\n` +
-      `--${boundary}--`;
-
-    const createRes = await fetch(
-      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': `multipart/related; boundary=${boundary}`
-        },
-        body
-      }
-    );
-    if (!createRes.ok) throw new Error(`CSV upload failed (${createRes.status})`);
-  }
-}
-
-async function uploadServiceYearCSVsToDrive(serviceYear) {
-  if (!isTokenValid()) throw new Error('Please sign in with Google first.');
-  const folderId = await getOrCreateCsvFolder();
-  await upsertCsvFileInDrive(
-    folderId,
-    `FSC-Activity-${serviceYear}.csv`,
-    buildServiceYearActivityCSV(serviceYear)
-  );
-  await upsertCsvFileInDrive(
-    folderId,
-    `FSC-Contacts-${serviceYear}.csv`,
-    buildContactsCSV(serviceYear)
-  );
-}
-
-async function syncYearlyCSVsIfEnabled() {
-  if (!autoCsvBackup || !isTokenValid() || !navigator.onLine) return;
-  const statusEl = document.getElementById('csvBackupStatus');
-  try {
-    const currentSY = getServiceYear();
-    await uploadServiceYearCSVsToDrive(currentSY);
-    if (statusEl) {
-      statusEl.textContent = `CSVs updated for ${currentSY} (${new Date().toLocaleTimeString()})`;
+    // ============================================================
+    // 10. YEARLY CSV BACKUP (Device Export & Google Drive)
+    // ============================================================
+    function getAvailableServiceYears() {
+      const years = new Set([getServiceYear()]);
+      activities.forEach(a => { if (a?.date) years.add(getServiceYear(a.date)); });
+      return Array.from(years).sort().reverse();
     }
-  } catch (err) {
-    if (statusEl) statusEl.textContent = `CSV backup error: ${err.message}`;
-  }
-}
-      const autoCsvToggle = document.getElementById('autoCsvBackupToggle');
-if (autoCsvToggle) {
-  autoCsvToggle.checked = autoCsvBackup;
-  autoCsvToggle.addEventListener('change', async (e) => {
-    autoCsvBackup = e.target.checked;
-    localStorage.setItem('jw_auto_csv_backup', String(autoCsvBackup));
-    if (autoCsvBackup) await syncYearlyCSVsIfEnabled();
-  });
-}
 
-document.getElementById('exportCsvDeviceBtn')?.addEventListener('click', () => {
-  const sy = document.getElementById('csvServiceYearSelect')?.value || getServiceYear();
-  downloadServiceYearCSVsToDevice(sy);
-});
+    function populateCsvYearSelect() {
+      const sel = document.getElementById('csvServiceYearSelect');
+      if (!sel) return;
+      const current = sel.value || getServiceYear();
+      const years = getAvailableServiceYears();
+      sel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+      if (years.includes(current)) sel.value = current;
+    }
 
-document.getElementById('backupCsvDriveBtn')?.addEventListener('click', async () => {
-  const statusEl = document.getElementById('csvBackupStatus');
-  const sy = document.getElementById('csvServiceYearSelect')?.value || getServiceYear();
-  try {
-    if (statusEl) statusEl.textContent = 'Saving CSVs to Google Drive...';
-    await uploadServiceYearCSVsToDrive(sy);
-    if (statusEl) statusEl.textContent = `Updated FSC Backups for ${sy}`;
-  } catch (err) {
-    if (statusEl) statusEl.textContent = `CSV backup error: ${err.message}`;
-  }
-});
+    function csvEscape(val) {
+      const s = String(val ?? '');
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
 
-    // --- INITIAL LOAD ---
+    function buildServiceYearActivityCSV(serviceYear) {
+      const rows = activities
+        .filter(a => a?.date && getServiceYear(a.date) === serviceYear)
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+      const lines = [['Date', 'Hours', 'Minutes', 'Credited', 'Credit Hours', 'Credit Minutes', 'Notes', 'Service Year'].join(',')];
+      rows.forEach(a => {
+        const isCred = Boolean(a.credited);
+        lines.push([
+          csvEscape(a.date),
+          csvEscape(a.hours ?? 0),
+          csvEscape(a.minutes ?? 0),
+          csvEscape(isCred ? 'Yes' : 'No'),
+          csvEscape(isCred ? (a.hours ?? 0) : 0),
+          csvEscape(isCred ? (a.minutes ?? 0) : 0),
+          csvEscape(a.notes || ''),
+          csvEscape(serviceYear)
+        ].join(','));
+      });
+      return lines.join('\r\n');
+    }
+
+    function buildContactsCSV(serviceYear) {
+      const rows = [...contacts].sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+      const lines = [['Name', 'Type', 'Status', 'City', 'Address', 'Coordinates', 'Phone', 'Notes', 'Service Year'].join(',')];
+      rows.forEach(c => {
+        const type = c.type || 'Return Visit';
+        const status = type === 'Bible Study' ? getStudyStatus(c) : '';
+        lines.push([
+          csvEscape(c.name || ''),
+          csvEscape(type),
+          csvEscape(status),
+          csvEscape(c.city || ''),
+          csvEscape(c.address || ''),
+          csvEscape(c.coords || ''),
+          csvEscape(c.phone || ''),
+          csvEscape(c.notes || ''),
+          csvEscape(serviceYear)
+        ].join(','));
+      });
+      return lines.join('\r\n');
+    }
+
+    function triggerCsvDownload(fileName, csvContent) {
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadServiceYearCSVsToDevice(serviceYear) {
+      triggerCsvDownload(`FSC-Activity-${serviceYear}.csv`, buildServiceYearActivityCSV(serviceYear));
+      setTimeout(() => triggerCsvDownload(`FSC-Contacts-${serviceYear}.csv`, buildContactsCSV(serviceYear)), 300);
+    }
+
+    async function getOrCreateCsvFolder() {
+      const q = encodeURIComponent(`name = '${CSV_BACKUP_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+      const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&spaces=drive`, {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      if (!searchRes.ok) throw new Error(extractApiError(searchRes.status, await searchRes.text()));
+      const searchData = await searchRes.json();
+      if (searchData.files && searchData.files.length > 0) return searchData.files[0].id;
+
+      const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: CSV_BACKUP_FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' })
+      });
+      if (!createRes.ok) throw new Error(extractApiError(createRes.status, await createRes.text()));
+      return (await createRes.json()).id;
+    }
+
+    async function upsertCsvFileInDrive(folderId, fileName, csvContent) {
+      const q = encodeURIComponent(`name = '${fileName}' and '${folderId}' in parents and trashed = false`);
+      const findRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&spaces=drive`, {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      if (!findRes.ok) throw new Error(extractApiError(findRes.status, await findRes.text()));
+      const existingId = (await findRes.json()).files?.[0]?.id || null;
+
+      if (existingId) {
+        const patchRes = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=media`, {
+          method: 'PATCH',
+          headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'text/csv;charset=utf-8' },
+          body: csvContent
+        });
+        if (!patchRes.ok) throw new Error(extractApiError(patchRes.status, await patchRes.text()));
+      } else {
+        const boundary = 'fsc_csv_boundary_' + Date.now();
+        const metadata = { name: fileName, mimeType: 'text/csv', parents: [folderId] };
+        const body =
+          `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
+          `--${boundary}\r\nContent-Type: text/csv; charset=utf-8\r\n\r\n${csvContent}\r\n--${boundary}--`;
+        const createRes = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': `multipart/related; boundary=${boundary}` },
+          body
+        });
+        if (!createRes.ok) throw new Error(extractApiError(createRes.status, await createRes.text()));
+      }
+    }
+
+    async function uploadServiceYearCSVsToDrive(serviceYear) {
+      if (!isTokenValid()) throw new Error('Please sign in with Google first.');
+      const folderId = await getOrCreateCsvFolder();
+      await upsertCsvFileInDrive(folderId, `FSC-Activity-${serviceYear}.csv`, buildServiceYearActivityCSV(serviceYear));
+      await upsertCsvFileInDrive(folderId, `FSC-Contacts-${serviceYear}.csv`, buildContactsCSV(serviceYear));
+    }
+
+    async function syncYearlyCSVsIfEnabled() {
+      if (!autoCsvBackup || !isTokenValid() || !navigator.onLine) return;
+      const statusEl = document.getElementById('csvBackupStatus');
+      try {
+        const currentSY = getServiceYear();
+        await uploadServiceYearCSVsToDrive(currentSY);
+        if (statusEl) statusEl.textContent = `CSVs updated for ${currentSY} (${new Date().toLocaleTimeString()})`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `CSV backup error: ${err.message}`;
+      }
+    }
+
+    const autoCsvToggle = document.getElementById('autoCsvBackupToggle');
+    if (autoCsvToggle) {
+      autoCsvToggle.checked = autoCsvBackup;
+      autoCsvToggle.addEventListener('change', async (e) => {
+        autoCsvBackup = e.target.checked;
+        localStorage.setItem('jw_auto_csv_backup', String(autoCsvBackup));
+        if (autoCsvBackup) await syncYearlyCSVsIfEnabled();
+      });
+    }
+
+    document.getElementById('exportCsvDeviceBtn')?.addEventListener('click', () => {
+      const sy = document.getElementById('csvServiceYearSelect')?.value || getServiceYear();
+      downloadServiceYearCSVsToDevice(sy);
+      showToast(`Exported CSVs for ${sy}`, 'success');
+    });
+
+    document.getElementById('backupCsvDriveBtn')?.addEventListener('click', async () => {
+      const statusEl = document.getElementById('csvBackupStatus');
+      const sy = document.getElementById('csvServiceYearSelect')?.value || getServiceYear();
+      try {
+        if (statusEl) statusEl.textContent = 'Saving CSVs to Google Drive...';
+        await uploadServiceYearCSVsToDrive(sy);
+        if (statusEl) statusEl.textContent = `Updated FSC Backups for ${sy}`;
+        showToast(`CSVs saved to Drive (${sy})`, 'success');
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `CSV backup error: ${err.message}`;
+        showToast(`CSV backup failed: ${err.message}`, 'error', 4500);
+      }
+    });
+
+    // ============================================================
+    // 11. SERVICE WORKER & INITIAL LOAD
+    // ============================================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
     window.addEventListener('load', async () => {
       ensureIds();
       applyTheme(currentTheme);
@@ -3961,22 +3871,13 @@ document.getElementById('backupCsvDriveBtn')?.addEventListener('click', async ()
 
       if (isTokenValid() && navigator.onLine) {
         setStatus(t('statusSyncing'));
-        await loadFromDrive();
+        await loadFromDrive(false);
       } else if (userProfile?.email && navigator.onLine && tokenClient) {
-        tokenClient.requestAccessToken({
-          prompt: '',
-          hint: userProfile.email
-        });
+        tokenClient.requestAccessToken({ prompt: '', hint: userProfile.email });
       } else {
         setStatus(t('statusLocal'));
       }
     });
   </script>
-
-  <footer style="text-align:center; font-size:0.78rem; color:var(--muted); padding:1rem 0 2rem;">
-    <a href="./privacy.html" style="color:var(--muted);">Privacy Policy</a> &middot;
-    <a href="./terms.html" style="color:var(--muted);">Terms of Service</a>
-    <a href="./how-to-use.html" style="color:var(--muted);">How to Use</a>
-  </footer>
 </body>
 </html>
