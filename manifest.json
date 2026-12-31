@@ -1,5 +1,4 @@
 {
-  {
   "name": "Field Service Companion",
   "short_name": "FSC",
   "start_url": "./index.html",
@@ -7,11 +6,11 @@
   "background_color": "#1e3a8a",
   "theme_color": "#1e3a8a",
   "icons": [
-  {
-    "src": "./FSC1.jpeg",
-    "sizes": "512x512",
-    "type": "image/jpeg",
-    "purpose": "any maskable"
-  }
-]
+    {
+      "src": "./FSC1.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
 }
