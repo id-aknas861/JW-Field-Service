@@ -1,6 +1,7 @@
 {
-  "name": "JW Field Assistant",
-  "short_name": "JW Assistant",
+  {
+  "name": "Field Service Companion",
+  "short_name": "FSC",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#1e3a8a",
