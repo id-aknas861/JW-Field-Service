@@ -1773,8 +1773,25 @@
 
       <label for="hgUrlInput" data-i18n="hgUrlLabel">Hourglass Web URL (Optional override)</label>
       <input type="url" id="hgUrlInput" placeholder="https://app.hourglass-app.com">
+
+      <div class="settings-section" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+      <h3 style="margin:0 0 0.5rem; font-size:0.95rem;">Yearly CSV Backup</h3>
+
+      <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; cursor:pointer;">
+        <input type="checkbox" id="autoCsvBackupToggle">
+        <span>Auto-update Activity &amp; Contacts CSVs in Google Drive (<code>FSC Backups</code>)</span>
+      </label>
+
+      <div style="display:flex; gap:0.5rem; margin-top:0.75rem; align-items:center; flex-wrap:wrap;">
+        <select id="csvServiceYearSelect" style="flex:1; min-width:130px;"></select>
+        <button type="button" id="exportCsvDeviceBtn" class="secondary">Export CSVs</button>
+        <button type="button" id="backupCsvDriveBtn" class="outline-btn">Save CSVs to Drive</button>
+      </div>
+
+      <p id="csvBackupStatus" class="status" style="margin:0.4rem 0 0; font-size:0.8rem;"></p>
     </div>
-  </div>
+        </div>
+      </div>
 
   <!-- SAVE CONFIRMATION MODAL -->
   <div class="modal-backdrop" id="saveConfirmModal" role="dialog" aria-modal="true" aria-labelledby="saveConfirmTitle">
@@ -2490,7 +2507,10 @@
 
     // --- MODALS & HOURGLASS BUTTONS ---
     const settingsModal = document.getElementById('settingsModal');
-    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+  populateCsvYearSelect();
+  settingsModal.classList.add('open');
+});
     document.getElementById('syncStatusPill').addEventListener('click', () => {
       if (!isTokenValid() && userProfile?.email && navigator.onLine && tokenClient) {
         tokenClient.requestAccessToken({
@@ -2936,6 +2956,7 @@
         localStorage.setItem('jw_local_updated_at', localUpdatedAt);
         setStatus(`${t('statusBackedUp')} (${new Date().toLocaleTimeString()}).`);
         updateSyncPill();
+        await syncYearlyCSVsIfEnabled();
       } catch (err) {
         setStatus('Backup error: ' + err.message);
         updateSyncPill();
@@ -3673,6 +3694,253 @@
           : t('noExtraMinsNoteHome');
     }
 
+      const CSV_BACKUP_FOLDER_NAME = 'FSC Backups';
+let autoCsvBackup = localStorage.getItem('jw_auto_csv_backup') === 'true';
+
+function getServiceYear(dateStr) {
+  const d = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
+  const year = d.getFullYear();
+  const month = d.getMonth(); // 0 = Jan, 8 = Sep
+  const startYear = month >= 8 ? year : year - 1;
+  return `${startYear}-${startYear + 1}`;
+}
+
+function getAvailableServiceYears() {
+  const years = new Set([getServiceYear()]);
+  (activities || []).forEach(a => {
+    if (a && a.date) years.add(getServiceYear(a.date));
+  });
+  return Array.from(years).sort().reverse();
+}
+
+function populateCsvYearSelect() {
+  const sel = document.getElementById('csvServiceYearSelect');
+  if (!sel) return;
+  const current = sel.value || getServiceYear();
+  const years = getAvailableServiceYears();
+  sel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+  if (years.includes(current)) sel.value = current;
+}
+
+function csvEscape(val) {
+  const s = String(val ?? '');
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+// Build Activity CSV for a specific service year
+function buildServiceYearActivityCSV(serviceYear) {
+  const rows = (activities || [])
+    .filter(a => a && a.date && getServiceYear(a.date) === serviceYear)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+  const header = ['Date', 'Hours', 'Minutes', 'Credited', 'Credit Hours', 'Credit Minutes', 'Notes', 'Service Year'];
+  const lines = [header.join(',')];
+
+  rows.forEach(a => {
+    const isCredited = Boolean(a.credited || a.isCredit || a.credit);
+    lines.push([
+      csvEscape(a.date),
+      csvEscape(a.hours ?? 0),
+      csvEscape(a.minutes ?? 0),
+      csvEscape(isCredited ? 'Yes' : 'No'),
+      csvEscape(a.creditHours ?? (isCredited ? (a.hours ?? 0) : 0)),
+      csvEscape(a.creditMinutes ?? (isCredited ? (a.minutes ?? 0) : 0)),
+      csvEscape(a.notes || a.note || ''),
+      csvEscape(serviceYear)
+    ].join(','));
+  });
+
+  return lines.join('\r\n');
+}
+
+// Build Contacts & Bible Studies CSV (current snapshot for the service year)
+function buildContactsCSV(serviceYear) {
+  const rows = [...(contacts || [])].sort((a, b) =>
+    String(a.name || '').localeCompare(String(b.name || ''))
+  );
+
+  const header = ['Name', 'Type', 'Status', 'City', 'Address', 'Coordinates', 'Notes', 'Service Year'];
+  const lines = [header.join(',')];
+
+  rows.forEach(c => {
+    const type = c.type || 'Return Visit';
+    const status = type === 'Bible Study' ? (c.status || 'Active') : '';
+    lines.push([
+      csvEscape(c.name || ''),
+      csvEscape(type),
+      csvEscape(status),
+      csvEscape(c.city || ''),
+      csvEscape(c.address || ''),
+      csvEscape(c.coords || ''),
+      csvEscape(c.notes || c.note || ''),
+      csvEscape(serviceYear)
+    ].join(','));
+  });
+
+  return lines.join('\r\n');
+}
+
+function triggerCsvDownload(fileName, csvContent) {
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+function downloadServiceYearCSVsToDevice(serviceYear) {
+  triggerCsvDownload(`FSC-Activity-${serviceYear}.csv`, buildServiceYearActivityCSV(serviceYear));
+  setTimeout(() => {
+    triggerCsvDownload(`FSC-Contacts-${serviceYear}.csv`, buildContactsCSV(serviceYear));
+  }, 300);
+}
+
+async function getOrCreateCsvFolder() {
+  const q = encodeURIComponent(
+    `name = '${CSV_BACKUP_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`
+  );
+  const searchRes = await fetch(
+    `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&spaces=drive`,
+    { headers: { Authorization: `Bearer ${accessToken}` } }
+  );
+  if (!searchRes.ok) throw new Error(`Folder search failed (${searchRes.status})`);
+  const searchData = await searchRes.json();
+  if (searchData.files && searchData.files.length > 0) {
+    return searchData.files[0].id;
+  }
+
+  const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      name: CSV_BACKUP_FOLDER_NAME,
+      mimeType: 'application/vnd.google-apps.folder'
+    })
+  });
+  if (!createRes.ok) throw new Error(`Folder create failed (${createRes.status})`);
+  const folder = await createRes.json();
+  return folder.id;
+}
+
+// Updates the existing CSV in place if it exists; creates a new one ONLY if missing (e.g., new service year)
+async function upsertCsvFileInDrive(folderId, fileName, csvContent) {
+  const q = encodeURIComponent(
+    `name = '${fileName}' and '${folderId}' in parents and trashed = false`
+  );
+  const findRes = await fetch(
+    `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&spaces=drive`,
+    { headers: { Authorization: `Bearer ${accessToken}` } }
+  );
+  if (!findRes.ok) throw new Error(`CSV lookup failed (${findRes.status})`);
+  const findData = await findRes.json();
+  const existingId = findData.files && findData.files.length > 0 ? findData.files[0].id : null;
+
+  if (existingId) {
+    const patchRes = await fetch(
+      `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=media`,
+      {
+        method: 'PATCH',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'text/csv;charset=utf-8'
+        },
+        body: csvContent
+      }
+    );
+    if (!patchRes.ok) throw new Error(`CSV update failed (${patchRes.status})`);
+  } else {
+    const metadata = {
+      name: fileName,
+      mimeType: 'text/csv',
+      parents: [folderId]
+    };
+    const boundary = 'fsc_csv_boundary_' + Date.now();
+    const body =
+      `--${boundary}\r\n` +
+      'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
+      `${JSON.stringify(metadata)}\r\n` +
+      `--${boundary}\r\n` +
+      'Content-Type: text/csv; charset=utf-8\r\n\r\n' +
+      `${csvContent}\r\n` +
+      `--${boundary}--`;
+
+    const createRes = await fetch(
+      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': `multipart/related; boundary=${boundary}`
+        },
+        body
+      }
+    );
+    if (!createRes.ok) throw new Error(`CSV upload failed (${createRes.status})`);
+  }
+}
+
+async function uploadServiceYearCSVsToDrive(serviceYear) {
+  if (!isTokenValid()) throw new Error('Please sign in with Google first.');
+  const folderId = await getOrCreateCsvFolder();
+  await upsertCsvFileInDrive(
+    folderId,
+    `FSC-Activity-${serviceYear}.csv`,
+    buildServiceYearActivityCSV(serviceYear)
+  );
+  await upsertCsvFileInDrive(
+    folderId,
+    `FSC-Contacts-${serviceYear}.csv`,
+    buildContactsCSV(serviceYear)
+  );
+}
+
+async function syncYearlyCSVsIfEnabled() {
+  if (!autoCsvBackup || !isTokenValid() || !navigator.onLine) return;
+  const statusEl = document.getElementById('csvBackupStatus');
+  try {
+    const currentSY = getServiceYear();
+    await uploadServiceYearCSVsToDrive(currentSY);
+    if (statusEl) {
+      statusEl.textContent = `CSVs updated for ${currentSY} (${new Date().toLocaleTimeString()})`;
+    }
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `CSV backup error: ${err.message}`;
+  }
+}
+      const autoCsvToggle = document.getElementById('autoCsvBackupToggle');
+if (autoCsvToggle) {
+  autoCsvToggle.checked = autoCsvBackup;
+  autoCsvToggle.addEventListener('change', async (e) => {
+    autoCsvBackup = e.target.checked;
+    localStorage.setItem('jw_auto_csv_backup', String(autoCsvBackup));
+    if (autoCsvBackup) await syncYearlyCSVsIfEnabled();
+  });
+}
+
+document.getElementById('exportCsvDeviceBtn')?.addEventListener('click', () => {
+  const sy = document.getElementById('csvServiceYearSelect')?.value || getServiceYear();
+  downloadServiceYearCSVsToDevice(sy);
+});
+
+document.getElementById('backupCsvDriveBtn')?.addEventListener('click', async () => {
+  const statusEl = document.getElementById('csvBackupStatus');
+  const sy = document.getElementById('csvServiceYearSelect')?.value || getServiceYear();
+  try {
+    if (statusEl) statusEl.textContent = 'Saving CSVs to Google Drive...';
+    await uploadServiceYearCSVsToDrive(sy);
+    if (statusEl) statusEl.textContent = `Updated FSC Backups for ${sy}`;
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `CSV backup error: ${err.message}`;
+  }
+});
+
     // --- INITIAL LOAD ---
     window.addEventListener('load', async () => {
       ensureIds();
@@ -3683,6 +3951,7 @@
       startTimerLoop();
       initGoogleAuth();
       updateSyncPill();
+      populateCsvYearSelect();
 
       if (isTokenValid() && navigator.onLine) {
         setStatus(t('statusSyncing'));
